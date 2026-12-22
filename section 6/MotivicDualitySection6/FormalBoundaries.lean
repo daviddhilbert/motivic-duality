@@ -65,7 +65,7 @@ namespace Pair
 variable {MX MU MS : Type*} [AddCommGroup MX] [Module R MX] [AddCommGroup MU] [Module R MU]
   [AddCommGroup MS] [Module R MS] (T : Φ.Pair MX MU MS)
 
-/-- An eigenclass on `X` of index `0` has zero boundary. -/
+/-- If a class `x` on `X` is fixed by the refined involution and its restriction to `S` is zero, then the boundary of its restriction to `U` is zero. -/
 theorem boundary_jPull_zero {x : MX} (h : T.FX.F (of L x) = of L x)
     (h' : T.iPull x = 0) : T.boundary (T.jPull x) = 0 := by
   have := T.boundary_jPull (∅ : Finset Unit) (fun _ => 0) (fun _ => 0) (fun _ => 0) (n := 0)
@@ -74,7 +74,7 @@ theorem boundary_jPull_zero {x : MX} (h : T.FX.F (of L x) = of L x)
 
 /-- **Proposition 6.3**, formal version. Let `x` be the class of the identity of a smooth `X` of
 dimension `d`, and suppose that `i^* x` has index `d - r` for a center of codimension `r`. Then the
-boundary is the class of the projective bundle of rank `r - 1`. -/
+boundary is `(1 + L + ⋯ + L ^ (r - 1)) i^* x`, the class of a projective bundle with fibres of dimension `r - 1` when `r > 0`. -/
 theorem boundary_smooth_center {d r : ℕ} (hr : r ≤ d) {x : MX}
     (hx : T.FX.F (of L x) = CoeffAlg.a L ^ d • of L x)
     (hs : T.FS.F (of L (T.iPull x)) = CoeffAlg.a L ^ (d - r) • of L (T.iPull x)) :

@@ -35,9 +35,9 @@ The statements with an argument `hC` assume `EquivariantCompactification`, the h
 
 * The two parts of Proposition 5.2 are proved from the same naturality of `Λ_F` as in the text. Base change is derived from scissors, not from fibre squares.
 * After Proposition 5.2: the text says that the second identity does not extend to closed immersions. `proposition_5_2_not_closed` computes the two sides in an example, where they are the
-  elements `1` and `0` of `R`, and `proposition_5_2_closed_collapse` says that `1 = 0` in `R` if the identity holds there. That `R` is not the zero ring is not proved, so the failure
-  itself is not a theorem here.
-* The remark that division by `1 - 𝕃` is unavailable in `R` is not formalized: that `1 - 𝕃` is not a unit of `R` is not proved. No statement depends on it.
+  elements `1` and `0` of `R`, and `proposition_5_2_closed_collapse` says that `1 = 0` in `R` if the identity holds there. That `1 ≠ 0` in `R` is proved in Section 6
+  (`lunit_transcendence`), so the identity fails there.
+* The remark that division by `1 - 𝕃` is unavailable in `R` is proved in Section 6 (`one_sub_lunit_not_unit`).
 * The comparison of `j_*` and `i^* j_*` with the operations in the literature is a remark and is not formalized.
 -/
 

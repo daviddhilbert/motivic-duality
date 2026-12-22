@@ -16,20 +16,24 @@ One Lake package in Lean 4.35.0 with Mathlib, with one library for each section 
 | [`section 3`](section%203) | Duality by tame descent | `MotivicDualitySection3` | formalized, with one hypothesis from the literature; the last sentence of Lemma 3.2, before evaluation, for the trivial action |
 | [`section 4`](section%204) | Retaining the punctured direction | `MotivicDualitySection4` | formalized, with the hypothesis of Section 3 |
 | [`section 5`](section%205) | Normalized boundaries | `MotivicDualitySection5` | formalized, with the hypothesis of Section 3; includes Theorem 1.2 |
-| [`section 6`](section%206) | Classes satisfying Bittner's equation | `MotivicDualitySection6` | formal part |
+| [`section 6`](section%206) | Classes satisfying Bittner's equation | `MotivicDualitySection6` | formalized, with the hypothesis of Section 3; Propositions 6.3 and 6.4 do not use it |
 | [`section 7`](section%207) | Cyclic covers and the nearby tube | `MotivicDualitySection7` | not started |
 | [`section 8`](section%208) | The ordinary triple point | `MotivicDualitySection8` | not started |
-
-*Formal part* means proved for abstract interfaces with the properties of the refined involution. Sections 4 and 5 construct
-these for Grothendieck groups of varieties, but the statements of Section 6 have not yet been carried over to them.
 
 There is no `sorry`, and every declaration passes the axiom audit described below. Section 2 takes no hypothesis from the
 literature. Section 3 takes one, the existence of smooth equivariant compactifications relative to a base with trivial action
 (`EquivariantCompactification`, with sources); it is used for the involutivity and the uniqueness in Theorem 3.3 and for (3.8).
 Section 4 adds none; it uses this one for the involutivity in Proposition 4.2, for the first identity of (4.16) and for
-uniqueness. Section 5 adds none; Lemma 5.1 and Theorem 1.2 use this one, Proposition 5.2 does not. The tables in the READMEs of
-[Section 2](section%202/README.md), [Section 3](section%203/README.md), [Section 4](section%204/README.md) and
-[Section 5](section%205/README.md) go from the items of the paper to their Lean declarations.
+uniqueness. Section 5 adds none; Lemma 5.1 and Theorem 1.2 use this one, Proposition 5.2 does not. Section 6 adds none;
+Theorem 6.1, Corollary 6.2, (6.9) for general classes and Proposition 6.5 use this one, Propositions 6.3 and 6.4 do not.
+
+The coefficient ring `R` is not zero: Section 6 proves that the class of the affine line is transcendental over the integers
+in `R`, and that `1 - 𝕃` is not a unit. The projectivized normal bundle in Proposition 6.3 is constructed as a scheme, by gluing
+the projective spectra of the symmetric algebras of the conormal modules.
+
+The tables in the READMEs of [Section 2](section%202/README.md), [Section 3](section%203/README.md),
+[Section 4](section%204/README.md), [Section 5](section%205/README.md) and [Section 6](section%206/README.md) go from the items of
+the paper to their Lean declarations.
 
 ## Building
 

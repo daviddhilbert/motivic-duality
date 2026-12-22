@@ -194,7 +194,7 @@ theorem two_nsmul_eigen_le (n : ℤ) {x : M} (hx : x ∈ Ψ.eigen n) : 2 • x �
 
 /-- **Proposition 6.5**, formal version: `2 E_n(S) ⊆ T_n(S) ⊆ E_n(S)`. In particular the quotient
 `E_n(S) / T_n(S)` is annihilated by `2`. -/
-theorem proposition_6_4 (n : ℤ) :
+theorem eigen_description (n : ℤ) :
     (∀ x ∈ Ψ.eigen n, 2 • x ∈ G.tate n) ∧ G.tate n ≤ Ψ.eigen n :=
   ⟨fun _ hx => G.two_nsmul_eigen_le n hx, G.tate_le_eigen n⟩
 

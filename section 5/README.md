@@ -34,10 +34,11 @@ Theorem 3.3 (the involutivity of `D` and `D_S`) and Proposition 4.2 (the involut
 | Proposition 5.2, the inverse image of a pair and the restrictions `p_U`, `p_S` | `OpenClosedPair.Map`, `pair_preimage`, `map_of_preimage`, `map_open_part`, `map_closed_part` | `OpenClosedPairs` | done |
 | Proposition 5.2, base change `i^* p_! = (p_S)_! i'^*` and `v^* j_! = j'_! (v_U)^*` | `proposition_5_2_base_change`, `proposition_5_2_base_change_open` | `OpenClosedPairs` | done |
 | Proposition 5.2 for proper maps and for open immersions, and the same for `Λ_F` | `proposition_5_2_proper`, `proposition_5_2_open`, `proposition_5_2_proper_refined`, `proposition_5_2_open_refined` | `Naturality` | done |
-| After Proposition 5.2: the second identity does not extend to closed immersions | `proposition_5_2_not_closed`, `proposition_5_2_closed_collapse` | `BasicPuncture` | partial: in an example the two sides are the elements `1` and `0` of `R`; that `R` is not the zero ring is not proved |
+| After Proposition 5.2: the second identity does not extend to closed immersions | `proposition_5_2_not_closed`, `proposition_5_2_closed_collapse` | `BasicPuncture` | done: in an example the two sides are the elements `1` and `0` of `R`; that `1 ≠ 0` in `R` is proved in [Section 6](../section%206/README.md), `lunit_transcendence` |
 | After Proposition 5.2: duality exchanges `v^*` and `v^! = D v^* D` | `extraordinaryRestrict`, `extraordinary_exchange` | `Boundaries` | done † |
 
 The formal arguments, for modules with the four operations and refined involutions, are in `Formalism` (`RefinedInvolution.Pair`); the pair of a variety is
 `OpenClosedPair.toPair` †.
 
-Two remarks are not formalized: the comparison of `j_*` and `i^* j_*` with the operations of the literature, and that `1 - 𝕃` is not a unit of `R`. No statement depends on them.
+One remark is not formalized: the comparison of `j_*` and `i^* j_*` with the operations of the literature. No statement depends on it. That `1 - 𝕃` is not a unit of `R` is proved in
+[Section 6](../section%206/README.md), `one_sub_lunit_not_unit`.

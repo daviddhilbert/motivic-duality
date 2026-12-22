@@ -1,4 +1,27 @@
+import MotivicDualitySection6.AffineOrigin
+import MotivicDualitySection6.AmbientBoundary
+import MotivicDualitySection6.Arrangements
+import MotivicDualitySection6.Axes
+import MotivicDualitySection6.Classes
+import MotivicDualitySection6.Compactifications
+import MotivicDualitySection6.ConormalCharts
+import MotivicDualitySection6.ConormalModule
+import MotivicDualitySection6.ConormalRank
+import MotivicDualitySection6.Criterion
+import MotivicDualitySection6.Cylinder
 import MotivicDualitySection6.Eigenclasses
 import MotivicDualitySection6.FormalBoundaries
+import MotivicDualitySection6.GeometricBoundary
+import MotivicDualitySection6.Literature
+import MotivicDualitySection6.NormalBundle
+import MotivicDualitySection6.Operations
+import MotivicDualitySection6.PaperStatements
+import MotivicDualitySection6.ProjConormal
+import MotivicDualitySection6.ProjLocalization
+import MotivicDualitySection6.ProjectiveBaseChange
+import MotivicDualitySection6.Sharpness
+import MotivicDualitySection6.SmoothCenter
+import MotivicDualitySection6.SymmetricProj
+import MotivicDualitySection6.Transcendence
 
 /-! # Section 6: Classes satisfying Bittner's equation -/
