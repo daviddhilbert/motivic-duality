@@ -1,0 +1,68 @@
+name: Lean CI
+
+# Builds the whole project and audits its axioms: only propext, Classical.choice and Quot.sound are
+# allowed (scripts/axiom_audit.py).
+#
+# Pushes to main and manual runs use the self-hosted Mac mini when the repository variable
+# USE_SELF_HOSTED is 'true', keeping .lake between runs. The dependencies (Mathlib and the pinned
+# formalizations, tens of GB compiled and mostly in no cache) are not downloaded or built there:
+# scripts/seed_packages.py clones the build kept by the runner of motivic-integration-and-milnor on
+# the same machine, at the same revisions. The first build compiles the few modules it lacks.
+#
+# Pull requests, which may come from forks, stay on a GitHub-hosted runner, where the dependencies
+# cannot be built in reasonable time; they get the light check only.
+
+"on":
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  light-check:
+    name: Light check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+      - name: Check for sorry, axioms, unaudited modules and pins
+        run: python3 scripts/light_check.py
+
+  build:
+    name: Build and axiom audit
+    if: ${{ github.event_name != 'pull_request' }}
+    runs-on: ${{ vars.USE_SELF_HOSTED == 'true' && fromJSON('["self-hosted","macOS","ARM64","diamond-mac-mini"]') || 'ubuntu-latest' }}
+    timeout-minutes: 360
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+          clean: ${{ runner.environment == 'github-hosted' }}
+      - name: Clone the built dependencies kept on this machine
+        if: ${{ runner.environment == 'self-hosted' }}
+        run: >-
+          python3 scripts/seed_packages.py
+          "$RUNNER_WORKSPACE/../../../motivic-integration-and-milnor/_work/motivic-integration-and-milnor/motivic-integration-and-milnor/section 4/.lake/packages"
+      - name: Set up Lean
+        uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64 # v1.7.0
+        with:
+          auto-config: "false"
+          build: "false"
+          use-mathlib-cache: ${{ runner.environment == 'github-hosted' }}
+          use-github-cache: "false"
+      - name: Build
+        run: lake build
+      - name: Axiom audit
+        run: python3 scripts/axiom_audit.py

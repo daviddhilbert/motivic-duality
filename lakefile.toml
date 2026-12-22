@@ -1,0 +1,56 @@
+name = "motivic_duality"
+version = "0.1.0"
+defaultTargets = ["MotivicDuality"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+# The formalization of Forey and Yin's bounded integral. It brings its own pins of
+# ACVF-QE, special-transformations, hilbert-mathlib, integration-in-ACVF and Fubini-theorems.
+[[require]]
+name = "diamond_integral"
+git = "https://github.com/daviddhilbert/diamond-integral.git"
+rev = "91e323df7a010f1e0811aa35aa250b0395e88f47" # release formalization-v1.0
+
+[[lean_lib]]
+name = "MotivicDuality"
+roots = ["MotivicDuality"]
+
+# One library for each section of the paper.
+
+[[lean_lib]]
+name = "MotivicDualitySection2"
+srcDir = "section 2"
+roots = ["MotivicDualitySection2"]
+
+[[lean_lib]]
+name = "MotivicDualitySection3"
+srcDir = "section 3"
+roots = ["MotivicDualitySection3"]
+
+[[lean_lib]]
+name = "MotivicDualitySection4"
+srcDir = "section 4"
+roots = ["MotivicDualitySection4"]
+
+[[lean_lib]]
+name = "MotivicDualitySection5"
+srcDir = "section 5"
+roots = ["MotivicDualitySection5"]
+
+[[lean_lib]]
+name = "MotivicDualitySection6"
+srcDir = "section 6"
+roots = ["MotivicDualitySection6"]
+
+[[lean_lib]]
+name = "MotivicDualitySection7"
+srcDir = "section 7"
+roots = ["MotivicDualitySection7"]
+
+[[lean_lib]]
+name = "MotivicDualitySection8"
+srcDir = "section 8"
+roots = ["MotivicDualitySection8"]
