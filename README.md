@@ -13,7 +13,7 @@ One Lake package in Lean 4.35.0 with Mathlib, with one library for each section 
 | Folder | Section of the paper | Library | Status |
 | --- | --- | --- | --- |
 | [`section 2`](section%202) | Integration and residue-field coefficients | `MotivicDualitySection2` | formalized, except three points of Theorem 2.2 before evaluation, which later sections do not use |
-| [`section 3`](section%203) | Duality by tame descent | `MotivicDualitySection3` | in progress: generation by smooth proper sources, given smooth equivariant compactifications |
+| [`section 3`](section%203) | Duality by tame descent | `MotivicDualitySection3` | formalized, with one hypothesis from the literature; the last sentence of Lemma 3.2, before evaluation, for the trivial action |
 | [`section 4`](section%204) | Retaining the punctured direction | `MotivicDualitySection4` | coefficient algebra; formal part of Proposition 4.2 |
 | [`section 5`](section%205) | Normalized boundaries | `MotivicDualitySection5` | formal part |
 | [`section 6`](section%206) | Classes satisfying Bittner's equation | `MotivicDualitySection6` | formal part |
@@ -24,8 +24,10 @@ One Lake package in Lean 4.35.0 with Mathlib, with one library for each section 
 constructed for Grothendieck groups of varieties, so these are not yet the statements of the paper.
 
 There is no `sorry`, and every declaration passes the axiom audit described below. Section 2 takes no hypothesis from the
-literature. The table in the [README of Section 2](section%202/README.md) goes from the items of the paper to their Lean
-declarations.
+literature. Section 3 takes one, the existence of smooth equivariant compactifications relative to a base with trivial action
+(`EquivariantCompactification`, with sources); it is used for the involutivity and the uniqueness in Theorem 3.3 and for (3.8).
+The tables in the READMEs of [Section 2](section%202/README.md) and [Section 3](section%203/README.md) go from the items of the
+paper to their Lean declarations.
 
 ## Building
 

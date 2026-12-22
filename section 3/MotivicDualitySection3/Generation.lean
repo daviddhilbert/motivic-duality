@@ -1,4 +1,4 @@
-import MotivicDualitySection3.SmoothProper
+import MotivicDualitySection3.Literature
 import MotivicDualitySection3.Dimension
 import MotivicDualitySection2.RelativeConstructible
 

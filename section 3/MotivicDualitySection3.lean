@@ -1,7 +1,29 @@
+import MotivicDualitySection3.UniformizerPowers
+import MotivicDualitySection3.FieldPoints
+import MotivicDualitySection3.Frames
+import MotivicDualitySection3.TwistedSets
+import MotivicDualitySection3.ResidueLabels
+import MotivicDualitySection3.LabelTransfer
+import MotivicDualitySection3.BaseSets
+import MotivicDualitySection3.ProductTwists
+import MotivicDualitySection3.RelativeTwist
+import MotivicDualitySection3.Relabelling
+import MotivicDualitySection3.AbsoluteTwist
+import MotivicDualitySection3.ExternalTwists
+import MotivicDualitySection3.TwistRules
+import MotivicDualitySection3.ProperTube
+import MotivicDualitySection3.TubeLift
+import MotivicDualitySection3.ProperTubeResidue
+import MotivicDualitySection3.SmoothProper
+import MotivicDualitySection3.Literature
 import MotivicDualitySection3.Dimension
 import MotivicDualitySection3.Generation
 import MotivicDualitySection3.Products
 import MotivicDualitySection3.ProjectiveSpace
-import MotivicDualitySection3.SmoothProper
+import MotivicDualitySection3.Duality
+import MotivicDualitySection3.DualityTheorem
+import MotivicDualitySection3.PuncturedLine
+import MotivicDualitySection3.Evaluations
+import MotivicDualitySection3.PaperStatements
 
 /-! # Section 3: Duality by tame descent -/
