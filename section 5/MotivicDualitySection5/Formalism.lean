@@ -197,7 +197,7 @@ theorem boundaryF_jPull {n : ℕ} {x : MX} (h : T.FX.F (of L x) = a L ^ n • of
     T.FX_iPush, smul_sub, smul_smul, hu, one_smul, map_sub, map_smul, map_iPull_iPush, map_of]
 
 /-- (6.3), formal version: the boundary of `j^* x` for an eigenclass `x` on `X`, when `i^* x` is a
-combination of eigenclasses of smaller index. -/
+combination of eigenclasses of index at most `n`. -/
 theorem boundary_jPull {ι : Type*} (s : Finset ι) (m : ι → ℤ) (r : ι → ℕ) (z : ι → MS) {n : ℕ}
     {x : MX} (h : T.FX.F (of L x) = a L ^ n • of L x)
     (hz : ∀ ν ∈ s, T.FS.F (of L (z ν)) = a L ^ r ν • of L (z ν)) (hr : ∀ ν ∈ s, r ν ≤ n)
@@ -217,6 +217,30 @@ theorem boundary_jPull {ι : Type*} (s : Finset ι) (m : ι → ℤ) (r : ι →
   congr 1
   rw [← one_smul (CoeffAlg L) (of L (z ν)), smul_smul, mul_one, ← sub_smul, one_sub_aInv_pow,
     mul_smul, ofR_smul_of, P_smul_of]
+
+section Naturality
+
+variable {MX' MU' MS' : Type*} [AddCommGroup MX'] [Module R MX'] [AddCommGroup MU'] [Module R MU']
+  [AddCommGroup MS'] [Module R MS'] (T' : Φ.Pair MX' MU' MS')
+
+/-- **Proposition 5.2**, formal version. It covers proper pushforward and open restriction: a
+transformation of pairs that commutes with `j_!`, `i^*` and the refined involutions commutes with
+the normalized boundary. -/
+theorem boundary_natural (fX : MX →ₗ[R] MX') (fU : MU →ₗ[R] MU') (fS : MS →ₗ[R] MS')
+    (hj : ∀ x, fX (T.jPush x) = T'.jPush (fU x)) (hi : ∀ x, fS (T.iPull x) = T'.iPull (fX x))
+    (hX : ∀ z, T'.FX.F (map fX z) = map fX (T.FX.F z))
+    (hU : ∀ z, T'.FU.F (map fU z) = map fU (T.FU.F z)) (x : MU) :
+    fS (T.boundary x) = T'.boundary (fU x) := by
+  have hj' : ∀ z : RefinedModule L MU, map fX (map T.jPush z) = map T'.jPush (map fU z) := fun z => by
+    ext <;> simp [hj]
+  have hi' : ∀ z : RefinedModule L MX, map fS (map T.iPull z) = map T'.iPull (map fX z) := fun z => by
+    ext <;> simp [hi]
+  have h : map fS (T.boundaryF (of L x)) = T'.boundaryF (of L (fU x)) := by
+    rw [boundaryF_apply, boundaryF_apply, jStar_apply, jStar_apply, hi', ← hX, hj', ← hU, map_of]
+  rw [boundaryF_of, boundaryF_of, P_smul_of, P_smul_of, map_ofP] at h
+  exact ofP_injective h
+
+end Naturality
 
 end Pair
 
