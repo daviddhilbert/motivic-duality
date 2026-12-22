@@ -1,6 +1,19 @@
 import MotivicDualitySection4.CoefficientAlgebra
 import MotivicDualitySection4.Extension
+import MotivicDualitySection4.FiniteUnions
 import MotivicDualitySection4.GammaWeights
+import MotivicDualitySection4.Literature
+import MotivicDualitySection4.LogTensor
+import MotivicDualitySection4.LogVolume
+import MotivicDualitySection4.LogWeight
+import MotivicDualitySection4.PaperStatements
+import MotivicDualitySection4.Presentations
+import MotivicDualitySection4.RadialBoundary
 import MotivicDualitySection4.RefinedInvolution
+import MotivicDualitySection4.RefinedPairing
+import MotivicDualitySection4.RefinedTheorem
+import MotivicDualitySection4.RefinedTwist
+import MotivicDualitySection4.ScissorsPlane
+import MotivicDualitySection4.UnitBall
 
 /-! # Section 4: Retaining the punctured direction -/

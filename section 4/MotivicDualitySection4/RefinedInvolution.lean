@@ -9,8 +9,8 @@ The properties are bundled in two structures:
 * `RefinedInvolution L`: a ring involution `F` of the coefficient algebra with `F(P) = -L⁻¹ P`;
 * `RefinedInvolution.OnModule Φ M`: an `F`-semilinear involution of `M ⊕ P M`.
 
-They are interfaces, not hypotheses on the literature: the geometric part of the formalization has to
-construct them for the Grothendieck groups of varieties.
+They are interfaces, not hypotheses on the literature: `RefinedTheorem` constructs them for the Grothendieck
+groups of varieties, with `F` and `F_S` the refined volume of the twist.
 -/
 
 set_option autoImplicit false

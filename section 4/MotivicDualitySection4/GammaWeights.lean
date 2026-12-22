@@ -35,6 +35,17 @@ theorem gammaWeight_succ (l : ℕ) (b g : ℤ) :
       ((b : CoeffAlg L) * (ofR L ((L : R) - 1) + P L) - (g : CoeffAlg L) * P L) := by
   rw [gammaWeight]; push_cast; ring
 
+/-- The two weights `c + P` and `-P` have zero product, and each squares to `c` times itself. -/
+theorem weights_orthogonal :
+    (ofR L ((L : R) - 1) + P L) * -P L = 0 ∧
+      (ofR L ((L : R) - 1) + P L) ^ 2 = ofR L ((L : R) - 1) * (ofR L ((L : R) - 1) + P L) ∧
+      (-P L) ^ 2 = ofR L ((L : R) - 1) * -P L := by
+  have hP := P_mul_P (L := L)
+  refine ⟨?_, ?_, ?_⟩
+  · linear_combination -hP
+  · linear_combination hP
+  · linear_combination hP
+
 /-- Additivity in the pair of Euler characteristics. -/
 theorem gammaWeight_add (l : ℕ) (b g b' g' : ℤ) :
     gammaWeight L l (b + b') (g + g') = gammaWeight L l b g + gammaWeight L l b' g' := by
