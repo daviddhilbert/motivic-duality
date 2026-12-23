@@ -1,6 +1,7 @@
 import MotivicDualitySection7.CyclicVolume
 import MotivicDualitySection7.Corollaries
 import MotivicDualitySection7.PowerCheck
+import MotivicDualitySection7.MonomialAction
 
 /-!
 # Paper statements for Section 7 (cyclic covers and the nearby tube)
@@ -57,9 +58,13 @@ statements are unconditional; in particular Lemmas 7.1–7.3, Propositions 7.4 a
     object of `B_m` has a decomposition (`JointPresentation`) with the same residue objects and labels (as objects) and, as value-group
     pieces, the cones over the same families.
   * The bounded lift is chosen over `ℂ ∪ {t}` instead of the henselization of `k(t)`, and transported to every `τ` by Lemma 7.1 applied to
-    definable sets of parameters; no automorphism is used. The monomial map (7.5), its formula and the action it induces are steps of the
-    proof, not separate statements. The integer `N` clears the denominators of the rational values of the residue factors, which also
-    takes care of the finite monodromy.
+    definable sets of parameters; no automorphism is used. The integer `N` clears the denominators of the rational values of the residue
+    factors, which also takes care of the finite monodromy.
+  * (7.5): the monomial map is the relation `NormalizedTuple` (`y_j = y₀_j r^{m q_j}`, written `r^{l e_j}` with `m = N l`, `e_j = N q_j`),
+    from which the joint presentation is built. On the fibres of a coefficient set definable over `ℂ` it is a bijection that preserves
+    labels (`eq_7_5`). Under `r ↦ ζ⁻¹ r` with `ζ^m = 1`, the normalized tuple of a fixed `y` becomes `(ζ^{m q_j} y₀_j)_j`, which is
+    `ρ(ζ^{m/N})(y₀)` for the action `ρ` of (2.4) (`monodromyAction`), with the same coefficient set and label (`eq_7_5_action`). The
+    associated families `T_u ×^{μ_N} Y_ν` are not formed: the coefficient families are given by their fibres over the parameter.
 * **Lemma 7.3** is proved for any family of value-group sets definable over `ℂ` with positive radial coordinate, without
   boundedness: the cone has `χ_b = 0` and `χ_g = −χ_g` of the fibre (`lemma_7_3_general`); with a bounded fibre, `χ_g = −χ_b`
   (`lemma_7_3`). (7.7) is `gammaWeight_cone` of Section 4 and its form `P_mul_gammaWeight` without boundedness.
@@ -190,5 +195,57 @@ theorem lemma_7_1 {n : ℕ} (U : Set (Fin (n + 1) → 𝕌)) (hU : CCs.Definable
     rintro _ ⟨c, rfl⟩
     exact ⟨(ambientComplexFieldHom ambient.e c).property, CC_mem ambient _ (CC_complex ambient c) _⟩
   exact positive_type (EE ambient) (EE_value ambient) ambient.hc hC U hU hτ0 hτ0' hτ hτ' ys hys hres
+
+section Monomial
+
+open MotivicDuality.Section2.Labelled (RV0U)
+open DiamondIntegral.Section2 (rv)
+open DiamondIntegral.Section8.Milnor (tN)
+
+/-- **(7.5)**, the monomial map. For `m = N l` and `r = rv(w)` in the parameter range, and a coefficient set `R` definable over `ℂ` whose
+points over `rv(t)` have slopes `e_j ∈ E_j` (values `v(t)^{q_j}`, `q_j = e_j / N`), the relation `NormalizedTuple` is the graph of a
+bijection from the fibre of `R` over `u = rv(t) r^m` to its fibre over `rv(t)`, `(v_j)_j ↦ (v_j r^{-l e_j})_j = (v_j r^{-m q_j})_j`, and it
+preserves every label set definable over `ℂ`. -/
+theorem eq_7_5 {n a N l : ℕ} {E : Fin n → Finset ℤ} {m : ℕ+} (hN : 0 < N) (hm : (m : ℕ) = N * l) {r : RV0U} (hr : r ∈ Rm m)
+    {R : Set (Unit ⊕ Fin n → 𝕌)} (hR : CCs.Definable LRV R)
+    (hE : ∀ y₀ : Fin n → RV0U, Sum.elim (fun _ => (rv 𝕌 (tN ambient)).val) (fun i => (y₀ i).val) ∈ R →
+      ∀ i, ∃ e ∈ E i, y₀ i = 0 ∨ Values.vrv (y₀ i) ^ N = Values.vrv (rv 𝕌 (tN ambient)) ^ e) :
+    (∀ y : Fin n → RV0U, Sum.elim (fun _ => (rv 𝕌 (tN ambient) * r ^ (m : ℕ)).val) (fun i => (y i).val) ∈ R →
+        ∃! y₀, NormalizedTuple N E m l r y y₀) ∧
+      (∀ y₀ : Fin n → RV0U, Sum.elim (fun _ => (rv 𝕌 (tN ambient)).val) (fun i => (y₀ i).val) ∈ R →
+        ∃! y, NormalizedTuple N E m l r y y₀) ∧
+      (∀ y y₀ : Fin n → RV0U, NormalizedTuple N E m l r y y₀ →
+        (Sum.elim (fun _ => (rv 𝕌 (tN ambient) * r ^ (m : ℕ)).val) (fun i => (y i).val) ∈ R ↔
+          Sum.elim (fun _ => (rv 𝕌 (tN ambient)).val) (fun i => (y₀ i).val) ∈ R)) ∧
+      (∀ y y₀ : Fin n → RV0U, NormalizedTuple N E m l r y y₀ →
+        ∀ (L : Set (Unit ⊕ (Fin n ⊕ Fin a) → 𝕌)), CCs.Definable LRV L →
+          ∀ v : Fin a → RV0U, (∀ i, Values.vrv (v i) = 1) →
+            (Sum.elim (fun _ => (rv 𝕌 (tN ambient) * r ^ (m : ℕ)).val) (fun i => (Sum.elim y v i).val) ∈ L ↔
+              Sum.elim (fun _ => (rv 𝕌 (tN ambient)).val) (fun i => (Sum.elim y₀ v i).val) ∈ L)) :=
+  monomial_map hN hm hr hR hE
+
+/-- **The action after (7.5).** For `m = N l`, `r` in the parameter range and `ζ ∈ μ_m` (an element of `RV` with `ζ^m = 1`), the parameter
+`u = rv(t) r^m` is unchanged under `r ↦ ζ⁻¹ r`. If `y₀` is the normalized tuple of `y` at `r`, with valuation vector `q = e / N`, then the
+normalized tuple of the same `y` at `ζ⁻¹ r` is `(ζ^{l e_j} y₀_j)_j = (ζ^{m q_j} y₀_j)_j`, and it is the only one. It lies in the same fibres
+as `y₀` of every set definable over `ℂ`, and carries the same label. Since `ζ^l = ζ^{m/N}` lies in `μ_N`, the new tuple is `ρ(ζ^l)(y₀)` for the
+action `ρ(ε)(y_j) = ε^{N q_j} y_j` of (2.4) (`monodromyAction`): the action is the inflation of (2.4) along `μ_m → μ_N`, `ζ ↦ ζ^{m/N}`. -/
+theorem eq_7_5_action {n a N l : ℕ} {E : Fin n → Finset ℤ} {m : ℕ+} (hN : 0 < N) (hm : (m : ℕ) = N * l) {r ζ : RV0U}
+    (hr : r ∈ Rm m) (hζ : ζ ^ (m : ℕ) = 1) {y y₀ : Fin n → RV0U} (h : NormalizedTuple N E m l r y y₀) :
+    ∃ e : Fin n → ℤ, (∀ i, e i ∈ E i) ∧
+      (∀ i, y₀ i = 0 ∨ Values.vrv (y₀ i) ^ N = Values.vrv (rv 𝕌 (tN ambient)) ^ e i) ∧
+      NormalizedTuple N E m l (ζ⁻¹ * r) y (fun i => ζ ^ ((l : ℤ) * e i) * y₀ i) ∧
+      (∀ y₁, NormalizedTuple N E m l (ζ⁻¹ * r) y y₁ → y₁ = fun i => ζ ^ ((l : ℤ) * e i) * y₀ i) ∧
+      (∀ (R : Set (Unit ⊕ Fin n → 𝕌)), CCs.Definable LRV R →
+        (Sum.elim (fun _ => (rv 𝕌 (tN ambient)).val) (fun i => (ζ ^ ((l : ℤ) * e i) * y₀ i).val) ∈ R ↔
+          Sum.elim (fun _ => (rv 𝕌 (tN ambient)).val) (fun i => (y₀ i).val) ∈ R)) ∧
+      (∀ (L : Set (Unit ⊕ (Fin n ⊕ Fin a) → 𝕌)), CCs.Definable LRV L →
+        ∀ v : Fin a → RV0U, (∀ i, Values.vrv (v i) = 1) →
+          (Sum.elim (fun _ => (rv 𝕌 (tN ambient)).val)
+              (fun i => (Sum.elim (fun i => ζ ^ ((l : ℤ) * e i) * y₀ i) v i).val) ∈ L ↔
+            Sum.elim (fun _ => (rv 𝕌 (tN ambient)).val) (fun i => (Sum.elim y₀ v i).val) ∈ L)) ∧
+      (ζ ^ l) ^ N = 1 ∧ (fun i => ζ ^ ((l : ℤ) * e i) * y₀ i) = monodromyAction e (ζ ^ l) y₀ :=
+  monomial_action hN hm hr hζ h
+
+end Monomial
 
 end MotivicDuality.Section7

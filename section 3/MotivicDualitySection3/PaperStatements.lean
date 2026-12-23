@@ -1,3 +1,4 @@
+import MotivicDualitySection2.SmoothTubeStrata
 import MotivicDualitySection3.TwistRules
 import MotivicDualitySection3.ProperTubeResidue
 import MotivicDualitySection3.DualityTheorem
@@ -13,8 +14,8 @@ proved from the modules of `MotivicDualitySection3`.
 ## How the objects are represented
 
 * **(3.1), the twist.** The twist is formalized through its points and their coordinates; the variety obtained by descent is not constructed
-  as a scheme. The points of the twist of `Y` over the algebraic closure are the points `y` of `Y`, through a compatible system of
-  roots of `t`. For an equivariant closed embedding of an affine variety with weights `q_i = b_i / N`, the point `y` has the invariant
+  as a scheme. The set that the twist of `Y` defines in the ambient model is the set of points `y` of `Y` there, through a compatible
+  system of roots of `t`. For an equivariant closed embedding of an affine variety with weights `q_i = b_i / N`, the point `y` has the invariant
   coordinates `s ^ b_i * y_i` with `s ^ N = t` (`frame`), and the set of these coordinates is defined over the ground field and does not
   depend on `s`, `N` or `b` (`eq_3_1`, `eq_3_1_level`); two pairs `(s, y)` have the same coordinates exactly when they are in one orbit of the
   action of (3.1) (`eq_3_1_orbits`). For a general variety a set of points is measured on a finite family of embedded affine charts that
@@ -33,13 +34,15 @@ proved from the modules of `MotivicDualitySection3`.
 Bittner's duality is not defined separately. It is an additive map that inverts `𝕃` and has the normalization (3.6), and by
 `theorem_3_3_unique` and `theorem_3_3_unique_point` there is only one such map.
 
-## Proved in a corrected form
+## Lemma 3.2
 
-* **Lemma 3.2, the last sentence** (before evaluation, the tube has the residue-field representative of degree `n`) is false for
-  nontrivial actions: for the sign action on the projective line, the class of the tube is not the class of the residue points placed in
-  degree one. It is proved for trivial action (`lemma_3_2_unevaluated`), as an equality of classes of labelled VF objects: the tube is the
-  lift of the object of residue points. The evaluated formulas (3.6), and the bound on the degree, hold
-  for every good action (`lemma_3_2_b`, `lemma_3_2_g`, `lemma_3_2_bounded`).
+* The evaluated formulas (3.6), and the bound on the degree, hold for every good action (`lemma_3_2_b`, `lemma_3_2_g`,
+  `lemma_3_2_bounded`).
+* Before evaluation, `T_S(Y)` is given by (2.16′) for every good action (`lemma_3_2_strata`). This is an equality of classes of labelled VF
+  objects: `T_S(Y)` is the sum, over a finite partition of `Y` into invariant locally closed pieces, of the lifts of their residue
+  objects times open balls with radii in `[0, 1)`.
+* For the trivial action, `T_S(Y)` is the lift of one residue object of degree `n` that represents `[Y → S]` (`lemma_3_2_unevaluated`,
+  `lemma_3_2_representative`).
 -/
 
 set_option autoImplicit false
@@ -53,6 +56,16 @@ open MotivicDuality.Section2 MotivicDuality.Section2.Labelled
 open AlgebraicGeometry CategoryTheory
 open DiamondIntegral.Section5 DiamondIntegral.Section5.EquivariantVariety
 open DiamondIntegral.Section5.PuiseuxOriginal DiamondIntegral.Section8.Hm
+open DiamondIntegral.Section2 (rv)
+open DiamondIntegral.Section8.Closed (ambient)
+open DiamondIntegral.Section8.GammaCells (qpow)
+open DiamondIntegral.Section8.PuiseuxValues (uniformizerValue)
+open SpecialTransformations.Milestone0 SpecialTransformations.Milestone0.LRV
+
+/-- The inclusions of the pieces of a residue chart are immersions. -/
+local instance section3PaperStatementsPieceImmersion {S : Object} (c : ResidueChart S) (k : c.pres.index) :
+    IsImmersion (c.pres.inclusion k).hom :=
+  c.pres.immersion k
 
 /-! ### The canonical twist -/
 
@@ -164,10 +177,77 @@ alias lemma_3_2_bounded := relTwist_mem_boundedOfDegree
 /-- Lemma 3.2: before evaluation, with labels, `T_S(Y)` is the class of the smooth tubes of `Y`, for every good action. -/
 alias lemma_3_2_tube := relTwist_eq_smoothTubeClass
 
-/-- Lemma 3.2, the last sentence, for trivial action. -/
+/-- Lemma 3.2, before evaluation, for every good action: the class of `T_S(Y)`, with its labels, is given by (2.16′). Here `p : Y → S` is
+proper, `Y` is smooth of pure dimension `n`, and `P` is any presentation of `Y` by embedded affine charts. There are a finite partition
+of `Y` into invariant locally closed pieces `Y_ν` of dimension at most `n - j_ν`, and radii `q_ν,i ∈ [0, 1)`, with
+`T_S(Y) = Σ_ν 𝓛([Y_ν]_{n-j_ν}) · ∏ [𝔪_{q_ν,i}]`.
+
+On the piece `k` of the residue chart of `S`, `V ν k` is the labelled residue object `[Y_ν]_{n-j_ν}`. It is totally finite, its
+coordinates have finitely many valuations, and its value is the class of `Y_ν → S` over the piece. It is pinned down as follows.
+* The piece `Y_ν` lies in the chart `α ν` of `P`, through the immersion `g ν`.
+* `encode` is a bijection from the residue points of `Y_ν` over the piece `k` to the points of `V ν k`.
+* The label of the point of `u` is the label of the image in `S` of any integral lift `x` of `u`.
+* The point of `u` is the tuple of leading terms `rv(s^{b_i} x_i)` of the coordinates `i` in `T`, followed by the label. Here `s` is a root
+  of the uniformizer of order `P.N (α ν)`, and `T` lists the coordinates of the chart that do not vanish at these residue points. -/
+theorem lemma_3_2_strata {Y S : Object} (P : TubePresentation Y) (p : Morphism Y S) [IsProper p.hom] (c : ResidueChart S)
+    (hS : TrivialAction S) {n : ℕ} [SmoothOfRelativeDimension n Y.toC] :
+    ∃ (I : Type) (_ : Fintype I) (Yν : I → Object) (ι : ∀ ν, Morphism (Yν ν) Y)
+      (α : I → P.ι) (g : ∀ ν, Morphism (Yν ν) (P.U (α ν)))
+      (jν : I → ℕ) (qν : ∀ ν, Fin (jν ν) → ℚ)
+      (V : ∀ ν (k : c.pres.index), LabelledRVObject (c.labels k).toGammaGroundDefSet (n - jν ν))
+      (hV : ∀ ν k, IsTotallyFinite (V ν k)),
+      (∀ ν, ι ν = (P.incl (α ν)).comp (g ν)) ∧
+      (∀ ν, IsImmersion (g ν).hom) ∧
+      (∀ ν, IsImmersion (ι ν).hom) ∧
+      (∀ ν, IsLocallyClosed (Set.range (ι ν).hom)) ∧
+      (∀ ν, Y.Invariant (Set.range (ι ν).hom)) ∧
+      (∀ y : Y.scheme, ∃! ν, y ∈ Set.range (ι ν).hom) ∧
+      (∀ ν, jν ν ≤ n) ∧
+      (∀ ν, topologicalKrullDim (Yν ν).scheme ≤ ((n - jν ν : ℕ) : WithBot ℕ∞)) ∧
+      (∀ ν i, 0 ≤ qν ν i ∧ qν ν i < 1) ∧
+      (∀ ν k (i : Fin (V ν k).arity),
+        ((fun x : Fin (V ν k).arity → RV0U => SpecialTransformations.Section3.Values.vrv (x i)) ''
+          (V ν k).domain.carrier).Finite) ∧
+      (∀ ν k, RelRES.realize (c.labels k) (evalB (V ν k) (hV ν k)) =
+        K0.push (c.emb k) (K0.restrict (c.pres.inclusion k) (K0.cls ⟨Yν ν, p.comp (ι ν)⟩))) ∧
+      (∀ ν k, ∃ (s : VFU) (a : ℕ) (T : Fin a ↪ Fin (P.m (α ν))) (h : (V ν k).arity = a + c.dim k),
+        s ^ (P.N (α ν) : ℕ) = twistUniformizer ∧
+        ∃ encode : {x : (P.U (α ν)).Points (IsLocalRing.ResidueField 𝒪U) //
+            x.closedImage ∈ Set.range (g ν).hom ∧
+            (x.map (p.comp (P.incl (α ν)))).closedImage ∈ Set.range (c.pres.inclusion k).hom} →
+            (V ν k).domain,
+          Function.Bijective encode ∧
+          (∀ u (x : (P.U (α ν)).Points 𝒪U)
+            (hp : (x.map (p.comp (P.incl (α ν)))).closedImage ∈ Set.range (c.pres.inclusion k).hom),
+            reduceLocalPoint x = u.val →
+            (V ν k).label (encode u) =
+              c.labelOf k (smoothTubeImageTuple (p.comp (P.incl (α ν))) c k x hp)) ∧
+          (∀ u (x : (P.U (α ν)).Points 𝒪U)
+            (hp : (x.map (p.comp (P.incl (α ν)))).closedImage ∈ Set.range (c.pres.inclusion k).hom),
+            reduceLocalPoint x = u.val →
+            (encode u).val ∘ Fin.cast h.symm =
+              Fin.append (fun i => rv 𝕌 (s ^ P.b (α ν) (T i) *
+                  affinePointsEquiv (P.q (α ν)) VFU
+                    ((x.baseChange ambientIntegralInclusion).map (P.emb (α ν))) (T i)))
+                (c.labelOf k (smoothTubeImageTuple (p.comp (P.incl (α ν))) c k x hp)).val) ∧
+          (∀ (u : {x : (P.U (α ν)).Points (IsLocalRing.ResidueField 𝒪U) //
+              x.closedImage ∈ Set.range (g ν).hom ∧
+              (x.map (p.comp (P.incl (α ν)))).closedImage ∈ Set.range (c.pres.inclusion k).hom})
+            (i : Fin (P.m (α ν))),
+            affinePointsEquiv (P.q (α ν)) (IsLocalRing.ResidueField 𝒪U)
+              (u.val.map (P.emb (α ν))) i = 0 ↔ i ∉ Set.range T)) ∧
+      relTwist hS c (K0.cls ⟨Y, p⟩) = ∑ ν, fun k =>
+        KLabelledVF.cls (((V ν k).liftObject (hV ν k)).scale
+          (smoothTubeOpenBallProduct (fun i => qpow (uniformizerValue ambient) (qν ν i))
+            (fun i => smoothTube_qpow_definable (qν ν i)))) := by
+  rw [relTwist_eq_smoothTubeClass P p c hS]
+  exact smoothTubeClass_eq_strata_residue P p c hS
+
+/-- Lemma 3.2, before evaluation, for the trivial action: `T_S(Y)` is the lift of one residue object of degree `n` that represents
+`[Y → S]`. -/
 alias lemma_3_2_unevaluated := relTwist_residue_representative
 
-/-- Lemma 3.2, the last sentence, for trivial action: the points, labels and structural map of the representative. -/
+/-- Lemma 3.2, before evaluation, for the trivial action: the points, labels and structural map of the representative. -/
 alias lemma_3_2_representative := residueObject_represents
 
 /-- (3.7): `D(𝕃) = Vol_g(VF) = 1 - (𝕃 - 1) 𝕃⁻¹ = 𝕃⁻¹`. -/

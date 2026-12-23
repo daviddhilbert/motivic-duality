@@ -26,6 +26,10 @@ names, proved from the modules of `MotivicDualitySection4`.
   `KVF S c` is their Grothendieck group. On each piece of the chart the labels lie in a definable set `Λ` of residue points, and
   `logEval Λ` is the refined evaluation of the group of `RV` objects labelled by `Λ` modulo the special relation. The refined volume
   `volLog c` is assembled from the pieces, and does not depend on `c`.
+  The conventions are those of the text. In a labelled `RV` object the structural map is finite-to-one on each fibre of the label. Besides
+  the balancing and the special relation, the evaluation respects the coefficient translations (2.1′), which identify `[X] ⊗ [C]` with
+  `[X] ⊗ [C + δ]` when the residue object `X` has a function with values of valuation `δ`: the two Euler characteristics, hence `G_ℓ`,
+  are invariant under translation.
 * **(4.12).** `Fpt` is `F` on `𝓡`, and `FS hS` is `F_S` on `𝓜_S`.
 
 ## Proved from the literature input
@@ -35,14 +39,9 @@ names, proved from the modules of `MotivicDualitySection4`.
 
 ## Differences from the text
 
-* **Proposition 4.1, the quotient.** The refined evaluation is constructed on the group of labelled `RV` objects whose structural
-  map is finite-to-one on each fibre of the label, modulo the special relation. This is the group in which the labelled integral of
-  Section 2 takes its values.
-* **Proposition 4.1, the relations.** Besides the relations listed in the proof, the evaluation respects the identification of
-  `[X] ⊗ [C]` with `[X] ⊗ [C + δ]` when the residue object `X` has a function with values of valuation `δ`. The two Euler
-  characteristics, hence `G_ℓ`, are invariant under translation.
-* **(4.13)** is deduced from the fact that the class of the twist is bounded of degree `n`, with (4.10), and not from a
-  representative before evaluation, which does not exist for nontrivial actions.
+* **(4.13), the proof.** The statement is that of the text. The text derives it from the decomposition (2.16′) of the class of the twist
+  into lifts of residue pieces times fractional balls `𝔪_q`, with `Vol_log(𝔪_q) = a`. Here it is derived from (4.10), since the class
+  of the twist is bounded of degree `n`. The value `Vol_log(𝔪_q) = a` is contained in `unit_ball`, which allows any definable radius.
 -/
 
 set_option autoImplicit false
@@ -357,7 +356,8 @@ theorem proposition_4_2_eg_P :
   · rw [map_neg, map_sub, map_one, duality_Lunit, mul_sub, mul_one, Units.inv_mul]
     ring
 
-/-- An `F`-semilinear map on `𝓜_S` with the normalization (4.13) is `F_S`. -/
+/-- Uniqueness of `F_S`: a map on `𝓜_S` which is semilinear over the involution `F` of the coefficient algebra `𝓡` and has the
+normalization (4.13) is `F_S`. The semilinearity is part of the hypothesis. -/
 alias proposition_4_2_unique := FS_unique
 
 /-- Proposition 4.2 over a point, as a refined involution of the coefficient algebra whose duality is `D`. -/

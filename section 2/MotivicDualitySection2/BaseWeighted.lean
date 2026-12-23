@@ -30,6 +30,14 @@ local instance baseWeightedPresentationImmersion {B : Object} {P : Set B.scheme}
     (p : ImmersedPresentation B P) (j : p.index) : IsImmersion (p.inclusion j).hom :=
   p.immersion j
 
+/-- The normalization `u · (1 - W((0, ∞))) = 1` already makes the image `u` of the degree-one point a unit, so the field
+`u_unit` of a weight follows from `sigma`. -/
+theorem GammaWeight.isUnit_of_sigma {C : Type*} [CommRing C] [Algebra Rloc C] (W : GammaWeight C) : IsUnit W.u :=
+  IsUnit.of_mul_eq_one (1 - W.w 1 gammaGroundGammaPositiveTail) (by
+    have h := W.sigma
+    simp only [GammaWeight.w]
+    linear_combination h)
+
 variable {C : Type*} [CommRing C] [Algebra Rloc C] [Module.Free Rloc C]
 variable {S : Object} {e : ℕ} {Λ : ResidueLabels e}
 

@@ -36,7 +36,8 @@ source proper over the open part, for the generation of `R_S` by smooth proper c
 | (6.9) for a smooth proper source | `eq_6_9_smoothProper` | `Cylinder` | done |
 | `G_n(S) = ∂ G_{n+1}(S × 𝔾ₘ)` | `eq_6_9_geom` | `Cylinder` | done † |
 | The projection `𝔾ₘ × 𝔾ₘ → 𝔾ₘ` | `torus_example`, `torus_example_fails` | `Criterion`, `Sharpness` | done † |
-| (6.10); the boundary can kill a nonzero defect | `eq_6_10`, `defect_killed` | `Criterion`, `Sharpness` | done † |
+| (6.10) | `eq_6_10` | `Criterion` | done † |
+| After (6.10): the boundary can kill a nonzero defect; the class of a point of `𝔾ₘ` for the pair `(𝔸¹, {0})` | `defect_killed_point`, `defect_killed` | `Sharpness` | done |
 | Proposition 6.5, (6.11), and the norm in its proof | `proposition_6_5`, `proposition_6_5_norm` | `Eigenclasses`, `Classes` | done †; the inclusion `T_n(S) ⊆ E_n(S)` is unconditional |
 | Proposition 6.5, consequences for the quotient and after adjoining `1/2` | `proposition_6_5_quotient`, `proposition_6_5_half` | `Criterion` | done † |
 
@@ -45,7 +46,8 @@ The formal arguments, for modules with refined involutions, are in `Eigenclasses
 ## The class `𝕃` in the coefficient ring
 
 `Transcendence` proves, without a hypothesis from the literature, that `𝕃` is transcendental over `ℤ` in `R` and that `1 - 𝕃` is not a unit in `R`. In particular `R ≠ 0`. Forgetting the action of the roots of
-unity maps `R` to the localized Grothendieck ring of definable sets of the field `ℂ`, where point counts over large finite fields give both statements.
+unity maps `R` to the localized Grothendieck ring of definable sets of the field `ℂ`, where point counts over large finite fields give both statements. This also
+gives `2 (𝕃 - 1) ≠ 0`, which the example `𝔾ₘ × 𝔾ₘ → 𝔾ₘ` needs; the Hodge–Deligne realization is not used.
 
 ## What is not formalized
 

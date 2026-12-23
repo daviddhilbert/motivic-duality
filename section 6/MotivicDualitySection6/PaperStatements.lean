@@ -30,8 +30,8 @@ modules of `MotivicDualitySection6`. All of them are about the Grothendieck grou
 
 The statements with an argument `hC` assume `EquivariantCompactification`, the hypothesis of Section 3: `theorem_6_1`, `intro_boundary`, `eq_6_3`, `corollary_6_2`, `corollary_6_2_eigen`, `eq_6_5_geom`,
 `eq_6_5_eigen`, `finite_etale_covers`, `proper_families`, `operations_boundary`, `operations_flag`, `eq_6_9`, `eq_6_9_refined`, `eq_6_9_geom`, `torus_example`, `torus_example_fails`, `eq_6_10`,
-`defect_killed`, `proposition_6_5`, `proposition_6_5_norm`, `proposition_6_5_quotient`, `proposition_6_5_half`. Everything else is unconditional; in particular Proposition 6.3, Proposition 6.4, (6.8),
-(6.9) for smooth proper sources and the statements on the ring `R` are.
+`proposition_6_5`, `proposition_6_5_norm`, `proposition_6_5_quotient`, `proposition_6_5_half`. Everything else is unconditional; in particular Proposition 6.3, Proposition 6.4, (6.8),
+(6.9) for smooth proper sources, the example of a point after (6.10) and the statements on the ring `R` are.
 
 ## Differences from the text
 
@@ -40,6 +40,8 @@ The statements with an argument `hC` assume `EquivariantCompactification`, the h
 * Smoothness of pure dimension `n` is smoothness of relative dimension `n` over `ℂ`. It holds for the empty variety and every `n`.
 * The ring `R`. Several remarks compare classes in `R`, for example that the equation fails for the projection `𝔾ₘ × 𝔾ₘ → 𝔾ₘ`. They need that certain polynomials in `𝕃` do not vanish in `R`. This
   is proved here: `𝕃` is transcendental over `ℤ` in `R` (`lunit_transcendence`).
+* For the projection `𝔾ₘ × 𝔾ₘ → 𝔾ₘ` the text derives `2 (𝕃⁻¹ - 1) ≠ 0`, which is equivalent to `2 (𝕃 - 1) ≠ 0`, from the Hodge–Deligne realization. Here it follows from the transcendence
+  of `𝕃`, which is proved by point counts over finite fields. That realization is not constructed.
 * The following remarks are not formalized. No statement depends on them.
   * A finite étale cover of `X ∖ S` need not come from a root of one function.
   * The identification of `ℙ(N_{S/X})` with the exceptional divisor of the blowup of `X` along `S`. It is not used in the text either.
@@ -341,10 +343,18 @@ theorem eq_6_10 (hC : EquivariantCompactification) (T : OpenClosedPair X U S) (�
     relDuality T.trivial_S (T.boundary β) = (↑(Lunit ^ (1 - d)) : Rloc) • T.boundary β ↔
       T.boundary (relDuality T.trivial_U β - (↑(Lunit ^ (-d)) : Rloc) • β) = 0 := boundary_defect hC T β d
 
-/-- After (6.10): the boundary can kill a defect. For the pair `(𝔸¹, {0})` and every `d ≠ 0` there is a class `β` on `𝔾ₘ` whose defect `D β - 𝕃 ^ (-d) β` is not zero, although its boundary is zero. -/
-theorem defect_killed (hC : EquivariantCompactification) (d : ℤ) (hd : d ≠ 0) :
+/-- After (6.10): the boundary can kill a nonzero defect. Let `β = [pt → 𝔾ₘ]` be the class of a point of `𝔾ₘ`, for the pair `(𝔸¹, {0})`, and let `d ≠ 0`. Then `∂ β = 0`; the defect
+`D β - 𝕃 ^ (-d) β` is `(1 - 𝕃 ^ (-d)) β`, which is not zero; and the boundary of the defect is zero. -/
+theorem defect_killed_point (u : Morphism pt puncturedLine) (d : ℤ) (hd : d ≠ 0) :
+    puncture.boundary (RS.cls ⟨pt, u⟩) = 0 ∧
+      relDuality puncture.trivial_U (RS.cls ⟨pt, u⟩) - (↑(Lunit ^ (-d)) : Rloc) • RS.cls ⟨pt, u⟩ = (1 - (↑(Lunit ^ (-d)) : Rloc)) • RS.cls ⟨pt, u⟩ ∧
+      relDuality puncture.trivial_U (RS.cls ⟨pt, u⟩) - (↑(Lunit ^ (-d)) : Rloc) • RS.cls ⟨pt, u⟩ ≠ 0 ∧
+      puncture.boundary (relDuality puncture.trivial_U (RS.cls ⟨pt, u⟩) - (↑(Lunit ^ (-d)) : Rloc) • RS.cls ⟨pt, u⟩) = 0 := point_defect puncture u hd
+
+/-- After (6.10): `𝔾ₘ` has a point, so for the pair `(𝔸¹, {0})` and every `d ≠ 0` there is a class `β` on `𝔾ₘ` whose defect `D β - 𝕃 ^ (-d) β` is not zero, although its boundary is zero. -/
+theorem defect_killed (d : ℤ) (hd : d ≠ 0) :
     ∃ β : RS puncturedLine, relDuality puncture.trivial_U β - (↑(Lunit ^ (-d)) : Rloc) • β ≠ 0 ∧
-      puncture.boundary (relDuality puncture.trivial_U β - (↑(Lunit ^ (-d)) : Rloc) • β) = 0 := exists_defect_killed hC hd
+      puncture.boundary (relDuality puncture.trivial_U β - (↑(Lunit ^ (-d)) : Rloc) • β) = 0 := exists_defect_killed hd
 
 /-- **Proposition 6.5**, (6.11): `2 E_n(S) ⊆ T_n(S) ⊆ E_n(S)`. -/
 theorem proposition_6_5 (hC : EquivariantCompactification) (hS : TrivialAction S) (n : ℤ) :

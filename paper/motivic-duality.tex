@@ -1,0 +1,3671 @@
+\documentclass[12pt]{amsart}
+\usepackage{amsmath,amsthm,amssymb}
+\DeclareFontFamily{U}{msb}{}
+\DeclareFontShape{U}{msb}{m}{n}{<-> msbm10}{}
+\DeclareFontFamily{U}{msa}{}
+\DeclareFontShape{U}{msa}{m}{n}{<-> msam10}{}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<-8> cmbx10 <8-9> cmbx8 <9-10> cmbx9 <10-12> cmbx10 <12-> cmbx12}{}
+\usepackage[top=2.4cm, bottom=2.4cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\pagestyle{plain}\emergencystretch=2.5em
+\usepackage{mathrsfs}
+\hypersetup{pdftitle={Motivic duality and punctured neighborhoods}}
+\newcommand{\Lef}{\mathbb L}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\muh}{\widehat\mu}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\rv}{\operatorname{rv}}
+\newcommand{\vrv}{\operatorname{vrv}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Tw}{\operatorname{Tw}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\VF}{\mathrm{VF}}
+\newcommand{\RV}{\mathrm{RV}}
+\newcommand{\RES}{\mathrm{RES}}
+\newcommand{\D}{\mathcal D}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\title{Motivic duality and punctured neighborhoods}
+\author{Yimu Yin}
+\date{Draft of 23 December 2026.}
+\begin{document}
+\begin{abstract}
+We study geometric classes satisfying Bittner's relative motivic
+duality equation, with nearby fibers as a special case.
+Hrushovski--Kazhdan integration defines a normalized boundary
+operator for every open--closed pair. We prove that the boundary
+of a smooth pure $d$-dimensional source, $d>0$, proper over the open part
+is an integral combination of smooth $(d-1)$-dimensional sources
+proper over the closed part. It therefore satisfies Bittner's
+equation. This applies to arbitrary closed subsets of smooth
+varieties, finite \'etale covers, and proper families with smooth
+total space. We compute normal-bundle and higher-codimension
+examples, and describe all duality eigenclasses up to a possible
+quotient annihilated by $2$. Nearby fibers enter through a
+separate identification: Forey--Yin's bounded integral shows
+that a sufficiently divisible cyclic cover has normalized
+boundary $\psi_f$. A refinement of the two Euler evaluations
+retains the punctured coefficient, so no cancellation of
+$\mathbb L-1$ is required. Smooth compactification supplies
+generators for duality and for the geometric description of
+boundary classes; the argument uses neither weak factorization
+nor a resolution of the zero divisor.
+\end{abstract}
+\maketitle
+
+\setcounter{tocdepth}{2}
+\tableofcontents
+\clearpage
+
+\section{Introduction}
+
+Motivic integration over an algebraically closed valued field separates
+three kinds of geometry. The valued field describes infinitesimal
+neighborhoods. The residue field carries algebraic varieties, including
+finite covers and their monodromy. The value group records the rates at
+which a point approaches a boundary. In the Hrushovski--Kazhdan
+(HK) theory, a definable set in the valued field is replaced by leading-term
+data, and those data are decomposed into residue-field and value-group
+parts. Evaluating the latter by an Euler characteristic produces a
+class of varieties. This procedure permits geometric questions about a
+degeneration to be studied on its valued-field tube, before choosing a
+model with normal-crossing special fiber.
+
+Our central question is which geometric classes satisfy
+Bittner's relative duality equation, and why. Smooth proper
+varieties give the defining examples; nearby fibers suggest a
+larger class governed by punctured neighborhoods. We construct
+that class as normalized boundaries of smooth objects proper
+over an open complement, allowing arbitrary closed boundaries
+and arbitrary proper families with smooth total space.
+
+For nearby fibers, this viewpoint also removes a specific
+obstruction. A leading-term presentation
+computes a nearby class, but its residue varieties can be singular,
+and their individual duals need not be accessible. We instead
+identify that class with the normalized boundary of a smooth
+cyclic cover. Duality can then act on the cover before the
+boundary is computed. This replaces a problem about the duals
+of many residue coefficients by one about a single punctured
+neighborhood.
+
+The boundary theorem requires no function and no divisorial
+boundary. For a smooth closed center in a smooth ambient
+variety, it gives the projectivized normal bundle. For a
+singular higher-codimension center, it still gives a class
+with the same duality exponent. For a degeneration, a cyclic
+cover retains the monodromy, and integration identifies its
+normalized boundary with the nearby fiber. Thus the nearby
+fiber is one member of the geometric class studied here.
+The refinement of the integration coefficients keeps the
+punctured direction available until duality has acted.
+
+\subsection{The integration theory behind the argument}
+
+We work over $k=\mathbb C$, with $K=k((t))$, inside an algebraically
+closed valued extension, and fix an algebraic closure $\overline K$
+of $K$ inside it. Write $\OO$ for the ambient valuation ring, $\mm$ for
+its maximal ideal, and
+\[
+ \rv:\VF^\times\longrightarrow\RV=\VF^\times/(1+\mm)
+\]
+for the leading-term map. The exact sequence
+\[
+ 1\longrightarrow\mathbf k^\times\longrightarrow\RV
+   \longrightarrow\Gamma\longrightarrow0
+\]
+separates a leading coefficient from its valuation. Here $\mathbf k$
+and $\Gamma$ are the residue field and value group of the ambient
+model. A splitting of this sequence is not part of the language.
+In particular, angular coefficients at rational valuations must be
+transported as torsors, with their tame actions retained.
+
+The facts from integration needed here have a short geometric
+interpretation. First, lifting identifies a leading-term datum with
+its family of infinitesimal discs. The kernel is generated by the
+relation expressing an open disc as its center together with its
+punctured complement. Second, the RV Grothendieck ring separates into
+residue and value-group factors, with the common finite-valued data
+identified, and with a value-group factor translated freely by the
+valuation of a leading term defined on the residue factor. Third, the value group has two useful Euler
+characteristics, denoted $\chi_b$ and $\chi_g$. They agree on bounded
+polyhedra, whereas on the positive ray their values are
+\[
+ \chi_b((0,\infty))=0,
+ \qquad \chi_g((0,\infty))=-1.
+\]
+They induce two motivic evaluations, $\Vol_b$ and $\Vol_g$.
+For a homogeneous bounded contraction of degree $n$, these evaluations
+satisfy
+\begin{equation}\label{eq:intro-degree}
+ \Vol_g(A)=\Lef^{-n}\Vol_b(A).
+\end{equation}
+The degree is the number of infinitesimal directions encoded by the
+lift; it must be retained even after the residue datum has been
+identified with an algebraic variety.
+
+For nearby fibers, the precise bounded theory is essential.
+Forey and Yin construct a bounded integral that is compatible with
+both versions of HK integration, with and without volume forms;
+see Theorem~7.26 and Corollary~7.27 of~\cite{FY}.
+For proper invariant objects, their construction preserves all
+infinitesimal directions in a homogeneous bounded RV representative;
+Remark~7.28, equation~(7.2), of that paper gives
+\eqref{eq:intro-degree}. This control of the degree is crucial
+to the cyclic-tube calculation in Lemma~\ref{lem:joint-rv}.
+Theorem~8.11 and Remark~8.14 of that paper compare the bounded
+integral with arc coefficients. Retaining the arc center, as
+proved in Proposition~\ref{prop:nearby-comparison}, identifies the
+motivic nearby fiber with the bounded volume of
+\begin{equation}\label{eq:intro-tube}
+ A_f=\{x\in X(\OO):\rv(f(x))=\rv(t)\},
+ \qquad x\longmapsto\res(x).
+\end{equation}
+The morphism to the special fiber is retained in the residue-field
+coefficient. This is the form of the nonarchimedean Milnor-fiber
+construction of Hrushovski--Loeser, given in equation~(8.3.4)
+and Corollary~8.5.3 of~\cite{HL}, that we use. The relevant
+lifting, boundedness and comparison statements are recalled in
+Section~\ref{sec:hk}; no resolution formula is used in that
+comparison.
+
+The relative argument rests on one compatibility that we spell
+out as Theorem~\ref{thm:labels}: contraction and its kernel
+relations retain a residue-valued label on the total definable
+graph. This follows from the ordinary lifting and kernel
+constructions, applied at each value of the label; compactness
+turns the resulting comparisons into labeled ones.
+It supplies classes of varieties with actual morphisms to the
+base and compatibility with restriction of the label.
+The bounded construction then supplies the homogeneous degree
+needed for the arc comparison. These are separate inputs:
+relative information is retained by the labeled diagrams, and
+the dimension normalization is retained by the bounded integral.
+
+\subsection{Bittner's duality statements}
+
+Let
+\[
+ R_S=\mathcal M_S^{\muh}
+     =K_0^{\muh}(\Var_S)[\Lef^{-1}],
+ \qquad R=R_{\Spec k},\qquad \Lef=[\A^1_k].
+\]
+The equivariant Grothendieck group uses good actions factoring through
+finite groups of roots of unity, with the usual affine-bundle relation.
+Bases have trivial action. Multiplication by an element of $R$ on
+$R_S$ always means external product.
+
+Bittner's duality is the ring involution $\D$ of $R$ characterized by
+\[
+ \D[Y]=\Lef^{-\dim Y}[Y]
+ \quad\text{for }Y\text{ smooth, pure-dimensional and proper over }k.
+\]
+It has a relative form: $\D_S$ is an additive involution of $R_S$,
+semilinear with respect to $\D$, such that
+\begin{equation}\label{eq:intro-duality}
+ \D_S[Y\xrightarrow p S]=\Lef^{-\dim Y}[Y\xrightarrow p S]
+ \quad\text{if }Y\text{ is smooth of pure dimension and }p\text{ is proper}.
+\end{equation}
+The exponent is the dimension of the source. In general $\D_S$ is
+not a ring homomorphism for products over $S$. The equivariant
+relative normalization, including the passage to $\muh$, is
+given in Section~2.2 of~\cite{Bnear}.
+
+The nearby-fiber theorem states that a degeneration of a smooth
+$d$-dimensional variety behaves, under this relative duality, as a
+smooth proper variety of dimension $d-1$.
+\begin{theorem}[Bittner]\label{thm:main}
+Let $X$ be a smooth pure $d$-dimensional $k$-variety and
+$f:X\to\A^1_k$ a regular function. Put
+$S=f^{-1}(0)_{\mathrm{red}}$. Then
+\begin{equation}\label{eq:main}
+ \D_S\psi_f=\Lef^{1-d}\psi_f
+ \quad\text{in }R_S.
+\end{equation}
+\end{theorem}
+This is Theorem~6.1 of~\cite{Bnear}, applied componentwise.
+Components on which $f$ is identically zero have zero nearby
+class, as in Remark~2.5 of that paper.
+We give a new construction of the
+involutions in \eqref{eq:intro-duality} and a new proof of
+Theorem~\ref{thm:main}.
+
+The structural maps to $S$ retained in the class $\psi_f$ are
+essential. Ordinary pullback
+to a point need not commute with duality, so \eqref{eq:main} does
+not assert that every local Milnor fiber is a duality eigenvector.
+Its local form exchanges the stalk and the costalk; see
+Corollary~\ref{cor:local}. This is consistent with the topology of a
+Milnor fiber, whose boundary affects the relation between ordinary
+and compactly supported cohomology.
+
+\subsection{The geometry of the classical proofs}
+
+The normalization \eqref{eq:intro-duality} is dictated by Poincar\'e
+duality. Bittner extends it to arbitrary classes through a presentation
+of the Grothendieck group by smooth proper varieties and blowup
+relations; see Theorems~3.1 and~5.1 of~\cite{Buniv}.
+The elementary geometry in such a relation
+is the replacement of a smooth center $Z\subset Y$ by the
+projectivized normal bundle $E=\PP(N_{Z/Y})$:
+\[
+ [\operatorname{Bl}_Z Y]-[E]=[Y]-[Z].
+\]
+If $Z$ has codimension $r$, the exceptional divisor is a
+$\PP^{r-1}$-bundle. The projective-bundle identity makes this
+relation compatible with the dimension factors in
+\eqref{eq:intro-duality}, as in Lemma~3.5 of~\cite{Buniv}. Resolution gives smooth completions, and
+weak factorization compares different completions by blowups and
+blowdowns along smooth boundary centers. It is this comparison that
+makes a definition on proper generators independent of the choices;
+see Step~2 in the proof of Theorem~3.1 of~\cite{Buniv}.
+
+Bittner's nearby-fiber proof has a second geometric ingredient.
+On a log resolution, the Denef--Loeser formula describes $\psi_f$
+in terms of the open strata $E_I^\circ$ of the special divisor,
+their monodromy covers $\widetilde E_I^\circ$, and the factors
+$(1-\Lef)^{|I|-1}$. The covers record the connected components of
+a level-one fiber in a product of punctured normal bundles. The
+remaining angular directions form a torus of rank $|I|-1$.
+Thus the coefficients encode normal directions and monodromy,
+not merely multiplicities attached to exceptional divisors;
+see the normal-bundle construction in Section~2.3 of~\cite{Bnear},
+preceding Remark~2.5.
+
+To prove duality, Bittner extends these covers by normalization over
+the closed strata $E_I$. Inclusion--exclusion replaces the
+open-stratum expression by
+\begin{equation}\label{eq:bittner-historical}
+ \psi_f=\sum_{\varnothing\ne I}(-1)^{|I|-1}
+ [\PP^{|I|-1}][\widetilde E_I\longrightarrow S].
+\end{equation}
+The projective factor restores the dimension lost by passing to an
+intersection of components:
+\[
+ (d-|I|)+(|I|-1)=d-1.
+\] The normalized covers need not be smooth;
+their duality follows from their local simplicial toric geometry.
+Bittner proves the required toric duality using toric resolution and
+Dehn--Sommerville reciprocity. Each summand in
+\eqref{eq:bittner-historical} consequently has duality exponent
+$1-d$; see Lemmas~4.1 and~5.2 and the proof of
+Theorem~6.1 of~\cite{Bnear}.
+
+These proofs contain a clear geometry of normal bundles and
+reciprocity. In the nearby-fiber argument, this
+geometry becomes available after replacing the original family
+by a normal-crossing model and organizing the resulting strata.
+Our question is whether the same mechanism can be seen directly on
+the valued-field tube. The formula
+\eqref{eq:bittner-historical} serves here only to explain the
+classical proof; it is not an input to ours.
+
+\subsection{Tubes and the normalized boundary}
+
+The construction of duality begins with a smooth proper variety $Y$.
+Its integral points form a tube with residue datum $Y$ and
+$\dim Y$ infinitesimal directions. The bounded evaluation returns
+$[Y]$; the geometric evaluation returns
+$\Lef^{-\dim Y}[Y]$. For a general morphism $Y\to S$, we require
+integrality only on the base. This admits points that approach a
+boundary of $Y$ while remaining over an integral point of $S$.
+Their contribution distinguishes duality from bounded specialization.
+
+An action on $Y$ is installed before taking valued-field points,
+by descent along the tame torsor $s^m=t$. This canonical twist
+turns the finite action into a Galois action over $K$.
+Compatibility with scissors and affine bundles proves
+well-definedness of the integrated operation. Proper pushforward
+follows from the valuative criterion, and open restriction from
+specialization. Smooth compactification supplies generators on
+which its square can be computed; no comparison of
+compactifications is needed.
+
+For any open immersion $j:U\hookrightarrow X$ with closed
+complement $i:S\hookrightarrow X$, put
+\[
+ j_*=\D_Xj_!\D_U,\qquad \Lambda=i^*j_*.
+\]
+Scissors gives $i_!\Lambda=j_*-j_!$. Duality exchanges the two
+extensions, hence
+\[
+ \D_S\Lambda=-\Lambda\D_U.
+\]
+This is a formal consequence of the operations in Definition~6.4
+and Remark~6.5 of~\cite{Buniv}. The sign records the reversal
+of a difference of extensions. To recover the coefficient of a
+punctured direction, rather than its multiple by $1-\Lef$, we
+retain that direction in
+\begin{equation}\label{eq:intro-extension}
+ \mathscr R=R[P]/(P(P+\Lef-1)),
+ \qquad \mathscr M_S=R_S\oplus PR_S.
+\end{equation}
+The relation comes from cutting a positive valuation quadrant
+along its diagonal: each strict chamber is isomorphic to the
+quadrant, while the diagonal leaves one angular factor
+$\Lef-1$. Section~\ref{sec:refinement} constructs the refined
+evaluation directly and checks the HK relations.
+
+Write $a=1+\Lef^{-1}P$. The resulting involution $F_S$ satisfies
+\[
+ F_S[Y\to S]=a^{\dim Y}[Y\to S],\qquad
+ F(P)=-\Lef^{-1}P,
+\]
+for smooth pure-dimensional sources proper over $S$.
+Evaluation at $P=0$ gives the identity, and evaluation at
+$P=1-\Lef$ gives ordinary duality. Define
+$\Lambda_F=i^*F_Xj_!F_U$. Its bounded evaluation is zero,
+since $i^*j_!=0$. It therefore has a unique $P$-coefficient.
+
+\begin{theorem}[Normalized boundary]\label{thm:normalized-boundary}
+For every open--closed pair as above there is a unique
+$R$-linear operator
+\[
+ \partial_{X,S}:R_U\longrightarrow R_S,
+ \qquad \Lambda_F(\beta)=P\partial_{X,S}(\beta).
+\]
+It satisfies
+\begin{equation}\label{eq:normalized-duality}
+ \D_S\partial_{X,S}=\Lef\,\partial_{X,S}\D_U.
+\end{equation}
+In particular, if $Y$ is smooth of pure dimension $n$ and
+proper over $U$, then
+\begin{equation}\label{eq:normalized-pure}
+ \D_S\partial_{X,S}[Y\to U]
+   =\Lef^{1-n}\partial_{X,S}[Y\to U].
+\end{equation}
+\end{theorem}
+
+After inverting $1-\Lef$, the operator is
+$\partial_{X,S}=(1-\Lef)^{-1}i^*j_*$, where
+$j_*=\D_Xj_!\D_U$; see \eqref{eq:normalized-ordinary}.
+The refinement constructs this coefficient in the original ring,
+where division by $1-\Lef$ is unavailable.
+
+The geometric conclusion is stronger than the eigenidentity
+alone. Let $G_n(S)$ be the integer span of classes with smooth
+pure $n$-dimensional sources proper over $S$. Then
+\[
+ \partial_{X,S}G_n(U)\subseteq G_{n-1}(S)\qquad(n\geq1).
+\]
+Theorem~\ref{thm:geometric-classes} proves this by compactifying
+the source and expressing its boundary in smooth proper
+generators: a projective-space factor restores each term to
+dimension $n-1$. The source need not be a cyclic cover, and
+the closed part need not be a hypersurface. We study these
+classes, their stability properties, and the extent of the
+criterion in Section~\ref{sec:classes}.
+
+This statement concerns all open--closed pairs, with no
+function or degeneration specified. If $X$ is smooth of pure
+dimension $d$ and $S$ is smooth of constant positive codimension,
+then
+\begin{equation}\label{eq:intro-normal-bundle}
+ \partial_{X,S}[\mathrm{id}_U]
+   =[\PP(N_{S/X})\to S].
+\end{equation}
+Thus the normalized boundary records the normal directions
+towards the missing subvariety. The equality is one of classes. If
+$S$ has codimension $r$, both sides equal
+$[\PP^{r-1}][\mathrm{id}_S]$, so the class does not detect the
+twisting of the normal bundle. The projective normal bundle
+has dimension $d-1$, which explains the shift in
+\eqref{eq:normalized-pure}. Section~\ref{sec:boundary} proves
+the theorem and its compatibility with proper maps of pairs
+and open restriction. Section~\ref{sec:classes} proves this
+example and extends the calculation to arrangements of smooth
+closed subvarieties. For a general boundary the
+output is a motivic class; we do not assert that it is represented
+by a single variety.
+
+\subsection{Identifying nearby fibers among boundary classes}
+
+For $f:X\to\A^1$ as in Theorem~\ref{thm:main}, put
+$U=X\setminus S$ and, for $m\geq1$, consider
+\[
+ U_m=\{(x,z):z^m=f(x),\ x\in U\}\longrightarrow U.
+\]
+This finite \'etale cover is smooth of dimension $d$ and proper
+over $U$. Give it the inverse deck action and write
+$\beta_m=[U_m\to U]$. The main integration calculation is
+\begin{equation}\label{eq:intro-boundary}
+ \partial_{X,S}(\beta_m)=\psi_f,
+ \qquad\text{equivalently}\qquad \Lambda_F(\beta_m)=P\psi_f,
+\end{equation}
+for sufficiently divisible $m$. Theorem~\ref{thm:main} then
+follows from \eqref{eq:normalized-pure}. No duality calculation
+is required for the residue varieties in an RV presentation.
+
+The geometry of \eqref{eq:intro-boundary} is a passage from a
+bounded section to a punctured cone. After tame twisting, the
+equation becomes
+\begin{equation}\label{eq:intro-cyclic}
+ f(x)=tw^m,
+\end{equation}
+where $w=z/s$ and $s^m=t$. Near $S$, one has
+$\val(w)>-1/m$. Varying this valuation dilates the bounded
+valuation section of \eqref{eq:intro-tube}. When $m$ clears the
+finitely many tame denominators of its RV presentation,
+integer monomials in $\rv(w)$ transport the residue torsors
+along the cone. The residue varieties, their monodromy, and
+their maps to $S$ remain present. Forey--Yin's proper invariant
+construction is essential here: it retains all $d$ infinitesimal
+directions in a homogeneous bounded representative before
+the joint substitution. Section~\ref{sec:cyclic} proves this
+transport and the boundary identification for arbitrary $f$.
+
+Ordinary evaluation gives only
+\[
+ \Lambda(\beta_m)=(1-\Lef)\psi_f.
+\]
+The refinement retains the coefficient that this evaluation
+multiplies by $1-\Lef$. Since \eqref{eq:intro-extension} is
+free on $1,P$, extracting it requires no cancellation in $R_S$.
+The same quadratic presentation occurs in Theorem~2.1,
+equation~(5), of~\cite{Log}, with its geometric relation in
+Example~2.2, equation~(6). Here its compatibility with HK
+integration is checked directly; no logarithmic modification
+theorem is used.
+
+Both proofs of nearby-fiber duality arrange the geometry so
+that duality becomes computable. Bittner resolves the
+degeneration and obtains control of the duals of normalized
+covers of its closed strata through their toric geometry.
+The boundary construction transfers duality to one smooth
+cyclic cover and uses integration to identify its boundary
+coefficient. This is the role of the cyclic cover in avoiding
+the otherwise difficult task of dualizing individual RV pieces.
+
+\subsection{Geometric input and organization}
+
+We use the existence of smooth equivariant compactifications,
+including compactifications proper over a fixed base. This consists
+of Nagata compactification followed by making the completion smooth
+while preserving its given smooth open part. Thus the argument is
+not independent of every use of resolution. The distinction is
+precise: compactification supplies generators for the duality
+involution and, in Theorem~\ref{thm:geometric-classes}, describes
+a normalized boundary by smooth proper sources of one dimension.
+The cyclic-tube calculation itself is performed on the original
+function. We use neither weak factorization nor a resolution
+of its zero divisor.
+
+Section~\ref{sec:hk} develops the integration formalism used in the
+proof, including residue parameters and the bounded comparison with
+arc spaces. Section~\ref{sec:duality} constructs duality by tame
+descent. Section~\ref{sec:refinement} retains the punctured direction
+in the evaluation. Section~\ref{sec:boundary} constructs the
+normalized boundary operator. Section~\ref{sec:classes} addresses
+which classes satisfy the duality equation: it gives geometric
+criteria, examples, closure properties, and an algebraic
+description after inverting $2$.
+Section~\ref{sec:cyclic} identifies its value on a cyclic cover
+with the nearby fiber and deduces Theorem~\ref{thm:main}.
+Section~\ref{sec:example} works out the
+ordinary triple point, comparing the classical calculation with
+the integration and boundary arguments in full detail.
+
+The results of this paper have been formalized in Lean~4;
+see~\cite{Lean}. The formalization takes one result from the
+literature as a hypothesis, the existence of the smooth equivariant
+compactifications described above. Its documentation lists, for each
+section, the statements covered, the differences from the text, and
+the few points that are not formalized.
+
+\section{Integration and residue-field coefficients}\label{sec:hk}
+
+By a variety we mean a reduced separated scheme of finite type over
+$k$. A finite group action is good if each orbit is contained in an
+affine open subset. All dimension-normalization formulas for smooth
+sources are understood componentwise; a single exponent refers to
+a pure-dimensional source. The empty variety is regarded as pure of
+every dimension. The group $K_0^{\muh}(\Var_S)$ is generated by
+equivariant morphisms $Y\to S$, modulo invariant closed scissors
+and the affine-bundle relation $[E\to S]=\Lef^r[Y\to S]$ for an
+equivariant affine bundle of rank $r$ with affine-linear action.
+Finite actions are identified under inflation to larger groups of
+roots of unity. We localize only at $\Lef$ to obtain $R_S$.
+
+\subsection{Definable sets and their leading terms}
+
+Fix a sufficiently saturated model of algebraically closed valued
+fields of equicharacteristic zero containing $K=k((t))$. All varieties
+are defined over $k$ and all valued-field constructions over the
+indicated parameter field. Saturation is used only for uniformity and
+compactness arguments. The residue field of the ambient model need
+not equal $k$, and its value group need not equal $\mathbb Q$.
+We normalize $\val(t)=1$ and write $\vrv$ for the valuation map
+on $\RV$. We adjoin $\infty=\rv(0)$ when necessary.
+
+Two structural facts explain the form of HK integration. By
+$C$-minimality, a definable subset of the valued-field line is a
+Boolean combination of discs. By orthogonality, a definable subset
+of $\mathbf k^r\times\Gamma^s$ is a finite union of products.
+The first fact makes decomposition into infinitesimal neighborhoods
+possible; the second separates the algebraic coefficients from the
+polyhedral parameters. Neither fact supplies a definable section
+of the residue or valuation map.
+
+We use Definitions~3.1, 3.4, 3.8, 3.10 and~3.13 of~\cite{FY}
+for the Grothendieck groups and the VF, RV, RES and value-group
+categories, respectively.
+The category $\VF[n]$ records definable valued-field objects of
+dimension at most $n$, with finite RV fibers over their VF
+coordinates. The category $\RV[n]$ consists of pairs $(U,p)$,
+where $U$ is a definable RV set and $p:U\to\RV^n$ is finite-to-one.
+The subcategory $\RES[n]$ consists of those objects for which
+$\vrv(U)$ is finite. The category $\Gamma[n]$ consists of finite
+disjoint unions of definable subsets of $\Gamma^n$. Its morphisms
+are the definable bijections induced under $\vrv$ by definable
+RV bijections. Equivalently, they are piecewise integral affine
+maps with linear part in $\mathrm{GL}_n(\mathbb Z)$, whose
+translation coordinates are valuations of definable RV elements;
+see Definition~3.13 and Remark~3.15 of~\cite{FY}. A definable
+value-group element need not have a definable RV lift, as
+Remark~3.14 of that paper emphasizes.
+Its finite subcategory is
+$\Gamma^{\mathrm{fin}}[n]$. We write $[*]$ for the graded sum.
+The degree of a RES object is part of its data and may exceed its
+algebraic dimension.
+
+If $I\subseteq\Gamma^\ell$, let $I^\sharp$ be its full inverse
+image in $\RV^\ell$. The assignment
+\[
+ K_+\RES[*]\otimes_{K_+\Gamma^{\mathrm{fin}}[*]}K_+\Gamma[*]
+ \longrightarrow K_+\RV[*],
+ \qquad [X]\otimes[I]\longmapsto[X\times I^\sharp],
+\]
+is a surjective homomorphism of graded semirings, but it is not
+injective. Suppose that there is a definable map
+$u:X\to\delta^\sharp$ for some $\delta\in\Gamma$. Multiplying the
+$i$-th coordinate of $I^\sharp$ by $u$ identifies $X\times I^\sharp$
+with $X\times(I+\delta e_i)^\sharp$, so the two sides of
+\begin{equation}\tag{2.1$'$}\label{eq:coefficient-translation}
+ [X]_k\otimes[I]_\ell\ \sim\ [X]_k\otimes[I+\delta e_i]_\ell
+\end{equation}
+have the same image. We call these relations the
+\emph{coefficient translations}.
+
+They do not follow from the balancing. For example, let
+\[
+ X=\{u\in\RV:u^2=\rv(t)\},
+\]
+a RES object of degree zero. The inclusion
+$X\to(1/2)^\sharp$ gives
+\[
+ [X]_0\otimes[(0,\infty)]_1\ \sim\ [X]_0\otimes[(1/2,\infty)]_1 .
+\]
+These two tensors are different in the balanced tensor product.
+To see this, consider total degree one and define an invariant with
+values in $\mathbb Q/\mathbb Z$:
+\begin{enumerate}
+\item[\textup{(i)}] on a tensor of RES degree zero and value-group degree
+one, it is the number of tame orbits of the RES factor times the length
+of $I\cap[-N,N]$, for a large integer $N$, computed from the rational
+endpoints of $I$;
+\item[\textup{(ii)}] on a tensor of RES degree one and value-group degree
+zero, it is zero.
+\end{enumerate}
+The morphisms of $\Gamma[1]$ are piecewise of the form
+$\gamma\mapsto\pm\gamma+b$ with $b\in\mathbb Z$, so the length is well
+defined modulo $\mathbb Z$. The balancing moves finite value-group sets,
+which have length zero. The values on the two tensors above are $0$ and
+$1/2$.
+
+Let $\sim$ now denote the semiring congruence generated by all
+coefficient translations. The RES--$\Gamma$ decomposition is the
+isomorphism of graded semirings
+\begin{equation}\label{eq:tensor}
+ \bigl(K_+\RES[*]\otimes_{K_+\Gamma^{\mathrm{fin}}[*]}
+       K_+\Gamma[*]\bigr)/{\sim}
+ \xrightarrow{\sim} K_+\RV[*],
+ \qquad [X]\otimes[I]\longmapsto[X\times I^\sharp].
+\end{equation}
+The factor $I^\sharp$ already contains the angular torsors over
+its valuation points; no additional residue torus is inserted.
+In particular, $[\RV_{>0}]=[\mathrm{pt}]_0\otimes[(0,\infty)]_1$.
+We use the same notation after groupification. This is
+Proposition~3.18 of~\cite{FY}. The revised version cited there includes
+the coefficient translations; the version of 2020 does not.
+The balancing has geometric content:
+a single valuation in $\Gamma[1]$ lifts to a one-dimensional angular
+torus. It is therefore also a RES object, and the two descriptions
+must be identified.
+
+The lifting functor $\mathscr L$ replaces $p(u)$ by its RV fiber
+in $\VF^n$. Let $\mathbf1_1$ denote the RES point in degree one,
+$\mathbf1_0$ the degree-zero unit, and
+$\RV_{>0}=\{u\in\RV:\vrv(u)>0\}$ in degree one. Then
+\[
+ \mathscr L(\mathbf1_1)\simeq1+\mm\simeq\mm,
+ \qquad \mathscr L(\RV_{>0})=\mm\setminus\{0\}.
+\]
+Consequently the element
+\begin{equation}\label{eq:special}
+ \sigma=\mathbf1_1-[\RV_{>0}]-\mathbf1_0
+\end{equation}
+vanishes under lifting. The HK lifting and kernel theorem says that
+this is the only additional relation:
+\begin{equation}\label{eq:hk-integral}
+ \int:K(\VF)\xrightarrow{\sim}K(\RV[*])/(\sigma).
+\end{equation}
+Over VF-generated parameter structures we use
+Theorem~3.22 of~\cite{FY}, which gives this ordinary integral.
+The treatment of residue parameters will be given below.
+
+A tensor presentation is \emph{homogeneous of degree $n$} if
+each term $[V_\nu]_{k_\nu}\otimes[P_\nu]_{\ell_\nu}$ has
+$k_\nu+\ell_\nu=n$. This is the structural RV degree, which
+can exceed the dimension of the underlying support. Scissors
+inside $\RV[n]$ retain degree $n$ on every piece. The special
+relation \eqref{eq:special} is nonhomogeneous, however, so the
+ordinary HK quotient carries the induced filtration rather
+than this grading.
+
+\subsection{Two Euler characteristics}
+
+The geometric Euler characteristic $\chi_g$ of a polyhedral set is
+the sum of $(-1)^{\dim C}$ over its relatively open cells $C$.
+The bounded Euler characteristic is
+\[
+ \chi_b(C)=\lim_{r\to\infty}
+     \chi_g\bigl(C\cap[-r,r]^\ell\bigr).
+\]
+The limit denotes the eventual constant value, not an analytic limit.
+Both are additive, multiplicative, and invariant under the allowed
+value-group isomorphisms. For $b>0$, their elementary values are
+\[
+\begin{array}{c|rrrrr}
+ C&\{0\}&(0,b)&(0,\infty)&[0,\infty)&\Gamma\\ \hline
+ \chi_b(C)&1&-1&0&1&1\\
+ \chi_g(C)&1&-1&-1&0&-1.
+\end{array}
+\]
+In particular, they agree on bounded sets.
+
+For the parameter field $K$, equivariant RES identification turns
+the affine-bundle quotient of $K(\RES)$ into
+$K_0^{\muh}(\Var_k)$. A residue coefficient at valuation $1/m$
+is normalized on the torsor of $m$-th roots of $\rv(t)$.
+For a general rational valuation vector, choose a common denominator
+$N$, write $s^N=\rv(t)$, and put $y_j=v_j/s^{Nq_j}$ when
+$\vrv(v_j)=q_j\val(t)$. We fix the following action convention:
+\begin{equation}\label{eq:monodromy-convention}
+ \rho(\epsilon)(y_j)=\epsilon^{Nq_j}y_j,
+ \qquad \epsilon\in\mu_N.
+\end{equation}
+Equivalently, fixing $v_j$ and replacing the normalization root
+$s$ by $\epsilon^{-1}s$ gives this action. Alternatively, fix
+$\phi_s(v)_j=v_j/s^{Nq_j}$ and transport the Galois action
+$\sigma_\epsilon(s)=\epsilon s$ on the original RV coordinates:
+\[
+ \phi_s\sigma_\epsilon\phi_s^{-1}(y_j)=\epsilon^{Nq_j}y_j.
+\]
+These descriptions hold different data fixed: the original
+coordinate in the first, the normalization in the second.
+This is the action transported in the construction immediately
+preceding equation~(4.3.1) of~\cite{HL}; equations~(4.3.2) and~(4.3.3)
+there extend the construction by scissors and pass to the affine-bundle
+quotient. Definition~5.4 of~\cite{FY} supplies the division
+normalization $v\mapsto v/\mathrm{csn}(\vrv(v))$, called twistback;
+Remark~5.13 of that paper describes the positive Galois action on
+the roots. We use twistback with the transported action
+\eqref{eq:monodromy-convention}. Proposition~4.3.1 of~\cite{HL}
+proves the resulting equivariant identification, recalled in
+Notation~5.14, equation~(5.4), of~\cite{FY}. The construction records
+monodromy without choosing a global reduced cross-section.
+
+Put $c=\Lef-1$. If a RES class in degree $k$ corresponds to $[Y]$
+and $C\in\Gamma[\ell]$, the two evaluations are
+\begin{align}
+ \mathbb E_b([Y]_k\otimes[C]_\ell)
+    &=\chi_b(C)c^\ell[Y],\label{eq:Eb}\\
+ \mathbb E_g([Y]_k\otimes[C]_\ell)
+    &=\chi_g(C)c^\ell\Lef^{-(k+\ell)}[Y].\label{eq:Eg}
+\end{align}
+Both kill \eqref{eq:special}. Indeed, the three terms of that
+relation have bounded values $1,0,1$ and geometric values
+$\Lef^{-1},-c\Lef^{-1},1$. Both also respect the coefficient
+translations \eqref{eq:coefficient-translation}: a translation
+changes neither Euler characteristic, and it leaves the class $[Y]$
+and the two degrees unchanged. We include equivariant RES
+identification in the notation and set
+$\Vol_b=\mathbb E_b\int$ and $\Vol_g=\mathbb E_g\int$.
+Notice that the two maps differ in their degree normalization as
+well as in their Euler characteristic.
+
+\subsection{The bounded integral}
+
+A valued-field set is invariant if it is a union of polydiscs of
+some fixed finite valuative radius. With auxiliary RV coordinates,
+this condition is imposed on each VF fiber, with a radius definable
+over its RV parameter. A proper invariant object is invariant in
+this sense, bounded in its VF coordinates, and doubly bounded in its
+RV coordinates; see Definitions~6.1 and~6.2 of~\cite{FY}.
+Here ``doubly bounded'' means that all finite
+valuation coordinates lie in a finite box. Auxiliary RV coordinates
+equal to $\rv(0)$ are first separated by a finite partition, which records
+their positions; the condition concerns the other coordinates. The
+structural coordinates of an object of $\RV[n]$ are nonzero. The term ``proper
+invariant'' is a condition on a definable object; it does not mean
+properness of an algebraic variety.
+
+Forey--Yin's bounded integral is a graded isomorphism
+\begin{equation}\label{eq:bounded-integral}
+ \int^\diamond:
+ K\mu\VF^\diamond[*]\xrightarrow{\sim}
+ K\mu\RV^{\mathrm{db}}[*]/I_{\mathrm{bd}}.
+\end{equation}
+The categories are defined in Definitions~3.12, 4.9 and~6.34
+of~\cite{FY}. The ideal $I_{\mathrm{bd}}$ of bounded disc relations is the
+relative annular ideal $J_{\mathrm{var}}$ of Notation~4.17 and Remark~7.25
+of that paper. It contains the ideal of Notation~4.13 there, which only
+uses discs of constant radius. The
+morphisms of these categories are honest
+bijections with the specified covariance properties, and forgetting
+the volume forms commutes with the ordinary integral
+\eqref{eq:hk-integral}. We use Theorem 7.26, Corollary 7.27 and
+Remark 7.28 of that paper in the following form.
+
+\begin{proposition}[Bounded contraction]\label{prop:bounded}
+A proper invariant object $A\subseteq\VF^n\times\RV^r$ with
+finite RV fibers over its VF coordinates admits a label-preserving
+bijection to the lift of a homogeneous doubly bounded RV object of
+degree $n$, where the label consists of its existing auxiliary RV
+coordinates. This presentation represents its ordinary HK class.
+On such a presentation,
+\begin{equation}\label{eq:bounded-degree}
+ \Vol_g(A)=\Lef^{-n}\Vol_b(A).
+\end{equation}
+\end{proposition}
+Equip $A$ with the constant $\Gamma$-valued volume form
+$\omega\equiv0$ (the trivial additive gauge), in the sense of
+Definition~3.5 and Notation~3.19 of~\cite{FY}. The lifted special
+covariant bijections in Definition~6.11 and Lemma~6.21
+of~\cite{FY} give an object of $\mu\RV^{\mathrm{db}}[n]$.
+Their construction retains the existing RV coordinates, as is also
+explicit in the standard contractions of Section~6.3 of that paper.
+Corollary~7.27 identifies the underlying RV representative with the
+ordinary integral after forgetting the volume form. Applying
+\eqref{eq:Eb} and \eqref{eq:Eg} to this same representative proves
+\eqref{eq:bounded-degree}, which is equation~(7.2) in Remark~7.28
+of~\cite{FY}.
+
+The degree here records the directions in the lift, not the
+intrinsic dimension of its RV support. For example,
+$\mm\simeq1+\mm=\mathscr L(\mathbf1_1)$ has a residue point
+in degree one. An ordinary decomposition
+$\mm=\{0\}\sqcup(\mm\setminus\{0\})$ instead mixes degrees
+zero and one and introduces an unbounded RV piece. The homogeneous
+bounded representative is the additional control supplied by
+Forey--Yin's proper invariant construction.
+
+\subsection{Retaining a residue parameter}\label{subsec:labels}
+
+Relative duality requires a variety with its morphism to the base.
+We therefore keep a definable map $h:A\to B$ throughout integration,
+where $B$ is a constructible residue-field set with trivial monodromy.
+After a finite constructible partition, $B$ is a subset of residue
+coordinates, regarded as RV coordinates with zero adjoined. All
+objects and morphisms below are definable over the original
+VF-generated parameter field.
+
+An object of $\VF/B$ is an admissible VF object together with such
+a map $h$; its total graph must have finite RV fibers over its VF
+coordinates. Morphisms are label-preserving definable bijections.
+
+Similarly, an object of $\RV[n]/B$ is a triple $(U,p,\ell)$, where
+\begin{enumerate}
+\item[\textup{(i)}] $\ell:U\to B$ is definable;
+\item[\textup{(ii)}] $p:U\to\RV^n$ is definable and finite-to-one on each
+fiber of $\ell$.
+\end{enumerate}
+We call the object \emph{totally finite} if $p$ is finite-to-one on
+the whole set $U$. Morphisms are RV bijections over $B$.
+
+The special congruence $I_{\mathrm{sp},B}$ is formed by the usual
+RV blowups, with the label on a blowup inherited by projection from
+its blowup locus. An equality in this quotient has a finite witness,
+consisting of scissors, labeled RV blowups and RV isomorphisms, possibly
+after the same auxiliary object is added to both sides.
+
+\begin{theorem}[Integration with residue labels]\label{thm:labels}
+The following statements hold.
+\begin{enumerate}
+\item[\textup{(a)}] There is an additive filtered integral
+\[
+ \int_B:K(\VF/B)\longrightarrow
+ K(\RV[*]/B)/I_{\mathrm{sp},B},
+\]
+compatible with external products and with restriction of the label
+to a constructible subset of $B$. If $A$ has VF dimension at most $n$,
+its integral lies in the subgroup generated by the classes of the RV
+objects over $B$ of degree at most $n$.
+\item[\textup{(b)}] Every object of $\VF/B$ is isomorphic over $B$ to the
+lift of a totally finite RV object over $B$, and every such RV
+object represents its integral. In particular, if a homogeneous RV
+presentation already carries the label, the integral retains that
+presentation in its original degree.
+\item[\textup{(c)}] If the total graph of the label is proper invariant
+with $n$ VF directions, its bounded contraction may be chosen
+totally finite, with that label retained and in degree $n$.
+\item[\textup{(d)}] The evaluations \eqref{eq:Eb} and \eqref{eq:Eg}, with
+their RES coefficients viewed as classes over $B$, induce
+\[
+ \Vol_{b,B},\Vol_{g,B}:K(\VF/B)\longrightarrow R_B.
+\]
+More generally, let $\mathcal C$ be a commutative $R$-algebra that is
+free as an $R$-module, let $u\in\mathcal C$, and let
+$W:K(\Gamma[*])\to\mathcal C$ be a ring homomorphism such that:
+\begin{enumerate}
+\item[\textup{(i)}] $W$ is invariant under translations of value-group
+sets by rational vectors;
+\item[\textup{(ii)}] $W(C)=\#C\cdot c^\ell$ for every finite
+$C\in\Gamma[\ell]$;
+\item[\textup{(iii)}] $u\,\bigl(1-W([(0,\infty)]_1)\bigr)=1$; in particular,
+$u$ is a unit.
+\end{enumerate}
+Then the rule
+\[
+ [Y\to B]_k\otimes[C]_\ell\longmapsto u^{k+\ell}\,W(C)\,[Y\to B]
+ \ \in\ \mathcal C\otimes_RR_B
+\]
+induces an additive map on $K(\VF/B)$. The evaluations \eqref{eq:Eb} and
+\eqref{eq:Eg} are the cases
+\[
+ u=1,\ W(C)=\chi_b(C)c^\ell
+ \qquad\text{and}\qquad
+ u=\Lef^{-1},\ W(C)=\chi_g(C)c^\ell .
+\]
+The refined evaluation of Proposition~\ref{prop:log-evaluation} is a
+third case.
+\end{enumerate}
+
+The evaluations in \textup{(d)} commute with composition of the label by a
+definable map $g:B\to B'$ and with restriction to a constructible
+subset $i:C\hookrightarrow B$. In particular,
+\begin{equation}\label{eq:label-composition}
+ g_!\Vol_{\star,B}[A\xrightarrow{h}B]
+ =\Vol_{\star,B'}[A\xrightarrow{g\circ h}B'],
+ \qquad \star=b,g,\log,
+\end{equation}
+where $g_!$ composes the structure map, using a constructible
+stratification when necessary. The underlying VF set $A$ is fixed:
+only its residue label changes. This is distinct from rebuilding
+the tube over a different algebraic base in
+\eqref{eq:relative-twist}, which can change the VF set.
+For restriction,
+\begin{equation}\label{eq:label-restriction}
+ i^*\Vol_{\star,B}[A\xrightarrow{h}B]
+ =\Vol_{\star,C}[h^{-1}(C)\xrightarrow{h}C],
+ \qquad \star=b,g,\log.
+\end{equation}
+Here $h^{-1}(C)$ is the definable preimage inside the same
+VF set $A$, namely the restriction by the residue label.
+\end{theorem}
+
+\begin{proof}
+Presentations are constructed on total definable graphs, so that no
+choice of a VF center over a residue parameter is involved. Two
+presentations are compared at each value of the label.
+
+\emph{Presentations.}
+Append $h$ to the auxiliary RV coordinates of $A$ and apply
+Proposition~4.5 of~\cite{HK}. The admissible transformations of
+Definition~4.1 of~\cite{HK} retain every existing RV coordinate:
+they change VF coordinates and append new leading terms. Thus the
+resulting presentation has an RV map $\ell:U\to B$, and the VF
+bijection to its lift preserves the label. The finiteness assertion
+in Proposition~4.5 shows that its structural RV map is finite-to-one
+on $U$, not merely on each fiber of $\ell$. This proves the existence
+of a totally finite presentation, with the original degree bound.
+
+For the bounded assertion, equip the proper invariant total graph
+with the trivial $\Gamma$-volume form and apply
+Proposition~\ref{prop:bounded}. The lifted forms of the bounded
+preparation of Remark~6.13 of~\cite{FY} and the special covariant
+transformations of Definition~6.11 there retain the infinitesimal
+discs and the existing auxiliary RV coordinates. Thus Lemma~6.21
+of~\cite{FY} gives a doubly bounded degree-$n$ presentation with
+the label retained. We use the lifted bijections, rather than the
+many-to-one contraction maps to RV. Corollary~7.27 of~\cite{FY}
+identifies this same representative with the ordinary integral;
+no passage to lower degrees is made when the volume form is forgotten.
+
+\emph{The labeled special relation.}
+Let $\sigma=\mathbf1_1-[\RV_{>0}]-\mathbf1_0$ be the relation
+\eqref{eq:special}. External product with absolute classes makes
+$K(\RV[*]/B)$ a module over $K(\RV[*])$, and
+\[
+ I_{\mathrm{sp},B}=\sigma\,K(\RV[*]/B).
+\]
+Indeed, consider an elementary labeled blowup with locus $Z$. On $Z$ the
+last structural coordinate is algebraic over the others and the label, so
+omitting it leaves a map that is finite-to-one on each fiber of the
+label. Let $Z'$ be the resulting labeled object of one degree less. The
+two sides of the blowup differ by $\pm\sigma[Z']$. Conversely, the blowup
+of $Z'\times\mathbf1_1$ gives $\sigma[Z']$.
+
+\emph{Comparison at one value of the label.}
+Let $b$ be a point of $B$ in the ambient model, and write $K_b$ for the
+parameter structure generated by $K$ and $b$. We use the following
+direction of the kernel theorem, Proposition~7.25 of~\cite{HK}: if the
+lifts of two RV objects over $K_b$ are isomorphic over $K_b$, then the
+classes of these objects agree in $K(\RV[*])/(\sigma)$ over $K_b$.
+
+The structure $K_b$ need not be generated by its VF elements. The proof of
+this direction decomposes the isomorphism of the lifts into bijections
+that change one VF coordinate at a time, and compares the standard
+contractions of a set for different orders of the VF coordinates. It is
+valid over every small parameter structure with the following two
+properties:
+\begin{enumerate}
+\item[\textup{(i)}] its VF elements form a field;
+\item[\textup{(ii)}] it has a definable element of the value group that is
+positive.
+\end{enumerate}
+Both hold for $K_b$. The point $b$ is a tuple of RV elements, so naming it
+does not change the VF elements, and $\val(t)$ is positive. The
+formalization~\cite{Lean} contains a complete proof of this direction with
+RV parameters. The converse, lifting an RV isomorphism to a VF
+isomorphism, can fail over such parameters; it is not used here.
+
+Presentations may have pieces of different degrees $k\leq N$. We compare
+them in $\RV[\leq N]$, as in~\cite{HK}. To the lift of a piece of degree
+$k$ we append $N-k$ VF coordinates equal to zero, and to its structural
+map the corresponding values $\rv(0)$. Resolving according to the nonzero
+structural coordinates recovers the original representative of degree $k$,
+and hence its image in $K(\RV[*])/(\sigma)$.
+
+\emph{Spreading out.}
+Replace $b$ in the finitely many formulas that witness such an equality
+by a variable. The objects, the bijections, the cuts and the multiples of
+$\sigma$ in the witness become labeled ones, and by compactness they
+remain a witness over a definable subset of $B$ containing $b$. The
+structural maps that arise in this way are finite-to-one on each fiber of
+the label. They need not be finite-to-one on the total sets. This is why
+the condition on $p$ is imposed on the fibers of $\ell$.
+
+\emph{Independence of the presentation.}
+Consider two presentations of an object $(A,h)$ of $\VF/B$. For every
+$b$, the lifts of their fibers at $b$ are isomorphic over $K_b$, since
+both are isomorphic to $h^{-1}(b)$. By the two preceding steps, their
+labeled classes agree modulo $I_{\mathrm{sp},B}$ after restriction to a
+definable subset of $B$ containing $b$.
+
+By compactness finitely many such subsets cover $B$. Refine them to a
+finite definable partition of $B$. Additivity gives the equality of the
+two classes modulo $I_{\mathrm{sp},B}$. The same argument applies to
+isomorphic objects of $\VF/B$.
+
+\emph{Additivity.}
+Let $A$ be the disjoint union of two definable subsets, with the
+restricted labels. Choose a presentation of each subset. Their disjoint
+union is a presentation of $A$, and by independence it computes the
+integral of $A$. Note that a given presentation of $A$ need not restrict
+to presentations of the two subsets. This proves \textup{(a)} and
+\textup{(b)}, except for the operations.
+
+\emph{Operations and evaluation.}
+Graphing the label and all the preceding constructions respect
+disjoint unions and external products. The graph has the same VF
+dimension as $A$, giving the asserted filtration. If a homogeneous
+presentation already carries its map to $B$, retaining this map
+adds no structural RV coordinate and does not alter its degree.
+
+For the evaluations, consider first a totally finite object
+$(U,p,\ell)$. Apply the monomial RES--$\Gamma$ decomposition of
+Lemma~5.12 of~\cite{FY} to the graph of its label, splitting
+off the zero coordinates of the label first. Include the rows selecting
+its nonzero residue coordinates among the rows of the matrix
+that isolates the singleton-valued part; their valuations
+are zero. The remaining free value-group directions then
+leave every label coordinate fixed, so the map to $B$ is
+carried by the RES factor. Stable embeddedness of the residue field
+then identifies its graph with a constructible algebraic graph;
+a finite constructible stratification makes it a morphism
+$Y\to B$. The usual equivariant RES realization retains this
+morphism and its finite action. In the labeled tensor product,
+the balancing relation in \eqref{eq:tensor} is imposed with the
+label on the RES factor: a finite value-group factor carries no
+label of its own, and moving its angular lift to the RES side
+retains the existing map to $B$ by projection. The two balanced
+expressions differ by the angular torus of that factor and by the
+degrees, as in the case without labels. They therefore have the same
+value over $B$.
+A coefficient translation \eqref{eq:coefficient-translation}
+changes only the value-group factor, so it retains this coefficient
+as well. The evaluations replace $[Y]$ by $[Y\to B]$ in the ordinary
+formulas and respect these relations.
+
+\emph{Totally finite objects.}
+The value of a totally finite object does not depend on the
+decomposition. To see this, fix a point $b$ of $B$. The fibers at $b$ of
+two decompositions of the object are decompositions over $K_b$ of the
+same RV object.
+
+We first show that $W$ is defined on value-group classes over $K_b$. By
+orthogonality of the residue field and the value group, $K$ and $K_b$
+define the same subsets of the value group. They also give the same
+isomorphisms. Indeed, let a bijection of value-group sets be induced by
+an RV bijection that is given by a formula with the parameter $b$. The
+tuples $b'$ for which the same formula induces the same bijection form a
+nonempty $K$-definable set of residue tuples. This set is constructible
+over the algebraically closed field $k$, so it contains a $k$-rational
+point. For such a point $b'$ the formula is defined over $K$.
+
+Let $D_b$ be the RES ring over $K_b$ with the degree forgotten, divided by
+the relations
+\[
+ [\delta^\sharp]=[\Gm]
+ \qquad(\delta\text{ a definable element of the value group})
+\]
+and localized at $\Lef$. Extension of the parameters makes $D_b$ an
+$R$-algebra. By the isomorphism \eqref{eq:tensor} over $K_b$, the two sums
+of weighted RES classes agree at $b$ in
+\[
+ \mathcal C\otimes_RD_b .
+\]
+
+Expand the two sums in a basis of $\mathcal C$ over $R$. The equality at
+$b$ means that finitely many coefficients agree. After multiplication by
+a power of $\Lef$, each of these equalities has a finite witness,
+consisting of RES isomorphisms, scissors and the relations above. As
+before, the witness spreads out to a definable subset of $B$ containing
+$b$. The relations above spread out because each $\delta$ is definable
+over $K$, and they hold in $R_B$ by the equivariant affine-bundle
+relation. Finitely many such subsets cover $B$. Refine them to a finite
+constructible partition of $B$ and add the pieces. Hence the two sums
+agree in $\mathcal C\otimes_RR_B$. The same argument shows that the value
+is invariant under isomorphisms over $B$.
+
+\emph{General objects.}
+Partition $B$ so that its nonzero residue coordinates embed each piece
+in some $\RV^e$. For an object $(U,p,\ell)$ of $\RV[n]/B$ over such a
+piece, the product with $\mathbf1_1^e$ is represented by the totally
+finite object
+\[
+ U^+=\bigl(U,(p,\ell),\ell\bigr)\in\RV[n+e]/B .
+\]
+Evaluate $U^+$ and multiply the result by $u^{-e}$. For $\Vol_b$,
+$\Vol_g$ and $\Vol_{\log}$ the value $u$ is $1$, $\Lef^{-1}$ and the
+unit $a$ of Section~\ref{sec:refinement}.
+
+If the object is totally finite, this is its previous value, because
+multiplication by $\mathbf1_1$ multiplies the value of a totally finite
+object by $u$. For two embeddings, of dimensions $e$ and $e'$, append the
+coordinates of both. The value of the resulting object is $u^{e'}$ times
+the value for the first embedding and $u^e$ times the value for the
+second. Hence the normalized values agree.
+
+The special congruence is respected: the class $\sigma[Z']$ is carried to
+$\sigma[(Z')^+]$, where $(Z')^+$ is totally finite, and the evaluation
+vanishes on it by \textup{(iii)}.
+
+\emph{Composition and restriction.}
+For composition of labels, choose a totally finite presentation
+$(U,p,\ell)$ of $(A,h)$. Then $(U,p,g\circ\ell)$ is a totally finite
+object over $B'$ and presents $(A,g\circ h)$. By \textup{(b)}, it may be
+used to evaluate this class. On RES coefficients the change of label
+sends $[Y\to B]$ to $[Y\to B\to B']$, which proves
+\eqref{eq:label-composition}. The identity is stated for the
+evaluations only: if $p$ is finite-to-one on the fibers of $\ell$ but
+not on $U$, it need not be finite-to-one on the larger fibers of
+$g\circ\ell$.
+
+Finally, restrict every graph, blowup locus and isomorphism above
+to labels in $C$. This remains a valid presentation and comparison
+diagram for $h^{-1}(C)$. On a RES coefficient the restriction is
+$[Y\to B]\mapsto[Y\times_B C\to C]$; it changes neither the degree
+nor the value-group factor. This proves \eqref{eq:label-restriction}
+for the integral and for each of its stated evaluations.
+\end{proof}
+
+Over a residue-named base, an RV isomorphism need not lift to a
+VF isomorphism over that base; see Example~6.4 of~\cite{HK}. The proof
+names a residue point only in order to compare two presentations that
+are already defined over $K$. The resulting equalities are witnessed by
+finite diagrams of labeled objects over the original VF-generated field.
+
+\subsection{The relative nearby comparison}
+
+For completeness, recall the arc definition of the nearby class.
+For $n\geq1$, let
+\[
+ \mathcal X_n(f)=\{\varphi\in\mathcal L_n(X):
+                  f(\varphi)=t^n\bmod t^{n+1}\},
+\]
+with the reparametrization action of $\mu_n$ and the map to $S$
+given by the center of the arc. The motivic zeta function and
+nearby class are
+\begin{equation}\label{eq:arc-nearby}
+ Z_f(T)=\sum_{n\geq1}[\mathcal X_n(f)\to S]\Lef^{-nd}T^n,
+ \qquad \psi_f=-\lim_{T\to\infty}Z_f(T).
+\end{equation}
+The limit is the usual evaluation on the rational-series module:
+it sends a product of $s$ factors $\Lef^eT^r/(1-\Lef^eT^r)$,
+$r>0$, to $(-1)^s$.
+
+\begin{proposition}[Bounded comparison]\label{prop:nearby-comparison}
+For $X$ smooth of pure dimension $d$, the locus $A_f$ in
+\eqref{eq:intro-tube}, with its specialization map to $S$, satisfies
+\begin{equation}\label{eq:nearby-volume}
+ \psi_f=\Vol_{b,S}(A_f),\qquad
+ \Vol_{g,S}(A_f)=\Lef^{-d}\psi_f.
+\end{equation}
+Its bounded RV contraction has degree $d$.
+\end{proposition}
+\begin{proof}
+We give the relative form of the coefficient and limit
+calculation in Theorem~8.11 and Remark~8.14 of~\cite{FY}.
+The structure map to $S$ is present in each construction.
+
+\emph{Arc coefficients.}
+Choose a finite constructible partition of the center subordinate
+to \'etale charts $q:U\to\A^d$. Formal \'etaleness identifies
+each residue tube with its $d$ infinitesimal coordinate directions;
+equivalently, $x\mapsto(q(x),\res(x))$ is injective on integral
+points. Thus $A_f$, with its center recorded as an auxiliary RV
+coordinate, is admissible with $d$ VF directions. Its VF coordinates
+are integral, and its nonzero label coordinates have valuation zero.
+At each point of $A_f$, perturbing the $q$-coordinates by elements of
+valuation greater than $\val(t)$ preserves both the center and
+$\rv(f)$, by formal \'etaleness and regularity of $f$.
+The total graph is therefore proper invariant in the sense of
+Definition~6.2 of~\cite{FY}. The bounded assertion of
+Theorem~\ref{thm:labels} supplies a doubly bounded presentation
+of degree $d$ over $S$.
+
+Here is the coefficient comparison, including its normalization.
+For $n\geq1$, use $K_n=k((t^{1/n}))$ and a sufficiently fine
+ramified cutoff $\beta=(\beta_1,\ldots,\beta_d)$ with
+$\beta_i\in n^{-1}\mathbb Z$. Denote the corresponding finite
+truncation by $A_f[n;\beta]$. Increasing the cutoff from
+$\beta$ to $\beta'$ adds an equivariant affine bundle of rank
+$n\sum_i(\beta'_i-\beta_i)$, whose added coordinates do not
+alter the arc center. Consequently
+\begin{equation}\label{eq:relative-cutoff}
+ [A_f[n;\beta]\to S]\,\Lef^{-n\sum_i\beta_i}
+\end{equation}
+is independent of the cutoff. This is the affine-bundle
+calculation of Lemma~8.5 of~\cite{FY}, with its center map
+retained.
+For an \'etale chart $q:U\to\A^d$ and a constructible
+center set $C\subset U$, formal \'etaleness gives
+\[
+ \mathcal L_n(U)|_C
+   \simeq C\times_{\A^d}\mathcal L_n(\A^d).
+\]
+Thus the cutoff extensions and their rank are intrinsic to
+the smooth dimension $d$ and retain the chosen center set.
+
+Fix one doubly bounded presentation $(U,p)$ with the trivial volume form,
+where $U\subseteq\RV^r$ and $p:U\to\RV^d$, obtained by the bounded
+preparation. The bijection from $A_f$ to the lift of $(U,p)$ is a finite
+composition of regularizations, zero-centered translations and the
+bijective lifts of centripetal transformations. Every step retains the
+existing RV coordinates, in particular the label. For each $n$, apply the
+truncation argument in the proof of Lemma~8.6 of~\cite{FY} to the
+successive steps, choosing a sufficiently fine cutoff for each of them
+separately. Every step then induces a constructible and equivariant
+bijection over $S$ between ramified truncations.
+
+The normalized classes \eqref{eq:relative-cutoff} do not depend on the
+cutoffs. Hence, for every $n$, the normalized class of $A_f[n;\beta]$ over
+$S$ is that of the truncation of the lift. The cutoffs depend on $n$, but
+the presentation does not. We do not claim that the steps induce
+bijections on the order-$n$ jets.
+
+It remains to compute the truncation of the lift. All RV coordinates of a
+$K_n$-rational point of the lift are defined over $K_n$, the auxiliary
+ones included. We therefore restrict to
+\[
+ U^{(n)}=\bigl\{u\in U:\vrv(u)\in(n^{-1}\mathbb Z)^r\bigr\}.
+\]
+This condition can be checked over $\overline K$, where an RV element is
+defined over $K_n$ exactly when its valuation lies in $n^{-1}\mathbb Z$.
+Since $K_n$ is henselian and $p$ is defined over $K$, it follows that
+\[
+ \vrv(p(u))\in(n^{-1}\mathbb Z)^d\qquad\text{for }u\in U^{(n)}.
+\]
+We divide $U^{(n)}$ into the finitely many RES sets
+\[
+ V_{n,\gamma}=\bigl\{u\in U^{(n)}:\vrv(p(u))=\gamma\bigr\},
+ \qquad\gamma\in(n^{-1}\mathbb Z)^d,
+\]
+with their labels in $S$. Choose the cutoffs $\beta_i$ at least as large as
+all the $\gamma_i$ that occur. A point of $V_{n,\gamma}$ determines the
+leading terms of the coordinates of the lift. The coefficients of
+$t^{j/n}$ in the $i$-th coordinate with
+\[
+ n\gamma_i<j\leq n\beta_i
+\]
+are free, and $\zeta\in\mu_n$ multiplies them by $\zeta^j$. Together they
+form an equivariant affine bundle over $V_{n,\gamma}$ of rank
+$n\sum_i(\beta_i-\gamma_i)$. After the normalization in
+\eqref{eq:relative-cutoff} the lift has the class
+\[
+ H_{n,S}(U,p)
+ =\sum_\gamma\,[V_{n,\gamma}\to S]\,\Lef^{-n\sum_i\gamma_i}.
+\]
+This is the relative form of $\eta\circ h_n$, where $\eta$ and $h_n$ are
+the maps of equations~(8.1) and~(8.2) of~\cite{FY}.
+
+For example, let $f(x)=x^2$ on $\A^1$. We may take
+\[
+ U=\{r\in\RV:r^2=\rv(t)\},\qquad p(r)=r,
+\]
+with $r=\rv(x)$. Every such $r$ has valuation $1/2$. For odd $n$ the set
+$U^{(n)}$ is therefore empty, in accordance with $\mathcal X_n(f)=\emptyset$.
+
+By cutoff independence we may evaluate \eqref{eq:relative-cutoff}
+at $\beta=(1,\ldots,1)$. Writing $\epsilon=t^{1/n}$, the
+condition becomes
+\[
+ f(x(\epsilon))=\epsilon^n\bmod\epsilon^{n+1}.
+\]
+The finite truncation is therefore $\mathcal X_n(f)$, its
+label is $x(0)$, and $\epsilon\mapsto\zeta\epsilon$ is its
+reparametrization action, with the sign fixed by
+\eqref{eq:monodromy-convention}: a coefficient of
+$\epsilon^{nq}$ is multiplied by $\zeta^{nq}$.
+The result is
+\begin{equation}\label{eq:relative-arc-coefficient}
+ H_{n,S}\left(\int^\diamond A_f\right)
+     =[\mathcal X_n(f)\to S]\Lef^{-nd}.
+\end{equation}
+This is the labeled version of equation~(8.6) of~\cite{FY}. Here
+$\int^\diamond A_f$ stands for the fixed presentation $(U,p)$; another
+presentation obtained in the same way gives the same value.
+Additivity handles the finite partitions; external products
+handle the affine factors; the original graph coordinate
+supplies the algebraic center map. Theorem~\ref{thm:labels}
+identifies the labeled ordinary class of these bounded
+presentations, and Corollary~7.27 of~\cite{FY} supplies their
+compatibility with the ordinary integral.
+
+\emph{Rationality.}
+Apply the bipolar decomposition of Lemma~5.12 of~\cite{FY}
+to the graph of $p$, with the label and all RV coordinates of $U$
+retained. The lattice condition that defines $U^{(n)}$ is thus a condition
+on the full valuation vector of a point of the graph. On each piece, let
+$v_\nu=[V_\nu\to S]$ be its fixed equivariant residue
+coefficient, including its angular torus factors, let $I_\nu$
+be its bounded rational valuation polyhedron, and let
+$\sigma_\nu$ be the integral affine weight of the structural
+map and volume form. These are the data used in the proof of
+Theorem~8.11 of~\cite{FY}. Equation
+\eqref{eq:relative-arc-coefficient} gives
+\begin{equation}\label{eq:relative-zeta-decomposition}
+ \begin{split}
+ Z_f(T)&=\sum_\nu v_\nu\Phi_\nu(T),\\
+ \Phi_\nu(T)&=\sum_{n\geq1}
+   \ \sum_{\gamma\in I_\nu\cap(n^{-1}\mathbb Z)^{r_\nu}}
+       \Lef^{-n\sigma_\nu(\gamma)}T^n .
+ \end{split}
+\end{equation}
+Fixed rational valuation coordinates are included in $I_\nu$;
+the lattice condition thus includes their divisibility
+requirements. The finite actions are retained in $v_\nu$.
+
+All remaining operations are scalar polyhedral operations.
+Coning $I_\nu$ with positive integral height produces a
+rational cone whose nonzero rays have positive height, because
+$I_\nu$ is bounded. Its lattice series has denominators
+$1-\Lef^eT^r$ with $r>0$. Lemma~8.5.2 of~\cite{HL}, for which
+Lemma~8.9 of~\cite{FY} gives a direct proof, provides the
+resulting rationality and limit. In particular, no denominator
+$1-\Lef^e$ is required. Additivity and external products
+permit these scalar identities to be multiplied by the fixed
+classes $v_\nu$ over $S$.
+
+\emph{The limit.}
+The same polyhedral calculation gives
+$-\lim_{T\to\infty}\Phi_\nu(T)=\chi_b(I_\nu)$.
+Applying the $R_S$-linear limit to
+\eqref{eq:relative-zeta-decomposition} therefore yields
+\[
+ \psi_f=\sum_\nu \chi_b(I_\nu)[V_\nu\to S]
+       =\Vol_{b,S}(A_f).
+\]
+The last equality is bounded evaluation of the labeled RV
+presentation, using Theorem~\ref{thm:labels} and
+Corollary~7.27 of~\cite{FY}. Since that presentation has
+degree $d$ and all its valuation pieces are bounded,
+Proposition~\ref{prop:bounded} gives the geometric
+evaluation $\Lef^{-d}\psi_f$. The same graph construction on
+the \'etale charts retains the degree $d$, irrespective of
+the dimension of an ambient affine embedding.
+\end{proof}
+
+We use the corrected bounded comparison. In particular,
+Proposition~10.10(2) of~\cite{HK}, whose failure is discussed
+in Remark~8.7 of~\cite{FY}, is not an input.
+The ordinary tensor decomposition \eqref{eq:tensor} and
+the bounded isomorphism \eqref{eq:bounded-integral} are the
+ones used above.
+
+\subsection{Smooth tubes before evaluation}
+
+For a smooth variety with finite action, $Y(\OO)$
+denotes the integral points of its constant smooth model over
+the tame extension, with the semilinear descent understood.
+
+Fractional balls occur when the action is not trivial. For a
+rational number $q\geq0$ put
+\[
+ \mm_q=\{w\in\VF:\val(w)>q\},\qquad\text{so that }\mm_0=\mm.
+\]
+If $q$ is not an integer, no definable element has valuation $q$, and
+the class of $\mm_q$ need not be that of $\mm$. Its evaluations are
+nevertheless the same. Since $\mm_q\setminus\{0\}$ is the lift of
+$(q,\infty)^\sharp$, one has
+\[
+ \Vol_b(\mm_q)=1+\chi_b((q,\infty))\,c=1,
+ \qquad
+ \Vol_g(\mm_q)=1+\chi_g((q,\infty))\,c\Lef^{-1}=\Lef^{-1}.
+\]
+
+\begin{lemma}[Smooth lifting]\label{lem:smooth-lift}
+Let $Y$ be smooth of pure dimension $n$ with a good $\mu_m$-action,
+and let $p:Y\to B$ be an invariant morphism. Give $Y(\OO)$ the label
+$p\circ\res_Y$.
+\begin{enumerate}
+\item[\textup{(a)}] If the action is trivial, then for every $r\geq n$ the
+graded RES lifting identity
+\begin{equation}\label{eq:smooth-lift}
+ \mathscr L([Y]_r)=[Y(\OO)]\,[\mm]^{r-n}
+\end{equation}
+holds, with label $p$ on the left.
+\item[\textup{(b)}] For every good action there are a finite partition of
+$Y$ into invariant locally closed subvarieties $Y_\nu$, integers
+$0\leq j_\nu\leq n$ with $\dim Y_\nu\leq n-j_\nu$, and rational
+numbers $q_{\nu,1},\ldots,q_{\nu,j_\nu}\in[0,1)$ such that
+\begin{equation}\tag{2.16$'$}\label{eq:smooth-pieces}
+ [Y(\OO)]=\sum_\nu\mathscr L\bigl([Y_\nu]_{n-j_\nu}\bigr)
+       \prod_{i=1}^{j_\nu}[\mm_{q_{\nu,i}}],
+\end{equation}
+with label $p|_{Y_\nu}$ on the $\nu$-th term.
+\item[\textup{(c)}] For every good action,
+\begin{equation}\label{eq:smooth-evaluations}
+ \Vol_{b,B}(Y(\OO))=[Y\to B],\qquad
+ \Vol_{g,B}(Y(\OO))=\Lef^{-n}[Y\to B].
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{Equivariant coordinates.}
+Since the action is good, $Y$ is covered by finitely many invariant
+affine open subsets. On such a subset the ring of functions is the
+direct sum of its weight spaces for $\mu_m$. At a given point, the
+differentials of weight functions therefore span the cotangent space.
+Hence, after refining the cover, there are weight functions
+$z_1,\ldots,z_n$ on each member that form an \'etale map to $\A^n$.
+Choose $0\leq e_i<m$ such that $\zeta\in\mu_m$ multiplies $z_i$ by
+$\zeta^{e_i}$. With $s^m=t$, the functions
+\[
+ w_i=s^{e_i}z_i
+\]
+are invariant and are coordinates on the twisted form of the chart.
+
+\emph{The pieces.}
+Partition $Y$ into finitely many invariant locally closed subvarieties
+$Y_\nu$, each contained in one chart, such that every coordinate $z_i$
+of this chart vanishes either everywhere or nowhere on $Y_\nu$. Let
+$J_\nu$ be the set of the indices $i$ with $z_i=0$ on $Y_\nu$, and
+let $j_\nu$ be its cardinality.
+
+By Hensel's lemma, a point of $Y(\OO)$ specializing to a given point
+$y$ of $Y_\nu$ is determined by its coordinates, and these are
+arbitrary subject to $\res(z_i)=z_i(y)$. In the coordinates $w_i$ this
+says that
+\[
+ \rv(w_i)=\rv(s)^{e_i}z_i(y)\quad(i\notin J_\nu),
+ \qquad
+ \val(w_i)>e_i/m\quad(i\in J_\nu).
+\]
+We retain the twisted residue point itself, through an equivariant
+embedding of the chart in affine space. The leading terms $\rv(w_i)$,
+$i\notin J_\nu$, give the twisted form of $Y_\nu$ a finite-to-one map to
+$\RV^{n-j_\nu}$, because the chart is \'etale; this also proves
+$\dim Y_\nu\leq n-j_\nu$. By \eqref{eq:monodromy-convention}, the
+resulting RES object in degree $n-j_\nu$ corresponds to $Y_\nu$ with its
+given action, and $[Y_\nu]_{n-j_\nu}$ denotes its class. The coordinates
+in $J_\nu$ contribute the balls $\mm_{e_i/m}$. The image of the residue
+point under $p$ is retained. Scissors give \textup{(b)}.
+
+\emph{Trivial action.}
+In this case all $e_i$ are zero, and all the balls are
+\[
+ \mm\simeq1+\mm=\mathscr L(\mathbf1_1).
+\]
+The $\nu$-th term is then $\mathscr L([Y_\nu]_n)$, so
+$[Y(\OO)]=\mathscr L([Y]_n)$. The extra $r-n$ graded coordinates give
+the additional factors $\mm$. This proves \textup{(a)}.
+
+\emph{Evaluation.}
+The $\nu$-th lift in \eqref{eq:smooth-pieces} has bounded volume
+$[Y_\nu\to B]$ and geometric volume
+$\Lef^{-(n-j_\nu)}[Y_\nu\to B]$. Each ball contributes $1$ and
+$\Lef^{-1}$, respectively. Summation over $\nu$ gives \textup{(c)}.
+\end{proof}
+
+Formula~\eqref{eq:smooth-evaluations} is also the smooth-model
+calculation in the proof of claim~(a) of Theorem~2.5.1
+of~\cite{NP}, p.~1854, preceding the normal-crossings comparison in
+that proof.
+
+The restriction to trivial actions in \eqref{eq:smooth-lift} is
+necessary. For $Y=\PP^1$ with the action $[x:y]\mapsto[-x:y]$ of
+$\mu_2$, the decomposition \eqref{eq:smooth-pieces} is
+\[
+ [Y(\OO)]=\mathscr L([\Gm]_1)+2[\mm_{1/2}],
+\]
+where $\Gm$ carries the action by $-1$, whereas
+$\mathscr L([Y]_1)=\mathscr L([\Gm]_1)+2[\mm]$. The evaluations used in
+this paper agree on these two classes, but the classes are different.
+
+To separate them, we define a ring homomorphism from
+$K(\RV[*])/(\sigma)$ to $\mathbb Q[\varepsilon]/(\varepsilon^2)$. On a RES object,
+forget the degree and take the points of the corresponding variety that
+are fixed by $\muh$. Evaluate the Hodge--Deligne polynomial with compact
+supports of this fixed locus at $(1+\varepsilon,1)$. On the value-group
+factor use:
+\begin{enumerate}
+\item[\textup{(i)}] the cardinality in degree zero;
+\item[\textup{(ii)}] the value $\varepsilon\,\delta(I)$ for
+$I\subseteq\Gamma$ in degree one, where, for a large integer $N$,
+\[
+ \delta(I)=\#\bigl(I\cap\mathbb Z\cap[-N,N]\bigr)
+            -\operatorname{length}\bigl(I\cap[-N,N]\bigr);
+\]
+\item[\textup{(iii)}] zero in degrees at least two.
+\end{enumerate}
+The first assignment is multiplicative because fixed loci and
+Hodge--Deligne polynomials are compatible with products. The second is
+multiplicative because $\varepsilon^2=0$. Their product respects the
+relations of \eqref{eq:tensor} and the special relation:
+\begin{itemize}
+\item The number $\delta(I)$ is invariant under
+$\gamma\mapsto\pm\gamma+b$ with $b\in\mathbb Z$.
+\item The angular torus over an integral value has trivial action, and
+its polynomial has the value $\varepsilon$. Over a value that is not
+integral, the torus has no fixed point. This is the balancing for
+value-group factors of degree one. For a finite value-group factor of
+degree at least two both sides vanish, since $\varepsilon^2=0$.
+\item If $X$ has a definable map to $\gamma^\sharp$ and
+$\gamma\notin\mathbb Z$, then $X$ has no fixed point. Hence the
+coefficient translations are respected.
+\item One has $\delta((0,\infty))=0$. Hence $\sigma$ has the value
+$1-0-1=0$.
+\end{itemize}
+The ball $\mm$ has the value $1$. The ball $\mm_{1/2}$ has the value
+$1+\varepsilon/2$, because $\delta((1/2,\infty))=1/2$. The torus with the
+action by $-1$ has no fixed point. Thus the two classes above have the
+values $2+\varepsilon$ and $2$. The equivariant affine-bundle relation is
+not imposed on RES objects here; it enters only with the evaluations.
+
+The full action is retained, including when it is free. The
+labeled statement comes from the residue-preserving Hensel
+graphs themselves. It allows the same tube to be evaluated in
+the quadratic coefficient extension before either
+specialization of $P$.
+
+No properness is required here: the calculation concerns integral
+points of the smooth model. For example,
+$\A^1(\OO)=\OO=\OO^\times\sqcup\mm$, and the respective
+volumes of these two pieces are $\Lef-1,1$ for $\Vol_b$ and
+$\Lef^{-1}(\Lef-1),\Lef^{-1}$ for $\Vol_g$.
+Thus $\Vol_b(\OO)=\Lef$ and $\Vol_g(\OO)=1$, as predicted.
+Properness enters in Lemma~\ref{lem:proper-tube}, where the
+valuative criterion identifies the base-integral tube with
+these integral points.
+
+\section{Duality by tame descent}\label{sec:duality}
+
+\subsection{The canonical twist}
+
+Let $Y$ be a $k$-variety with good action
+$\rho:\mu_m\to\operatorname{Aut}(Y)$. Let
+$P_m=\Spec K[s]/(s^m-t)$ be the right $\mu_m$-torsor. Define
+\begin{equation}\label{eq:twist}
+ \Tw(Y,\rho)=P_m\times^{\mu_m}Y,
+ \qquad (\zeta s,y)\sim(s,\rho(\zeta)y).
+\end{equation}
+Equivalently, the quotient action on the product is
+$(s,y)\mapsto(\zeta s,\rho(\zeta)^{-1}y)$.
+For a $K$-variety $V$, we write $V(\overline K)$ for the $K$-definable set
+that $V$ defines in the ambient model.
+The $K$-variety $\Tw(Y,\rho)$ is defined by descent, independently of
+an $m$-th root of $t$. With this convention its normalized
+residue action is $\rho$, as in
+\eqref{eq:monodromy-convention}.
+
+For example, if $Y=\{z^m=h(u)\}$ and the action is
+$z\mapsto\zeta z$, the invariant coordinate $w=sz$ gives
+\[
+ \Tw(Y)=\{w^m=t h(u)\}.
+\]
+The twist changes the field of definition of the points so that
+the action becomes visible to integration. Taking points of the
+untwisted constant variety would lose this information.
+
+\begin{lemma}\label{lem:twist}
+The assignment
+\[
+ T[Y,\rho]=[\Tw(Y,\rho)(\overline K)]
+\]
+defines a ring homomorphism
+$K_0^{\muh}(\Var_k)\to K(\VF_K)$.
+\end{lemma}
+\begin{proof}
+For $m\mid n$, the morphism $P_n\to P_m$,
+$s_n\mapsto s_n^{n/m}$, identifies the contracted products for
+$\rho$ and its inflation to $\mu_n$. Thus the assignment is
+independent of the finite quotient used to describe the action.
+Descent preserves invariant closed subsets and their complements.
+For two factors, choose a common finite quotient; descent then
+commutes with their product over $K$.
+
+An equivariant affine bundle with affine-linear action descends
+to an affine bundle over $\Tw(Y)$. Its associated vector bundle
+and affine torsor are Zariski locally trivial. Hence its VF class
+is $[\A^r_K]T[Y]$. This proves compatibility with the
+affine-bundle relation as well as with scissors.
+\end{proof}
+
+For a morphism $p:Y\to S$ invariant under $\rho$, the map $p$
+descends to the untwisted constant base $S_K$. Define
+\begin{equation}\label{eq:relative-twist}
+ T_S(Y)=\{y\in\Tw(Y)(\overline K):p(y)\in S(\OO)\},
+ \qquad h(y)=\res(p(y)).
+\end{equation}
+This gives an additive realization with a residue label in $S$,
+compatible with external products. The condition in
+\eqref{eq:relative-twist} is imposed on the base; it allows
+nonintegral source points when $p$ is not proper.
+
+Two functorialities are already visible on these tubes. If
+$g:S\to S'$ is proper, then
+\begin{equation}\label{eq:twist-proper}
+ T_{S'}(Y\xrightarrow{g\circ p}S')=T_S(Y\xrightarrow{p}S)
+ \quad\text{with label }g\circ h.
+\end{equation}
+Indeed, an integral extension of $g(p(y))$ lifts uniquely to
+an integral extension of $p(y)$ by the valuative criterion for
+$g$; the converse is immediate. For a nonproper map, relabeling
+still satisfies \eqref{eq:label-composition}, but the new tube can
+be larger: $T_{\Gm}(\Gm)=\OO^\times$, whereas
+$T_{\A^1}(\Gm\hookrightarrow\A^1)=\OO\setminus\{0\}$.
+The additional punctured disc belongs to the changed domain.
+If $j:V\hookrightarrow S$ is
+open and $Y_V=Y\times_S V$, then
+\begin{equation}\label{eq:twist-open}
+ T_S(Y)|_{h\in V}=T_V(Y_V).
+\end{equation}
+An integral point of $S$ factors through $V$ exactly when its
+closed point lies in $V$, and the twist commutes with this base
+change. Thus both identities preserve the specialization label.
+Together with Theorem~\ref{thm:labels}, they give proper
+pushforward and open restriction for every evaluation used below.
+
+\subsection{Construction and normalization}
+
+Define, initially on the unlocalized Grothendieck groups,
+\begin{equation}\label{eq:D-definition}
+ \D=\Vol_gT,
+ \qquad \D_S=\Vol_{g,S}T_S.
+\end{equation}
+Theorem~\ref{thm:labels} and Lemma~\ref{lem:twist} make these
+well-defined. The same descent argument for affine bundles
+applies with the base label retained. Their external scalar is
+$\Vol_g(\VF)^r$.
+
+\begin{lemma}\label{lem:proper-tube}
+If $Y$ is smooth of pure dimension $n$ and $p:Y\to S$ is
+proper, then
+\begin{equation}\label{eq:proper-tube}
+ \Vol_{b,S}(T_S(Y))=[Y\to S],\qquad
+ \D_S[Y\to S]=\Lef^{-n}[Y\to S].
+\end{equation}
+Before evaluation, the class of this tube is given by
+\eqref{eq:smooth-pieces}. If the action on $Y$ is trivial, the tube has
+the labeled RES representative $[Y\to S]_n$.
+\end{lemma}
+\begin{proof}
+After the finite tame extension, the valuative criterion for $p$
+identifies the points in \eqref{eq:relative-twist} with the
+integral points of the constant smooth model of $Y$. Their
+specialization label is $p\circ\res_Y$. Apply
+Lemma~\ref{lem:smooth-lift}, retaining the semilinear descent action.
+\end{proof}
+
+For the affine line, use its zero point and the valuation map on
+its complement. Formula~\eqref{eq:Eg} gives
+\begin{equation}\label{eq:D-L}
+ \D(\Lef)=\Vol_g(\VF)
+       =1-c\Lef^{-1}=\Lef^{-1}.
+\end{equation}
+Consequently \eqref{eq:D-definition} extends to $R$ and $R_S$.
+We extend the evaluated map, rather than attempting to invert
+$T(\Lef)$ in an unlocalized VF ring.
+
+\begin{theorem}\label{thm:duality}
+The map $\D$ is a ring involution of $R$. For every base $S$,
+$\D_S$ is an additive involution of $R_S$ satisfying
+\[
+ \D_S(r\alpha)=\D(r)\D_S(\alpha),
+ \qquad r\in R,\quad\alpha\in R_S,
+\]
+and the normalization \eqref{eq:proper-tube}.
+It commutes with proper pushforward and open restriction.
+These properties identify it with the equivariant relative
+duality defined in Section~2.2 of~\cite{Bnear}.
+\end{theorem}
+\begin{proof}
+External semilinearity follows from products of the realizations
+and external products under integration. To prove involutivity,
+stratify any source into smooth invariant quasi-projective pieces.
+Compactify each such piece smoothly and equivariantly, proper over
+$S$, and subtract its boundary. Induction on dimension expresses
+its class as an integral combination of classes with smooth
+proper sources. These classes already generate
+$K_0^{\muh}(\Var_S)$ as an abelian group, and hence generate
+$R_S$ over $\mathbb Z[\Lef,\Lef^{-1}]$.
+
+For such a generator of source dimension $n$, equations
+\eqref{eq:proper-tube} and \eqref{eq:D-L} give
+\[
+ \D_S^2[Y\to S]
+   =\D(\Lef^{-n})\Lef^{-n}[Y\to S]
+   =[Y\to S].
+\]
+This proves involutivity. The same generators prove uniqueness.
+The two functorialities follow directly from
+\eqref{eq:twist-proper}--\eqref{eq:twist-open} and the compatibility
+of evaluation with composition and restriction of labels.
+\end{proof}
+
+Only existence of the smooth compactifications enters this proof.
+The map is already defined on arbitrary classes by integration,
+so its well-definedness requires no comparison of compactifications.
+This is the point at which the argument avoids weak factorization.
+The same generation argument and the bounded formula in
+\eqref{eq:proper-tube} give
+\begin{equation}\label{eq:bounded-section}
+ \Vol_{b,S}T_S=\mathrm{id}
+\end{equation}
+on the unlocalized group, and on $R_S$ after extending the
+bounded evaluation with $\Vol_bT(\Lef)=\Lef$.
+
+\subsection{A boundary visible in the tube}
+
+For $j:\Gm\hookrightarrow\A^1$, the realization
+$T_{\A^1}(\Gm)$ is $\OO\setminus\{0\}$. Its fiber over the
+zero residue is $\mm\setminus\{0\}$, with geometric volume
+$\Lef^{-1}-1$. Hence
+\begin{align*}
+ \D_{\A^1}[\Gm\hookrightarrow\A^1]
+ &=\Lef^{-1}[\Gm\hookrightarrow\A^1]
+       +(\Lef^{-1}-1)[0\hookrightarrow\A^1]\\
+ &=\Lef^{-1}[\A^1\xrightarrow{\mathrm{id}}\A^1]
+       -[0\hookrightarrow\A^1].
+\end{align*}
+The extra term records points tending to the missing origin.
+Requiring integrality in the source would replace
+$\OO\setminus\{0\}$ by $\OO^\times$ and remove that term.
+The distinction is exactly the one needed for nearby-fiber duality.
+
+\section{Retaining the punctured direction}\label{sec:refinement}
+
+The two Euler evaluations agree on bounded polyhedra but treat
+punctured rays differently. To carry a boundary through duality,
+we keep its ray contribution as a coefficient. The relation
+satisfied by this coefficient comes from a two-dimensional
+scissors calculation.
+
+\subsection{The coefficient algebra}
+
+Let $Q=(0,\infty)^2$ and let $\Delta$ be its positive diagonal.
+The two components of $Q\setminus\Delta$ are each integrally
+linearly isomorphic to $Q$: on the component $x<y$, use
+$(x,y)\mapsto(x,y-x)$, and similarly on $y<x$. Thus, in
+$K(\Gamma[2])$,
+\[
+ [Q]=2[Q]+[\Delta],\qquad [Q]=-[\Delta].
+\]
+An integral shear identifies $\Delta$ with
+$(0,\infty)\times\{0\}$ in degree two. The singleton factor
+lifts to $\Gm$. If the positive ray is assigned a symbol $P$
+and this angular factor its usual class $c=\Lef-1$, the
+relation becomes $P^2=-cP$.
+
+Accordingly define
+\begin{equation}\label{eq:coefficient-extension}
+ \mathscr R=R[P]/(P(P+c)),\qquad
+ \mathscr M_S=\mathscr R\otimes_RR_S=R_S\oplus PR_S.
+\end{equation}
+This does not assert a presentation of the entire value-group
+Grothendieck ring. It defines the coefficient algebra of the
+evaluation that follows. Its relation is also the one occurring
+in Theorem~2.1, equation~(5), of~\cite{Log}. More precisely,
+our coefficient algebra is obtained from that presented log
+Grothendieck ring by extension of scalars from
+$K_0(\Var_k)$ to $R$. This algebraic identification does not
+identify our relative boundary operator with a localization
+boundary in log geometry. The HK evaluation and its relative
+compatibilities are proved below.
+
+Since the polynomial $P(P+c)$ is monic, the displayed direct sum
+holds over any $R_S$, including in the presence of $c$-torsion.
+In particular,
+\begin{equation}\label{eq:P-injective}
+ R_S\longrightarrow\mathscr M_S,\qquad r\longmapsto Pr
+ \quad\text{is injective}.
+\end{equation}
+There are two evaluations $e_b,e_g:\mathscr M_S\to R_S$,
+induced by
+\[
+ e_b(P)=0,\qquad e_g(P)=-c,
+\]
+and the identity on the constant coefficients.
+After inverting $c$, they give
+$\mathscr R[c^{-1}]\simeq R[c^{-1}]\times R[c^{-1}]$;
+the element $e=1+P/c$ is the idempotent $(1,0)$.
+This product description does not recover the integral
+information in \eqref{eq:endpoint-kernel}.
+The normalization of an infinitesimal disc is forced by its
+scissors decomposition: the disc consists of its center and its
+punctured part, so its value $a$ must satisfy $a=1+aP$.
+In \eqref{eq:coefficient-extension} this gives the unit
+\begin{equation}\label{eq:a-identities}
+ a=1+\Lef^{-1}P,
+ \qquad a^{-1}=1-P,\qquad aP=\Lef^{-1}P.
+\end{equation}
+We will use the elementary identity
+\begin{equation}\label{eq:P-evaluation}
+ Pz=P\,e_g(z)\qquad(z\in\mathscr M_S),
+\end{equation}
+which follows by writing $z=r+Ph$ and using $P^2=-cP$.
+
+Equivalently, the two local scissors identities admit the presentation
+\begin{equation}\label{eq:disc-presentation}
+ \mathscr R\simeq R[a]/\bigl((a-1)(\Lef a-1)\bigr),
+ \qquad P=1-a^{-1}.
+\end{equation}
+Indeed $P=\Lef(a-1)$, and the quadratic relation makes $a$
+invertible with inverse $\Lef+1-\Lef a$. Thus $a$ records an
+infinitesimal direction and $P$ its normalized puncture; they are two ways
+to describe the same coefficient algebra. This is a presentation
+for these local identities, not for the whole RV Grothendieck ring.
+
+\subsection{A refinement of the two evaluations}
+
+For $C\in\Gamma[\ell]$, $\ell>0$, put
+\begin{equation}\label{eq:log-gamma}
+G_\ell(C)=\chi_b(C)c^\ell+
+       (\chi_b(C)-\chi_g(C))c^{\ell-1}P.
+\end{equation}
+The second coefficient has a radial boundary interpretation. For
+large $R$, put
+\[
+ \partial_R C=C\cap\{x:\max_i|x_i|=R\}.
+\]
+A finite polyhedral cell decomposition gives
+$\chi_g(C\cap(-R,R)^\ell)=\chi_g(C)$ for all sufficiently
+large $R$. Splitting the closed truncation into its part inside
+the open box and its boundary slice therefore gives
+\begin{equation}\label{eq:radial-boundary}
+ \chi_g(\partial_R C)=\chi_b(C)-\chi_g(C).
+\end{equation}
+Thus the $P$-term records the Euler contribution of the radial
+boundary, with one angular factor replaced by $P$. This is a
+stabilized Euler characteristic; no canonical boundary variety
+or compactification of $C$ is asserted.
+
+In degree zero use its ordinary integer class. On a RES--$\Gamma$
+tensor with a retained map to $S$, define
+\begin{equation}\label{eq:log-evaluation}
+ \mathbb E_{\log,S}([Y]_k\otimes[C]_\ell)
+ =a^{k+\ell}[Y\to S]G_\ell(C).
+\end{equation}
+Here $[Y\to S]$ includes its tame action and is taken in the
+usual equivariant affine-bundle quotient.
+
+\begin{proposition}\label{prop:log-evaluation}
+Formula~\eqref{eq:log-evaluation} induces a relative evaluation
+of the HK quotient, and hence an additive map
+\[
+ \Vol_{\log,S}:K(\VF/S)\longrightarrow\mathscr M_S.
+\]
+It respects external products and satisfies
+\begin{equation}\label{eq:log-specializations}
+ e_b\Vol_{\log,S}=\Vol_{b,S},\qquad
+ e_g\Vol_{\log,S}=\Vol_{g,S}.
+\end{equation}
+On a homogeneous bounded contraction of degree $n$,
+\begin{equation}\label{eq:log-bounded}
+ \Vol_{\log,S}(A)=a^n\Vol_{b,S}(A).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Additivity is immediate. To see multiplicativity, rewrite
+\eqref{eq:log-gamma} in positive degree as
+\[
+ G_\ell(C)=c^{\ell-1}
+ \bigl(\chi_b(C)(c+P)-\chi_g(C)P\bigr).
+\]
+The two weights $c+P$ and $-P$ have zero product, and each
+squares to $c$ times itself. Multiplicativity of the two Euler
+characteristics therefore gives
+$G_\ell(C)G_{\ell'}(C')=G_{\ell+\ell'}(C\times C')$.
+In degree zero the value is an integer scalar. No division by
+$c$ occurs in this argument.
+
+The balancing in \eqref{eq:tensor} is also respected. A finite
+value-group set in degree $\ell$ has both Euler characteristics
+equal to its cardinality, giving that cardinality times
+$a^\ell c^\ell$. Its RES lift is the corresponding union of
+angular tori in degree $\ell$, with exactly the same value.
+The equivariant affine-bundle relation identifies their linear
+tame actions. This check includes finite rational valuation
+points different from zero.
+
+The coefficient translations \eqref{eq:coefficient-translation} are
+respected because $\chi_b$ and $\chi_g$ are invariant under
+translation, while the RES coefficient and both degrees are unchanged.
+
+For $\RV_{>0}=[\mathrm{pt}]_0\otimes[(0,\infty)]_1$,
+formula~\eqref{eq:log-evaluation} gives
+$aG_1((0,\infty))=aP$; its angular torsors are already
+included in the lifted value-group factor. Thus the values of
+$\mathbf1_1$, $\RV_{>0}$ and $\mathbf1_0$ are $a$, $aP$ and $1$.
+Consequently
+\[
+ \mathbb E_{\log}(\sigma)=a-aP-1=0
+\]
+by \eqref{eq:a-identities}. This checks the special relation.
+Relations internal to the RES factor, including the equivariant
+affine-bundle relation in a fixed degree, are respected because
+the value depends on its class $[Y\to S]$ in that quotient and
+on the recorded degree. Relations internal to $\Gamma[\ell]$
+are respected because both Euler characteristics are additive
+and invariant under piecewise integral affine isomorphisms;
+such isomorphisms do not change the degree $\ell$.
+The labeled version now follows from the general case of
+Theorem~\ref{thm:labels}\textup{(d)}, with $u=a$ and $W(C)=G_\ell(C)$ for
+$C\in\Gamma[\ell]$. The algebra $\mathscr R$ is free over $R$ with basis
+$1,P$, the element $a$ is a unit, and the conditions on $W$ are the checks
+just made.
+
+At $P=0$, one has $a=1$ and $G_\ell=\chi_b c^\ell$.
+At $P=-c$, one has $a=\Lef^{-1}$ and
+$G_\ell=\chi_g c^\ell$. These are \eqref{eq:Eb} and
+\eqref{eq:Eg}. For bounded $C$, the second term in
+\eqref{eq:log-gamma} is zero, which proves
+\eqref{eq:log-bounded}.
+\end{proof}
+
+The defining relations have been checked in $\mathscr R$ itself.
+The pair of evaluations sends $r+Ph$ to $(r,r-ch)$, so
+\begin{equation}\label{eq:endpoint-kernel}
+ \ker(e_b,e_g)=P\{h\in R_S:ch=0\}.
+\end{equation}
+Thus the two evaluations alone can lose a nonzero coefficient.
+Their sections coincide along $c=0$, where the coefficient algebra
+specializes to $(R/cR)[P]/(P^2)$. Describing the algebra merely as
+two branches glued along this locus would discard the possible
+kernel in \eqref{eq:endpoint-kernel}. The refinement retains the
+coefficient itself until the boundary calculation is complete.
+
+The value of the infinitesimal ball is
+\[
+ \Vol_{\log}(\mm)=a,
+ \qquad \Vol_{\log}(\mm\setminus\{0\})=aP.
+\]
+Thus $P$ is the punctured contribution after removing the common
+degree normalization. It does not supply an angular-component
+map on the valued field.
+
+\subsection{The refined involution}
+
+Define on unlocalized classes
+\begin{equation}\label{eq:F-definition}
+ F_S=\Vol_{\log,S}T_S,
+ \qquad F=F_{\Spec k}.
+\end{equation}
+Let $Y$ be smooth of pure dimension $n$ and proper over $S$. By
+Lemma~\ref{lem:proper-tube}, the class of $T_S(Y)$ before evaluation
+is \eqref{eq:smooth-pieces}. The refined volume of the $\nu$-th lift
+there is $a^{n-j_\nu}[Y_\nu\to S]$. For every rational number
+$q\geq0$, the ball $\mm_q$ has refined volume
+\[
+ \Vol_{\log}(\mm_q)=1+aG_1((q,\infty))=1+aP=a .
+\]
+Summation over $\nu$ gives
+\begin{equation}\label{eq:F-normalization}
+ F_S[Y\to S]=a^n[Y\to S].
+\end{equation}
+In particular,
+\begin{equation}\label{eq:F-L}
+ F(\Lef)=a(\Lef+1)-1=\Lef a^2,
+\end{equation}
+where the last equality is \eqref{eq:disc-presentation}.
+This is a unit, so $F_S$ extends to $R_S$ by external semilinearity.
+
+\begin{proposition}\label{prop:F}
+The rule
+\begin{equation}\label{eq:F-P}
+ F(P)=-\Lef^{-1}P
+\end{equation}
+extends $F$ to a ring involution of $\mathscr R$ and $F_S$ to
+an externally $F$-semilinear involution of $\mathscr M_S$.
+These operators commute with proper pushforward and open
+restriction. For $\alpha\in R_S$,
+\begin{equation}\label{eq:F-specializations}
+ e_b(F_S\alpha)=\alpha,\qquad e_g(F_S\alpha)=\D_S\alpha.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use the disc presentation \eqref{eq:disc-presentation} and set
+$F(a)=a^{-1}$. Together with \eqref{eq:F-L}, this gives
+\[
+ F\bigl((a-1)(\Lef a-1)\bigr)
+   =-a^{-1}(a-1)(\Lef a-1)=0.
+\]
+Thus the extension respects the defining relation itself.
+Since $P=1-a^{-1}$, it satisfies
+$F(P)=1-a=-\Lef^{-1}P$, as required.
+The two assignments
+\[
+ F(\Lef)=\Lef a^2,\qquad F(a)=a^{-1}
+\]
+are visibly involutive on $\Lef$ and $a$.
+On a smooth proper source of dimension $n$,
+\eqref{eq:F-normalization} therefore implies
+\[
+ F_S^2[Y\to S]=F(a^n)a^n[Y\to S]=[Y\to S].
+\]
+The generation argument of Theorem~\ref{thm:duality} proves
+involutivity on the whole module. The functorialities instead
+follow from the tube identities
+\eqref{eq:twist-proper}--\eqref{eq:twist-open} and
+Theorem~\ref{thm:labels}, extended by semilinearity.
+Finally, \eqref{eq:log-specializations},
+\eqref{eq:D-definition}, and \eqref{eq:bounded-section}
+give \eqref{eq:F-specializations}.
+\end{proof}
+
+The geometric identity extends to
+$e_gF_S=\D_Se_g$ on all of $\mathscr M_S$: on the extra
+coefficient one has $e_gF(P)=\Lef^{-1}c=\D(-c)$.
+This also identifies the geometric specialization of every
+duality-conjugate operation below.
+
+The refined involution interpolates the identity and ordinary
+duality on classes of varieties. It is therefore different from
+an extension that restricts to ordinary duality on the constant
+subring, such as the two involutions in equation~(12) and
+Lemma~3.16 of~\cite{Log}.
+As for $\D_S$, the construction of $F_S$ uses no compactification.
+Compactifications enter only through the generation argument, that
+is, in the proofs of involutivity and of the first identity of
+\eqref{eq:F-specializations}, and in uniqueness.
+
+\section{Normalized boundaries}\label{sec:boundary}
+
+Let $j:U\hookrightarrow X$ be any open immersion with reduced
+closed complement $i:S\hookrightarrow X$. No smoothness
+assumption on $X$ or $S$ is imposed in the general construction.
+
+\subsection{A difference of extensions}
+
+The ordinary boundary identity is a formal consequence of
+scissors and the duality-conjugate operations of Definition~6.4
+and Remark~6.5 of~\cite{Buniv}. We give the argument for the
+refined involution, so that its punctured coefficient is retained. Define
+\begin{equation}\label{eq:boundary-operators}
+ j_*^F=F_Xj_!F_U,
+ \qquad\Lambda_F=i^*j_*^F.
+\end{equation}
+These maps are linear for external $\mathscr R$ coefficients:
+each conjugated operation contains two $F$-semilinear maps.
+The operations $j_!$ and $i_!$ simply compose the structure
+morphism with the corresponding inclusion.
+
+\begin{lemma}\label{lem:boundary}
+For every $\beta\in\mathscr M_U$,
+\begin{equation}\label{eq:boundary-duality}
+ F_S\Lambda_F(\beta)=-\Lambda_F(F_U\beta).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Both $j_!\beta$ and $j_*^F\beta$ restrict to $\beta$ on $U$.
+Scissors therefore identifies their difference with a boundary
+class:
+\begin{equation}\label{eq:boundary-difference}
+ j_*^F\beta-j_!\beta=i_!\Lambda_F\beta.
+\end{equation}
+Involutivity gives the exchange identities
+\[
+ F_Xj_*^F=j_!F_U,\qquad F_Xj_!=j_*^FF_U.
+\]
+Also $F_Xi_!=i_!F_S$ because $i$ is proper.
+Applying $F_X$ therefore gives
+\[
+ i_!F_S\Lambda_F\beta
+   =j_!F_U\beta-j_*^FF_U\beta
+   =-i_!\Lambda_F(F_U\beta).
+\]
+Apply $i^*$ and use $i^*i_!=\mathrm{id}$ to obtain the result.
+The minus sign thus comes from reversing a difference of extensions.
+\end{proof}
+
+For the basic puncture $j:\Gm\hookrightarrow\A^1$, take
+$\beta=[\Gm\xrightarrow{\mathrm{id}}\Gm]$. Then
+$j_!\beta=[\A^1]-[0]$, and
+\[
+ j_*^F\beta=[\A^1]-a^{-1}[0],
+ \qquad\Lambda_F\beta=1-a^{-1}=P.
+\]
+Thus the formal coefficient is the refined boundary class of the
+simplest punctured neighborhood. Its geometric specialization is
+$1-\Lef$.
+
+The puncture summand $PR_S$ retains the whole original coefficient
+by \eqref{eq:P-injective}. Its duality has a particularly simple
+form: for $\alpha\in R_S$,
+\begin{equation}\label{eq:puncture-duality}
+ F_S(P\alpha)=-\Lef^{-1}P\D_S\alpha.
+\end{equation}
+Indeed semilinearity gives $F(P)F_S(\alpha)$, and
+\eqref{eq:P-evaluation} and \eqref{eq:F-specializations} give
+$PF_S(\alpha)=P\D_S\alpha$.
+Thus a punctured direction contributes one inverse Lefschetz
+factor and a minus sign. This is the dimension shift needed below.
+
+\subsection{Extracting the boundary coefficient}
+
+\begin{proof}[Proof of Theorem~\ref{thm:normalized-boundary}]
+The first identity in \eqref{eq:F-specializations} extends to
+$e_bF_T=e_b$ on $\mathscr M_T$ for every base $T$, since
+$F(P)$ is a multiple of $P$. Therefore, for $\beta\in R_U$,
+\[
+ e_b(\Lambda_F\beta)=i^*j_!\beta=0.
+\]
+The direct sum in \eqref{eq:coefficient-extension} identifies
+$\ker e_b$ with $PR_S$. This gives a unique class
+$\partial_{X,S}(\beta)\in R_S$ such that
+\begin{equation}\label{eq:normalized-definition}
+ \Lambda_F\beta=P\partial_{X,S}(\beta).
+\end{equation}
+The map is additive and $R$-linear because $\Lambda_F$ is
+$\mathscr R$-linear and coefficient extraction is $R$-linear.
+
+For $z=\beta+P\gamma\in\mathscr M_U$, the quadratic relation
+now gives
+\begin{equation}\label{eq:normalized-extension}
+ \Lambda_F z
+ =P\partial_{X,S}(\beta-c\gamma)
+ =P\partial_{X,S}(e_gz).
+\end{equation}
+Apply boundary duality and \eqref{eq:puncture-duality}:
+\begin{align*}
+ -\Lef^{-1}P\D_S\partial_{X,S}(\beta)
+ &=F_S\Lambda_F(\beta)\\
+ &=-\Lambda_F(F_U\beta)
+ =-P\partial_{X,S}(\D_U\beta).
+\end{align*}
+Extracting the $P$-coefficient proves
+\eqref{eq:normalized-duality}. If $\beta=[Y\to U]$ has a
+smooth pure $n$-dimensional source proper over $U$, then
+$\D_U\beta=\Lef^{-n}\beta$, which gives
+\eqref{eq:normalized-pure}.
+\end{proof}
+
+Geometric specialization of \eqref{eq:normalized-definition}
+gives
+\begin{equation}\label{eq:normalized-ordinary}
+ i^*j_*\beta=(1-\Lef)\partial_{X,S}(\beta).
+\end{equation}
+This equality alone does not define $\partial_{X,S}$: the factor
+$1-\Lef$ cannot be cancelled without further justification.
+The refined involution defines the coefficient itself, and
+\eqref{eq:P-injective} makes its recovery unique. The formal
+symbol $P$ can be replaced by a pair of coefficients, but the
+coefficient retained by it is essential to this construction.
+
+\begin{proposition}[Maps of pairs]\label{prop:boundary-functoriality}
+Let $p:X'\to X$ be proper, put $U'=p^{-1}(U)$ and
+$S'=p^{-1}(S)_{\mathrm{red}}$, and write $p_U,p_S$ for the
+restrictions. Then
+\[
+ (p_S)_!\partial_{X',S'}
+   =\partial_{X,S}(p_U)_!.
+\]
+For an open immersion $v:X'\hookrightarrow X$ with the same
+definitions of $U'$ and $S'$, one has
+\[
+ v_S^*\partial_{X,S}
+   =\partial_{X',S'}v_U^*.
+\]
+\end{proposition}
+\begin{proof}
+For the proper map, commute $F$ with proper pushforward and
+use composition of structure morphisms to obtain
+\[
+ j_*^F(p_U)_!=p_!(j')_*^F.
+\]
+Ordinary base change $i^*p_!=(p_S)_!i'^*$ then gives
+$\Lambda_F(p_U)_!=(p_S)_!\Lambda'_F$.
+For the open immersion, open restriction of $F$ and base
+change for $j_!$ give
+$v_S^*\Lambda_F=\Lambda'_Fv_U^*$.
+Extract the $P$-coefficient in each equality.
+\end{proof}
+
+The open-restriction statement does not extend to arbitrary
+closed pullback: duality exchanges ordinary pullback with
+its extraordinary counterpart. This distinction will yield
+the stalk--costalk formula in Corollary~\ref{cor:local}.
+
+\section{Classes satisfying Bittner's equation}\label{sec:classes}
+
+We now ask which classes satisfy the equation, rather than
+how to compute one particular nearby fiber. For $n\in\mathbb Z$,
+write
+\begin{equation}\label{eq:eigensubgroup}
+ E_n(S)=\{\alpha\in R_S:\D_S\alpha=\Lef^{-n}\alpha\}.
+\end{equation}
+Bittner's nearby-fiber equation is membership in $E_{d-1}(S)$.
+The index records the duality exponent; it is not an assertion
+that an arbitrary representative has dimension $n$.
+Each $E_n(S)$ is an additive subgroup, generally not an
+$R$-submodule. We first give geometric sources of its elements,
+and then distinguish this construction from a classification
+of all solutions in the localized ring.
+
+\subsection{Smooth proper sources over an open complement}
+
+For $n\geq0$, let $G_n(S)\subset R_S$ be the integer span
+of $[Y\to S]$ with $Y$ smooth of pure dimension $n$ and
+proper over $S$. The actions are good and factor through
+finite groups of roots of unity, as throughout the paper.
+Set $G_n(S)=0$ for $n<0$.
+Normalization gives $G_n(S)\subseteq E_n(S)$.
+
+\begin{theorem}[Geometric classes]\label{thm:geometric-classes}
+For every open--closed pair $j:U\hookrightarrow X$,
+$i:S\hookrightarrow X$ and every $n\geq0$,
+\begin{equation}\label{eq:geometric-boundary-class}
+ \partial_{X,S}G_n(U)\subseteq G_{n-1}(S)
+ \subseteq E_{n-1}(S).
+\end{equation}
+Thus normalized boundaries of smooth pure-dimensional sources
+proper over $U$, and integer linear combinations with a common
+source dimension, satisfy Bittner's equation. Neither $X$ nor
+$S$ is required to be smooth.
+\end{theorem}
+\begin{proof}
+Take a generator $\beta=[Y\to U]$ of $G_n(U)$.
+If $n=0$, then $Y$ is proper over $k$ and its composite map
+to $X$ is proper. Hence $j_*^F\beta=j_!\beta$ and its
+normalized boundary is zero. Assume now that $n\geq1$.
+Using the
+smooth equivariant compactification input already used in
+Theorem~\ref{thm:duality}, choose $\overline Y\to X$ proper
+with $\overline Y$ smooth of pure dimension $n$ and containing
+$Y$ as a dense open subvariety. The open immersion
+$Y\hookrightarrow\overline Y|_U$ is also proper, because
+$Y\to U$ is proper and $\overline Y|_U$ is separated over
+$U$. Its image is therefore closed; density gives
+$\overline Y|_U=Y$. Consequently
+$Z=(\overline Y\setminus Y)_{\mathrm{red}}$ is proper over
+$S$ and has dimension at most $n-1$.
+
+The dimension induction in Theorem~\ref{thm:duality}, applied
+over $S$, writes
+\[
+ [Z\to S]=\sum_\nu m_\nu[Z_\nu\to S],
+ \qquad r_\nu=\dim Z_\nu\leq n-1,
+\]
+where the $Z_\nu$ are smooth, pure-dimensional and proper
+over $S$, and $m_\nu\in\mathbb Z$. Scissors and the
+normalizations of $F_X$ and $F_U$ yield
+\begin{align*}
+ \Lambda_F\beta
+ &=[Z\to S]-a^{-n}F_S[Z\to S]\\
+ &=\sum_\nu m_\nu(1-a^{r_\nu-n})[Z_\nu\to S].
+\end{align*}
+For $r<n$, the identities in \eqref{eq:a-identities} give
+\[
+ 1-a^{r-n}=P(1+\Lef+\cdots+\Lef^{n-r-1}).
+\]
+Extracting the $P$-coefficient proves the useful expression
+\begin{equation}\label{eq:boundary-proper-generators}
+ \partial_{X,S}[Y\to U]
+ =\sum_\nu m_\nu[\PP^{n-r_\nu-1}\times Z_\nu\to S].
+\end{equation}
+Each source has dimension $n-1$ and is proper over $S$.
+Additivity proves the assertion.
+\end{proof}
+
+\begin{corollary}[Refined boundary compatibility]\label{cor:refined-boundary}
+Extend $\partial_{X,S}$ by $\mathscr R$-linearity to
+$\widetilde\partial_{X,S}:\mathscr M_U\to\mathscr M_S$.
+Then
+\begin{equation}\label{eq:refined-normalized-duality}
+ F_S\widetilde\partial_{X,S}
+   =a^{-1}\widetilde\partial_{X,S}F_U.
+\end{equation}
+In particular, $F_Uz=a^nz$ implies
+$F_S\widetilde\partial_{X,S}z=a^{n-1}\widetilde\partial_{X,S}z$.
+\end{corollary}
+\begin{proof}
+For a smooth pure $n$-dimensional source proper over $U$,
+Theorem~\ref{thm:geometric-classes} expresses its boundary
+in $G_{n-1}(S)$. Normalization of $F$ therefore proves
+\eqref{eq:refined-normalized-duality} on this generator;
+for $n=0$ the boundary is zero. Smooth proper generation
+and external $F$-semilinearity extend the identity to
+$\mathscr M_U$.
+\end{proof}
+This stronger compatibility uses the geometric generation
+argument. The formal boundary identity of
+Lemma~\ref{lem:boundary} alone gives an equality multiplied
+by $P$, which cannot be cancelled on all of $\mathscr M_S$.
+
+The compactification and the decomposition of its boundary
+are used to establish membership in $G_{n-1}(S)$.
+The invariant was already defined by integration, so no
+comparison of these choices is required. In particular,
+\eqref{eq:boundary-proper-generators} is not a resolution
+formula for a function. The projective factor records the
+missing dimension of each boundary generator.
+
+Several classes of objects are now covered without specifying
+a regular function. If $X$ is smooth of pure dimension $d$
+and $S\subset X$ is any reduced closed subvariety, put
+\begin{equation}\label{eq:ambient-boundary-class}
+ \alpha_{X,S}=\partial_{X,S}[\mathrm{id}_{X\setminus S}].
+\end{equation}
+Then $\alpha_{X,S}\in G_{d-1}(S)$ and
+$\D_S\alpha_{X,S}=\Lef^{1-d}\alpha_{X,S}$.
+There is no smoothness, divisorial, or constant-codimension
+condition on $S$. The identity map of the open part is proper,
+which is the properness needed in the theorem.
+
+Every finite \'etale cover $Y\to X\setminus S$ gives another
+class with the same exponent, with any compatible good
+$\muh$-action retained. Such a cover need not arise from taking
+a root of one function. More generally, a proper family over
+$X\setminus S$ with smooth pure $n$-dimensional total space
+gives a class in $G_{n-1}(S)$. If the family is smooth of
+relative dimension $e$, then $n=d+e$. The theorem concerns
+the dimension of the total source, not just that of its fibers.
+
+\subsection{Normal directions along a smooth center}
+
+\begin{proposition}\label{prop:normal-boundary}
+Let $X$ be smooth of pure dimension $d$, and let $S\subset X$
+be a smooth closed subvariety of constant codimension $r>0$.
+For $U=X\setminus S$ one has
+\begin{equation}\label{eq:normal-boundary}
+ \partial_{X,S}[\mathrm{id}_U]
+   =[\PP(N_{S/X})\to S].
+\end{equation}
+The actions in this example are trivial.
+\end{proposition}
+\begin{proof}
+Put $\beta=[\mathrm{id}_U]$. The identity maps of $X$ and $U$
+and the closed immersion $S\hookrightarrow X$ are proper
+over their respective bases, with smooth sources. Thus
+$F_U\beta=a^d\beta$. Scissors writes
+$j_!\beta=[\mathrm{id}_X]-[S\hookrightarrow X]$, so
+\[
+ F_Xj_!\beta
+   =a^d[\mathrm{id}_X]-a^{d-r}[S\hookrightarrow X].
+\]
+As $F(a)=a^{-1}$, it follows that
+\[
+ j_*^F\beta
+   =[\mathrm{id}_X]-a^{-r}[S\hookrightarrow X],
+ \qquad
+ \Lambda_F\beta=(1-a^{-r})[\mathrm{id}_S].
+\]
+Now $1-a^{-1}=P$, and $a^{-1}P=\Lef P$ implies
+$Pa^{-q}=\Lef^qP$ for every $q\geq0$. Hence
+\[
+ 1-a^{-r}
+   =P\sum_{q=0}^{r-1}a^{-q}
+   =P\sum_{q=0}^{r-1}\Lef^q.
+\]
+Coefficient extraction and the projective-bundle relation
+prove \eqref{eq:normal-boundary}.
+\end{proof}
+
+For $X=\A^r$ and $S=\{0\}$, the normalized boundary is
+$[\PP^{r-1}]$. For a smooth divisor, it is $[\mathrm{id}_S]$.
+In general, the projective normal bundle records the directions
+of approach to $S$; its source is smooth of dimension $d-1$
+and proper over $S$. This gives a geometric model for the
+dimension shift in Theorem~\ref{thm:normalized-boundary}.
+The equality is one of motivic classes: both sides equal
+$[\PP^{r-1}][\mathrm{id}_S]$, so the twisting of the normal bundle is
+not visible in it. The calculation
+uses no blowup. It nevertheless recovers the same normal
+directions that form the exceptional divisor of a blowup
+along a smooth center.
+
+\subsection{Singular boundaries of higher codimension}
+
+The normal-bundle example extends to arrangements, including
+ones that are not divisors. Suppose $X$ is smooth of pure
+dimension $d$ and
+$S=\bigcup_{i=1}^m S_i$ is a finite union of smooth closed
+subvarieties. Assume that every nonempty reduced intersection
+$S_I=(\bigcap_{i\in I}S_i)_{\mathrm{red}}$ is smooth of
+constant positive codimension $r_I$ in $X$.
+No transversality assumption is made.
+
+\begin{proposition}\label{prop:arrangement-boundary}
+Under these hypotheses,
+\begin{equation}\label{eq:arrangement-boundary}
+ \alpha_{X,S}
+ =\sum_{\substack{\varnothing\ne I\subseteq\{1,\ldots,m\}\\S_I\ne\varnothing}}
+ (-1)^{|I|-1}[\PP^{r_I-1}][S_I\to S].
+\end{equation}
+The actions in this calculation are trivial. Every displayed
+source is smooth of dimension $d-1$ and proper over $S$.
+\end{proposition}
+\begin{proof}
+For $\beta=[\mathrm{id}_{X\setminus S}]$, inclusion--exclusion gives
+\[
+ j_!\beta=[\mathrm{id}_X]-
+   \sum_{I\ne\varnothing}(-1)^{|I|-1}[S_I\to X],\qquad
+ [\mathrm{id}_S]=\sum_{I\ne\varnothing}(-1)^{|I|-1}[S_I\to S].
+\]
+The sources in the first expression are smooth and proper over $X$.
+Apply $a^{-d}F_X$, restrict to $S$, and use the second identity to obtain
+\[
+ \Lambda_F\beta
+ =\sum_{\varnothing\ne I}(-1)^{|I|-1}
+       (1-a^{-r_I})[S_I\to S],
+\]
+with empty intersections omitted. The calculation
+$1-a^{-r_I}=P[\PP^{r_I-1}]$ from
+Proposition~\ref{prop:normal-boundary} proves the formula.
+The dimension assertion is
+$(d-r_I)+(r_I-1)=d-1$.
+\end{proof}
+
+For a concrete example, take $X=\A^3$ and let $S$ be the
+union of its three coordinate axes $A_1,A_2,A_3$. All
+intersections of two or three axes are the origin $o$.
+Thus
+\begin{equation}\label{eq:axes-boundary}
+ \alpha_{\A^3,S}
+ =\sum_{i=1}^3[\PP^1\times A_i\to S]
+       -2[\PP^2\to o\to S].
+\end{equation}
+Each axis has a projective line of normal directions; the
+intersections contribute the correction at the origin.
+All sources in \eqref{eq:axes-boundary} are smooth surfaces
+proper over $S$, and hence
+\[
+ \D_S\alpha_{\A^3,S}=\Lef^{-2}\alpha_{\A^3,S}.
+\]
+Here $S$ is singular and has codimension two. It cannot be
+the zero locus of a nonzero regular function on $\A^3$,
+since a nonempty hypersurface has codimension one. This is
+a boundary class satisfying Bittner's equation outside the
+nearby-fiber setup on this ambient variety. Its construction
+requires no modification of $X$.
+
+\subsection{Operations preserving the equation}
+
+The eigensubgroups in \eqref{eq:eigensubgroup} have the
+following stability properties:
+\[
+\begin{array}{c|c}
+\text{operation and hypothesis}&\text{effect on the index}\\ \hline
+p_!,\ p:S\to T\text{ proper}&E_n(S)\longrightarrow E_n(T)\\
+v^*,\ v:T\hookrightarrow S\text{ open}&E_n(S)\longrightarrow E_n(T)\\
+\boxtimes&E_n(S)\times E_m(T)\longrightarrow E_{n+m}(S\times T)\\
+\alpha\longmapsto\Lef^q\alpha&E_n(S)\longrightarrow E_{n+2q}(S)\\
+\partial_{X,S}&E_n(U)\longrightarrow E_{n-1}(S).
+\end{array}
+\]
+Proper pushforward and open restriction follow from
+Theorem~\ref{thm:duality}. Compatibility with external
+products follows either from the tube construction or by
+checking smooth proper generators. The Tate shift follows
+from $\D(\Lef)=\Lef^{-1}$, and the last line is
+Theorem~\ref{thm:normalized-boundary}. Integer linear
+combinations preserve a fixed index. These rules also permit
+successive boundary operations along a closed flag, restricting
+to the next open complement between steps; each boundary
+lowers the index by one.
+
+Arbitrary closed pullback is not among these operations.
+The stalk--costalk distinction in Corollary~\ref{cor:local}
+is therefore already a feature of the general class, before
+nearby fibers are introduced. Nor do the eigensubgroups
+assert a direct-sum grading of $R_S$.
+
+\subsection{What the geometric criterion does and does not say}
+
+The source hypotheses are essential to the criterion.
+Merely admitting a normalized-boundary presentation imposes
+no restriction: for every $\alpha\in R_S$,
+\begin{equation}\label{eq:cylinder-section}
+ \partial_{S\times\A^1,S\times\{0\}}
+       (\alpha\boxtimes[\mathrm{id}_{\Gm}])=\alpha,
+\end{equation}
+where $S\times\{0\}$ is identified with $S$.
+For a smooth proper generator $\alpha=[Z\to S]$ of source
+dimension $r$, take the proper model
+$Z\times\A^1\to S\times\A^1$ of
+$Z\times\Gm\to S\times\Gm$. Its boundary source is $Z$,
+with its original action. The calculation in the proof of
+Theorem~\ref{thm:geometric-classes} gives
+\[
+ \Lambda_F[Z\times\Gm\to S\times\Gm]
+ =[Z\to S]-a^{-(r+1)}F_S[Z\to S]
+ =P[Z\to S].
+\]
+All actions remain on the sources; the bases have trivial action.
+Smooth proper generation and $R$-linearity give
+\eqref{eq:cylinder-section} for every class. In particular,
+smooth proper classes themselves occur among our geometric
+boundaries, by applying this cylinder to $Z$. Together with
+Theorem~\ref{thm:geometric-classes}, this gives the exact
+description
+\[
+ G_n(S)=\partial_{S\times\A^1,S\times\{0\}}
+               G_{n+1}(S\times\Gm)\qquad(n\geq0).
+\]
+Thus smooth proper classes of a fixed dimension and
+normalized boundaries of smooth proper sources one dimension
+higher generate the same geometric subgroup.
+
+Properness over the open part cannot be dropped. In the pair
+$(\A^1,\{0\})$, the projection
+$Y=\Gm\times\Gm\to U=\Gm$ has smooth two-dimensional
+source but is not proper. Its normalized boundary is
+$[\Gm]$ by \eqref{eq:cylinder-section}, whereas
+\[
+ \D_k[\Gm]=\Lef^{-1}-1,
+ \qquad \Lef^{-1}[\Gm]=1-\Lef^{-1},
+\]
+with the opposite sign to the predicted exponent-one
+eigenidentity. The two values are different: their difference is
+$2(\Lef^{-1}-1)$, which is nonzero after Hodge--Deligne realization.
+For an arbitrary source class $\beta$ and a
+prescribed integer $d$, the exact condition is
+\begin{equation}\label{eq:boundary-defect}
+ \D_S\partial_{X,S}\beta=\Lef^{1-d}\partial_{X,S}\beta
+ \quad\Longleftrightarrow\quad
+ \partial_{X,S}(\D_U\beta-\Lef^{-d}\beta)=0.
+\end{equation}
+For the class of a source that is smooth of pure dimension $d$ and
+proper over $U$, the defect vanishes before the boundary is applied.
+In general the boundary can kill a nonzero defect. For example, let
+$\beta$ be the class of a point of $\Gm$ in the pair $(\A^1,\{0\})$.
+Then $\partial_{X,S}\beta=0$, whereas
+\[
+ \D_U\beta-\Lef^{-d}\beta=(1-\Lef^{-d})\beta\neq0
+ \qquad(d\neq0).
+\]
+We do not claim that smooth proper sources give a necessary
+condition for every solution.
+
+There is, however, an algebraic description of all solutions
+up to a factor of two. Let $T_n(S)$ be the integer span of
+\[
+ \Lef^q[Y\to S],\qquad Y\text{ smooth of pure dimension }r,
+ \quad Y\to S\text{ proper},\quad r+2q=n.
+\]
+Here $q$ may be any integer, and all projective-space factors
+in the following proof carry trivial action.
+
+\begin{proposition}\label{prop:algebraic-eigenclasses}
+For every $n\in\mathbb Z$,
+\begin{equation}\label{eq:eigenclass-description}
+ 2E_n(S)\subseteq T_n(S)\subseteq E_n(S).
+\end{equation}
+Consequently $E_n(S)/T_n(S)$ is annihilated by $2$, and the
+two groups agree after adjoining $1/2$.
+\end{proposition}
+\begin{proof}
+The second inclusion is normalization and the Tate-shift
+rule. For the first, put
+$N_n(\alpha)=\alpha+\Lef^n\D_S\alpha$.
+Smooth proper generation reduces
+$N_n(R_S)\subseteq T_n(S)$ to
+$g=\Lef^q[Y\to S]$ with $\dim Y=r$. Set $s=n-r-2q$.
+Then
+\[
+ N_n(g)=\Lef^q(1+\Lef^s)[Y\to S].
+\]
+For $s\geq2$, the identity
+$1+\Lef^s=[\PP^s]-\Lef[\PP^{s-2}]$ gives
+\[
+ N_n(g)=\Lef^q[Y\times\PP^s\to S]
+       -\Lef^{q+1}[Y\times\PP^{s-2}\to S].
+\]
+Both terms have source dimension plus twice the Tate exponent
+equal to $n$. The cases $s=1$ and $s=0$ use $\PP^1$ and
+$2g$, respectively. If $s<0$, replace $(q,s)$ by
+$(q+s,-s)$, using
+$\Lef^q(1+\Lef^s)=\Lef^{q+s}(1+\Lef^{-s})$; the same
+dimension equality is preserved. Thus $N_n(R_S)\subseteq T_n(S)$.
+For $\alpha\in E_n(S)$, one has $N_n(\alpha)=2\alpha$,
+which proves the result.
+\end{proof}
+
+This describes virtual classes, not individual varieties or
+canonical geometric representatives. Integral equality
+$E_n(S)=T_n(S)$ is not asserted. The possible discrepancy
+is torsion in the quotient, even if the ambient group had
+no $2$-torsion. The geometric boundary theorem and its
+nearby-fiber application hold in the original ring throughout;
+adjoining $1/2$ is used only for this description of all
+solutions.
+
+\section{Cyclic covers and the nearby tube}\label{sec:cyclic}
+
+Let $X$ be smooth of pure dimension $d$, let $f:X\to\A^1$,
+and put $S=f^{-1}(0)_{\mathrm{red}}$, $U=X\setminus S$.
+Write $i:S\hookrightarrow X$ and $j:U\hookrightarrow X$.
+We may omit components on which $f$ is constant: either their
+zero fiber is empty or their nearby locus is empty.
+The geometric class of Section~\ref{sec:classes} is now
+available. Our task is to identify $\psi_f$ as one of its
+members by computing the normalized boundary of a cyclic
+cover. The duality equation follows directly from
+Theorem~\ref{thm:normalized-boundary};
+Theorem~\ref{thm:geometric-classes} supplies the stronger
+description by smooth proper sources of a fixed dimension.
+
+\subsection{Unwinding finite monodromy}
+
+For $m>0$, define
+\begin{equation}\label{eq:cover}
+ U_m=\{(x,z)\in U\times\Gm:z^m=f(x)\},
+ \qquad\beta_m=[U_m\to U],
+\end{equation}
+with the inverse deck action
+$\zeta(x,z)=(x,\zeta^{-1}z)$. The map $U_m\to U$ is finite
+\'etale, irrespective of critical points of $f$ on $U$. Thus its
+source is smooth of dimension $d$, and
+\begin{equation}\label{eq:cover-F}
+ F_U\beta_m=a^d\beta_m.
+\end{equation}
+
+Geometrically, $U_m=U\times_{\Gm,f}\Gm$ is the base change
+along the Kummer map $z\mapsto z^m$. The inverse deck action
+corresponds to a choice of identification of the Galois group of the
+Kummer map with $\mu_m$.
+
+For the twist \eqref{eq:twist}, write $s^m=t$. The invariant
+coordinate is $w=z/s$, so the twisted equation is $f(x)=tw^m$.
+Thus $\Tw(U_m)=U_K\times_{\mathbb G_{m,K},f}\mathbb G_{m,K}$ for the map
+$w\mapsto tw^m$ on the second factor.
+The part of $T_X(j_!\beta_m)$ specializing to $S$ is therefore
+\begin{equation}\label{eq:cyclic-tube}
+ C_m=\{(x,w):x\in X(\OO),\ \res(x)\in S,\ w\ne0,
+                    \ f(x)=tw^m\},
+\end{equation}
+with label $\res(x)$. Its valuation condition is
+$\val(w)>-1/m$. There is no requirement that $w$ be integral;
+integrality is imposed on the point of $X$.
+The projection $C_m\to\{w\ne0:\val(w)>-1/m\}$ has exact fibers
+$\{x\in X(\OO):f(x)=tw^m\}$. The thickened tube used below
+replaces these by the loci defined by equality of leading terms.
+
+The large cyclic cover will trivialize the dependence of the
+finite normalized RES presentation on the additional angular
+coordinate. It does not assert an algebraic trivialization of
+the family $f$. The finite amount of residue data in an HK
+contraction is what makes a single sufficiently divisible $m$
+possible.
+
+\subsection{Joint transport of a bounded presentation}
+
+\begin{lemma}[The positive infinitesimal type]\label{lem:positive-type}
+Let $k\subseteq\VF$ be the algebraically closed trivially valued
+coefficient field fixed above, not the residue-field sort
+$\mathbf k$.
+All nonzero elements $\tau$ with $\val(\tau)>0$ have the same
+complete valued-field type over $k$.
+\end{lemma}
+\begin{proof}
+Such an element is transcendental over $k$. If
+$g(T)=\sum_i c_iT^i\in k[T]$ is nonzero and $j$ is its least
+index with $c_j\ne0$, then
+$\val(g(\tau))=j\val(\tau)$. Thus all polynomial equalities
+and valuation comparisons over $k$ have the same truth value
+for every such $\tau$. Quantifier elimination for algebraically
+closed valued fields proves the assertion.
+\end{proof}
+In particular, $\tau=tw^m$ realizes this type whenever
+$1+m\val(w)>0$. This is the type used throughout the following
+construction; no other positive-valued parameter is named.
+
+
+For a parameter $\tau$ with $\val(\tau)>0$, set
+\[
+ A_\tau=\{x\in X(\OO):\rv(f(x))=\rv(\tau)\},
+ \qquad x\longmapsto\res(x)\in S.
+\]
+We choose the bounded contraction over the henselization of
+$k(\tau)$, retaining $\tau$ as the only positive-valued parameter.
+This choice will make its dependence on the scale explicit.
+
+\begin{lemma}[Joint homogeneous RV presentation]\label{lem:joint-rv}
+There is a finite bounded degree-$d$ presentation of $A_\tau$ with
+pieces
+\[
+ U_{\nu,\tau}\simeq
+ V_{\nu,\tau}\times\bigl(\val(\tau)P_\nu\bigr)^\sharp,
+ \qquad \vrv(V_{\nu,\tau})=q_\nu\val(\tau),
+\]
+where $P_\nu\in\Gamma[\ell_\nu]$ is bounded,
+$q_\nu\in\mathbb Q^{r_\nu}$, and $V_{\nu,\tau}$ has RES degree
+$d-\ell_\nu$. Here $D^\sharp$ denotes the full RV inverse image
+of a value-group set $D$.
+
+An integer $N>0$ can be chosen so that, for every $m$ divisible by
+$N$, the thickened cyclic tube
+\[
+ B_m=\{(x,w):x\in X(\OO),\ \res(x)\in S,\ w\ne0,
+           \ \rv(f(x))=\rv(t)\rv(w)^m\}
+\]
+has the joint degree-$(d+1)$ RV presentation
+\begin{equation}\label{eq:joint-rv}
+ \sum_\nu[V_{\nu,t}\times Q_\nu^\sharp],\qquad
+ Q_\nu=\{(\gamma,\eta):\gamma>-1/m,
+                    \ \eta\in(1+m\gamma)P_\nu\}.
+\end{equation}
+Residue labels are retained on the $V_{\nu,t}$. These are
+totally finite presentations of the total labeled objects, in the
+sense of Section~\ref{subsec:labels}.
+\end{lemma}
+\begin{proof}
+\emph{Proper invariance and the homogeneous bounded lift.}
+The homogeneous degree assertion comes from the proper invariant
+construction of Forey--Yin, before any RES--$\Gamma$
+decomposition. We first check its hypotheses on the total labeled
+object.
+
+Put $\beta=\val(\tau)>0$. In affine space, if $x\in\OO^d$
+and $\val(\delta_i)>\beta$ for every $i$, then
+\[
+ \val\bigl(f(x+\delta)-f(x)\bigr)>\beta.
+\]
+Hence $\rv(f(x))=\rv(\tau)$ and $\res(x)$ are unchanged on
+each such polydisc. For general smooth $X$, choose finitely many
+\'etale charts $q_i:X_i\to\A^d$ and a disjoint constructible
+partition $S=\coprod_i C_i$ with $C_i\subseteq X_i$.
+We partition $A_\tau$ by its residue center in $C_i$. On each
+resulting tube, henselian lifting identifies $x$ with
+\[
+ (q_i(x),\res(x))\in\OO^d\times C_i.
+\]
+The auxiliary residue coordinates have finite fibers over $q_i(x)$,
+because $q_i$ is quasi-finite. Encode the labels in finitely many
+valuation-zero RV charts. Perturbing $q_i(x)$ by elements of
+valuation greater than $\beta$ preserves the center and the
+\'etale lift modulo $\{b:\val(b)>\beta\}$; regularity of $f$
+then preserves its leading term as above. Thus the total graph
+is proper invariant with $d$ VF coordinates. A lower-dimensional
+center $C_i$ still has a full $d$-dimensional infinitesimal tube.
+
+Equip these graphs with the trivial $\Gamma$-volume form in the
+chosen coordinates. Apply Lemma~6.21 of~\cite{FY}, with the lifted bounded
+preparation of Remark~6.13 and the lifted special covariant
+bijections of Definition~6.11 of that paper, as in
+Proposition~\ref{prop:bounded} and Theorem~\ref{thm:labels}.
+The existing RV label coordinates are retained. Combining the
+finitely many charts by disjoint-union tags gives
+\[
+ h_\tau:A_\tau\xrightarrow{\sim}\mathscr L(U_\tau,p_\tau),
+ \qquad (U_\tau,p_\tau)\in\RV^{\mathrm{db}}[d].
+\]
+Here $h_\tau$ is the lifted VF bijection, not the many-to-one
+contraction to RV. In particular, a disc represented by an RV
+point retains its VF direction in the lift. Corollary~7.27
+of~\cite{FY} identifies this same degree-$d$ representative with
+the ordinary integral after forgetting the volume form.
+The target label is the retained graph coordinate; it need not be
+the residue of the new VF coordinates.
+
+This is the essential use of the bounded construction. The ordinary
+HK theorem supplies a presentation in degrees at most $d$, which
+does not justify the common degree used below. Here every subsequent RV
+piece inherits the degree-$d$ structural map $p_\tau$, even when
+its intrinsic RV dimension is smaller.
+
+\emph{Uniformity in the positive parameter.}
+Choose the preceding lifted construction over $k(\tau)^h$.
+Its finite parameters are definable over $k(\tau)$, so its
+formulas and witnesses can be expressed with parameter $\tau$.
+By Lemma~\ref{lem:positive-type}, these same formulas define
+$h_\tau$ for every positive infinitesimal $\tau$, retaining the
+finite-to-one bounds, the degree-$d$ structural maps, the label,
+and the boundedness witnesses. Thus uniformity transports a
+homogeneous bounded lift already constructed over one parameter
+field; it does not infer homogeneity from the dimension of a fiber.
+
+\emph{Homogeneous residue coefficients.}
+The target $(U_\tau,p_\tau)$, including the graph of its
+finite-to-one structure map, can be defined in RV with parameters
+$k$ and $\rv(\tau)$. To see this, use RV parameter reduction over
+the henselian coefficient field: Convention~2.9 and Lemma~2.11
+of~\cite{FY} reduce VF parameters to their leading terms and
+identify the definable closure of that field. The extension
+$k(\tau)^h/k(\tau)$ is immediate, so its residue field is still
+$k$ and its value group is $\mathbb Z\val(\tau)$. For each nonzero
+$b\in k(\tau)^h$ its leading term has the form
+\[
+ \rv(b)=c_b\rv(\tau)^{e_b},
+ \qquad c_b\in k^\times,\quad e_b\in\mathbb Z.
+\]
+The finite list of such identities transports with $\tau$.
+This statement concerns the RV target and its structure map;
+the VF bijection $h_\tau$ itself may depend on the full $\tau$.
+
+Now apply Lemma~5.12 of~\cite{FY} to the graph of $p_\tau$,
+retaining its degree-$d$ structural map on each piece.
+Its proof uses integer monomial matrices $N_\nu$, followed by
+unimodular integer matrices $M_\nu$ on the ambient RV coordinates,
+to separate the
+singleton-valued coefficient part from the remaining angular
+coordinates. To keep the label explicit, first split off its
+zero residue coordinates and include in $N_\nu$ the rows
+selecting its nonzero coordinates. These have valuation zero.
+Every zero column of $N_\nu M_\nu$ then has zero entries in
+the label rows, so the free angular directions do not change
+the label. The label belongs to the singleton-valued RES
+factor and has total weight zero. The finitely many matrices
+are fixed. Since $\Gamma(k)=0$, quantifier elimination for divisible ordered
+abelian groups makes every value-group constant a rational
+multiple of $\val(\tau)$.
+This gives the displayed pieces with valuation vector
+$q_\nu\val(\tau)$ and value-group set $\val(\tau)P_\nu$.
+The $P_\nu$ are bounded: the input is doubly bounded and the
+coordinate changes are integral linear on valuations.
+Since the input piece is an object of $\RV[d]$, Remark~5.11
+of~\cite{FY} supplies a finite-to-one map
+\[
+ g_{\nu,\tau}:V_{\nu,\tau}\longrightarrow\RV^{d-\ell_\nu}.
+\]
+We keep this map as part of the RES object. Consequently its RES
+degree is $d-\ell_\nu$, regardless of whether its intrinsic
+dimension is smaller, and the two graded degrees add to $d$.
+The monomial decomposition uses the homogeneous input obtained
+above; it does not supply that input or recover lost VF directions.
+Since the targets depend only on $\rv(\tau)$, we also write
+$U_u,p_u,V_{\nu,u}$ for them when $u=\rv(\tau)\in\RV$.
+
+\emph{Transport of the root torsor.}
+Choose $N$ clearing all entries of the $q_\nu$ and the finitely
+many tame denominators of the presentations and their witnesses.
+Enlarge $N$ if necessary so that every finite monodromy action
+on the normalized coefficients factors through $\mu_N$.
+For $u$ of positive valuation, let
+\[
+ T_u=\{s\in\RV:s^N=u\}.
+\]
+Apply the normalization to the coefficient and its label graph
+together. Writing $v_j=s^{Nq_{\nu,j}}y_j$ puts the coefficient coordinates
+in the residue field. In a quantifier-free RV formula, terms of
+different weights are ordered by $\vrv(s)>0$, while terms of
+the same weight give residue equations over $k$. A finite residue
+partition records cancellations. The resulting constructible
+coefficient $Y_\nu$ and its map to $S$ are independent of $s$.
+Consequently the coefficient family is the associated family
+\[
+ V_{\nu,u}=T_u\times^{\mu_N}Y_\nu,
+ \qquad \rho_\nu(\epsilon)y_j=\epsilon^{Nq_{\nu,j}}y_j.
+\]
+This denotes finite descent with the convention
+$(\epsilon s,y)\sim(s,\rho_\nu(\epsilon)y)$;
+it requires no choice of a root. The label on $Y_\nu$ is invariant.
+
+Now let $N\mid m$, put $r=\rv(w)$ and $u=\rv(t)r^m$.
+The root torsors are identified jointly by
+\[
+ T_{\rv(t)}\times\{r\}\longrightarrow T_u\times\{r\},
+ \qquad(s_t,r)\longmapsto(s_t r^{m/N},r).
+\]
+Passing to the associated families and taking the inverse gives
+\begin{equation}\label{eq:monomial-angular}
+ V_{\nu,u}\longrightarrow V_{\nu,t},
+ \qquad(v_j)_j\longmapsto(v_jr^{-m q_{\nu,j}})_j.
+\end{equation}
+Its exponents are integers, so it is an RV-definable map on
+the total family. It preserves the label by construction.
+Under $r\mapsto\zeta^{-1}r$, with $u$ and $s$ fixed, the coordinate
+$s_t=s r^{-m/N}$ changes by $\zeta^{m/N}$; descent therefore
+induces $\rho_\nu(\zeta^{m/N})$, or in coordinates
+$v'_j\mapsto\zeta^{m q_{\nu,j}}v'_j$.
+This is precisely the inflation of the action in
+\eqref{eq:monodromy-convention}.
+
+\emph{The total presentation.}
+Now substitute $\tau=tw^m$ in the VF contraction and keep $w$:
+\[
+ (x,w)\longmapsto(h_{tw^m}(x),w).
+\]
+This is a joint definable bijection. Because its target depends
+on $\tau$ only through $\rv(\tau)$, its image is identified with
+the lift of the RV family
+\[
+ \widehat U_m=
+ \{(v,r):r\in\RV^\times,\ 1+m\vrv(r)>0,
+                        \ v\in U_{\rv(t)r^m}\}.
+\]
+Its structure map is
+\[
+ (v,r)\longmapsto(p_{\rv(t)r^m}(v),r)\in\RV^{d+1}.
+\]
+For a fixed value of the last coordinate, its fibers are fibers of
+the corresponding $p_u$, with the uniform finite bound established
+above. It is therefore finite-to-one, so the total object has
+degree $d+1$ before any Euler evaluation. Apply the transported integer monomial
+partitions, followed by \eqref{eq:monomial-angular} on the RES
+coordinates. Keep $r$ and the remaining angular coordinates.
+The result is the single RV product decomposition
+$V_{\nu,t}\times Q_\nu^\sharp$ in \eqref{eq:joint-rv}.
+The unbounded denominators of $\vrv(r)$ stay inside $Q_\nu$;
+none is a denominator of an exponent in
+\eqref{eq:monomial-angular}.
+
+The contractions, torsor maps and comparison diagrams all retain
+the label. Taking a common multiple of the denominators for the
+finitely many center strata chosen at the outset gives one $N$
+for the whole calculation.
+\end{proof}
+
+The proof constructs a joint RV family and its finite-to-one
+structure map before evaluating its class. This is stronger than
+fiberwise bipolarity: in a general family, the fiberwise product
+bijections need not give a product bijection of the total space;
+see Remark~5.20 of~\cite{FY}. Formula~\eqref{eq:monomial-angular}
+supplies the additional transport needed here.
+
+
+For $\tau=t$, keep the angular torus factors and the degrees in
+this presentation. If $[V_\nu\to S]$ denotes the equivariant
+variety associated with $V_{\nu,t}$, then
+\begin{equation}\label{eq:nearby-presentation}
+ \psi_f=\sum_\nu[V_\nu\to S]c^{\ell_\nu}\chi_b(P_\nu),
+ \qquad\deg V_{\nu,t}+\ell_\nu=d.
+\end{equation}
+The residue varieties may be singular. This expression is an
+integration presentation and places no smoothness hypothesis
+on the initial degenerations of $f$.
+
+\subsection{From a section to a punctured cone}
+
+\begin{lemma}\label{lem:cone}
+For the sets $Q_\nu$ in \eqref{eq:joint-rv},
+\[
+ \chi_b(Q_\nu)=0,\qquad
+ \chi_g(Q_\nu)=-\chi_b(P_\nu).
+\]
+Consequently, its refined value factors as
+\begin{equation}\label{eq:cone-product}
+ G_{\ell_\nu+1}(Q_\nu)
+ =G_1((-1/m,\infty))G_{\ell_\nu}(P_\nu)
+ =P c^{\ell_\nu}\chi_b(P_\nu).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The fiber over $\gamma>-1/m$ is the positive dilation
+$(1+m\gamma)P_\nu$. Its geometric Euler characteristic is
+$\chi_g(P_\nu)$. Geometric Euler Fubini therefore gives
+\[
+ \chi_g(Q_\nu)
+   =\chi_g((-1/m,\infty))\chi_g(P_\nu)
+   =-\chi_b(P_\nu),
+\]
+where the last equality uses boundedness.
+
+For the bounded Euler characteristic, translate the radial
+coordinate by $1/m$, obtaining a rational polyhedral conic set
+$C$ in a strict positive halfspace. Put $h(z)=\max_i|z_i|$.
+Every positive fiber of $h|_C$ has the same geometric Euler
+characteristic $e$: the homogeneous rational inequalities give
+the same polyhedral face decomposition at every positive level.
+Geometric Euler Fubini therefore gives, for every $R>0$,
+\[
+ \chi_g\bigl(C\cap[-R,R]^{\ell_\nu+1}\bigr)
+   =e\,\chi_g((0,R])=0.
+\]
+Taking the stabilized value proves $\chi_b(C)=0$; translation
+invariance gives $\chi_b(Q_\nu)=0$.
+Formula~\eqref{eq:cone-product} follows from
+\eqref{eq:log-gamma}, since $P_\nu$ is bounded.
+\end{proof}
+
+The set $Q_\nu$ is definable by linear inequalities: substituting
+$1+m\gamma$ for the scale in the rational inequalities defining
+$P_\nu$ keeps those inequalities linear in $(\gamma,\eta)$.
+The notation of dilation does not assert that multiplication of
+two variable value-group elements is a definable operation.
+Both Fubini arguments in the proof of Lemma~\ref{lem:cone} use
+$\chi_g$; no mixed bounded/geometric interchange is required.
+
+\begin{proposition}[Cyclic tube formula]\label{prop:cyclic-volume}
+For $m$ sufficiently divisible as in Lemma~\ref{lem:joint-rv},
+\begin{equation}\label{eq:log-cyclic}
+ \Vol_{\log,S}(C_m)=a^dP\psi_f.
+\end{equation}
+In particular,
+\[
+ \Vol_{g,S}(C_m)=\Lef^{-d}(1-\Lef)\psi_f.
+\]
+\end{proposition}
+\begin{proof}
+First use the thickened tube $B_m$ from
+Lemma~\ref{lem:joint-rv}. Evaluate each piece of its joint
+presentation by \eqref{eq:cone-product}.
+The total degree is $d+1$, so \eqref{eq:log-evaluation} and
+\eqref{eq:nearby-presentation} yield
+\begin{equation}\label{eq:thick-cyclic}
+ \Vol_{\log,S}(B_m)=a^{d+1}P\psi_f.
+\end{equation}
+
+For every $(x,w)\in B_m$, the element $f(x)/(tw^m)$ lies in
+$1+\mm$. In residue characteristic zero it has a unique
+$m$-th root $q\in1+\mm$. Hensel's lemma makes $q$ definable,
+and gives the bijection over $S$
+\[
+ B_m\xrightarrow{\sim}C_m\times(1+\mm),
+ \qquad(x,w)\longmapsto((x,wq),q).
+\]
+The inverse sends $((x,v),q)$ to $(x,v/q)$.
+Since $\Vol_{\log}(1+\mm)=a$ is a unit,
+\eqref{eq:thick-cyclic} proves \eqref{eq:log-cyclic}.
+Applying $e_g$ proves the geometric specialization.
+\end{proof}
+
+This calculation is a product formula for volumes. With
+$W_m=\{w\ne0:\val(w)>-1/m\}$, one has
+$\Vol_{\log}(W_m)=aP$, and \eqref{eq:thick-cyclic} reads
+\begin{equation}\label{eq:tube-product}
+ \Vol_{\log,S}(B_m)
+ =\Vol_{\log,S}(A_f)\,\Vol_{\log}(W_m).
+\end{equation}
+The proof establishes this equality without identifying the
+definable family with a product: its valuation sections dilate
+along the ray, and \eqref{eq:cone-product} computes their
+contribution jointly.
+
+The factor $P$ in \eqref{eq:log-cyclic} is the contribution
+of the punctured cone. Its bounded cross-section carries the
+nearby class, and its angular transport carries the same
+monodromy. All singular residue coefficients have remained in
+\eqref{eq:nearby-presentation}; no replacement by smooth toric
+coefficients has been made.
+
+\subsection{Identifying the normalized boundary}
+
+\begin{proposition}\label{prop:boundary-formula}
+For the cover \eqref{eq:cover} and sufficiently divisible $m$,
+\begin{equation}\label{eq:refined-boundary}
+ \partial_{X,S}(\beta_m)=\psi_f,
+ \qquad \Lambda_F\beta_m=P\psi_f.
+\end{equation}
+For ordinary duality, writing
+$j_*=\D_Xj_!\D_U$ and $\Lambda=i^*j_*$, one has
+\begin{equation}\label{eq:ordinary-boundary}
+ \Lambda\beta_m=(1-\Lef)\psi_f.
+\end{equation}
+\end{proposition}
+\begin{proof}
+By \eqref{eq:cover-F} and external semilinearity,
+\[
+ \Lambda_F\beta_m
+   =a^{-d}i^*F_Xj_!\beta_m.
+\]
+More precisely, take the fixed VF domain
+$A=T_X(U_m\to U\hookrightarrow X)$ with specialization label
+$h(x,w)=\res(x)$. Its definable preimage $h^{-1}(S)$ is $C_m$.
+Thus \eqref{eq:F-definition} and \eqref{eq:label-restriction}
+identify $i^*F_Xj_!\beta_m$ with $\Vol_{\log,S}(C_m)$.
+Proposition~\ref{prop:cyclic-volume}
+therefore gives the second equality in
+\eqref{eq:refined-boundary}. Definition~\eqref{eq:normalized-definition}
+and coefficient extraction give the first.
+For ordinary duality the same argument gives
+$\Lambda\beta_m=\Lef^d\Vol_{g,S}(C_m)$, proving
+\eqref{eq:ordinary-boundary}.
+\end{proof}
+
+\begin{remark}[Cohomological analogy]\label{rem:wang}
+The preceding proof is entirely motivic. Over $k=\mathbb C$,
+\eqref{eq:ordinary-boundary} has a
+cohomological analogue in the Wang sequence. If $\Psi_1$ denotes
+the unshifted unipotent nearby-cycle complex, the punctured-neighborhood
+complex is expressed by
+\[
+ \operatorname{Cone}\bigl(N_{\mathrm{mon}}:
+       \Psi_1\longrightarrow\Psi_1(-1)\bigr)[-1],
+\]
+where $N_{\mathrm{mon}}$ is the nilpotent monodromy operator;
+see Section~1.7, p.~1777, of~\cite{DS}. In the mixed Hodge
+interpretation its class is $(1-\Lef)[\Psi_1]$, with $\Lef$
+the Tate class. Our cyclic cover plays a related geometric role:
+it removes the angular variation of the finite residue torsors,
+while the deck action retains their monodromy. This is an analogy
+with the cohomological relation; the motivic identity with its
+full finite action is proved by the joint transport in
+Lemma~\ref{lem:joint-rv}; the analogy is not an input.
+\end{remark}
+
+The divisibility condition includes the orders of the finite
+monodromy, not just the denominators of the free polyhedra.
+For $f=x^r$ the fixed valuation $\val(x)=\val(t)/r$
+already forces $r\mid N$. For $m=rh$, the normalization of the cover
+is the union of branches $x=\xi z^h$, $\xi\in\mu_r$.
+The inverse deck action sends
+$(\xi,z)$ to $(\zeta^h\xi,\zeta^{-1}z)$, so its boundary
+carries the standard action on $\mu_r$. In this case
+$\partial_{\A^1,\{0\}}\beta_m=[\mu_r]$, while
+$\Lambda_F\beta_m=P[\mu_r]$, in agreement with the nearby
+class computed from $\rv(x)^r=\rv(t)$.
+This checks the explicit action in \eqref{eq:cover}, although
+its isomorphism class cannot distinguish translation from inverse
+translation on $\mu_r$. The curve in Section~\ref{sec:example}
+does distinguish the two conventions.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Constant components have zero nearby class. Otherwise choose
+$m$ as in Proposition~\ref{prop:boundary-formula}.
+The cover $U_m\to U$ has a smooth $d$-dimensional source
+and is finite, hence proper. Theorem~\ref{thm:normalized-boundary}
+and \eqref{eq:refined-boundary} therefore give
+\[
+ \D_S\psi_f
+ =\D_S\partial_{X,S}(\beta_m)
+ =\Lef^{1-d}\partial_{X,S}(\beta_m)
+ =\Lef^{1-d}\psi_f.
+\]
+\end{proof}
+
+Theorem~\ref{thm:geometric-classes} also gives
+$\psi_f\in G_{d-1}(S)$: the nearby class belongs to the
+same group of geometric solutions as the other boundary
+classes in Section~\ref{sec:classes}.
+The duality calculation has acted on $\beta_m$, before its
+boundary was identified by integration. The residue varieties
+and their maps to $S$ in Lemma~\ref{lem:joint-rv} were used
+to compute that boundary; their individual duals were never
+needed. The coefficient extraction in the general theorem
+already accounts for the punctured direction, so no
+cancellation of $\Lef-1$ is involved here.
+
+\subsection{Local and proper consequences}
+
+\begin{corollary}\label{cor:local}
+Let $i_x:\{x\}\hookrightarrow S$ be a closed point and set
+$\psi_{f,x}=i_x^*\psi_f$. With
+$i_x^!=\D_k i_x^*\D_S$, one has
+\begin{equation}\label{eq:costalk}
+ \D_k\psi_{f,x}=\Lef^{1-d}i_x^!\psi_f.
+\end{equation}
+If $p:S\to\Spec k$ is proper, then
+$\D_k(p_!\psi_f)=\Lef^{1-d}p_!\psi_f$.
+\end{corollary}
+\begin{proof}
+For the first assertion, apply $\D_k i_x^*$ to
+$\psi_f=\D_S(\Lef^{1-d}\psi_f)$, or equivalently use
+$\D_k i_x^*=i_x^!\D_S$ and Theorem~\ref{thm:main}.
+The second assertion follows from proper pushforward in
+Theorem~\ref{thm:duality}.
+\end{proof}
+
+The example in Section~\ref{sec:example} computes both the
+ordinary stalk and the costalk, making their different duality
+behavior explicit.
+
+\section{The ordinary triple point: two calculations}\label{sec:example}
+
+We work out both methods for
+\[
+ f:\A^2\longrightarrow\A^1,\qquad f(x,y)=xy(x+y).
+\]
+This example has three branches, nontrivial finite monodromy,
+and cancellation of leading terms. A single blowup suffices for
+the classical calculation. On the integration side, every
+valuation cell and every angular equation can be written down.
+We keep these data explicit, in the manner of
+Example~3.22 of~\cite{FiY}, and then follow them through the
+punctured boundary construction.
+
+\subsection{The residue curve and its monodromy}
+
+Write $o=(0,0)$ and $S=L_1\cup L_2\cup L_3$, where
+$L_1,L_2,L_3$ are the lines $x=0$, $y=0$, and $x+y=0$.
+Let $S^\circ=S\setminus\{o\}$. The residue varieties that will
+occur are
+\begin{equation}\label{eq:example-curves}
+ V=\{XY(X+Y)=1\}\subset\A^2,
+ \qquad
+ W=\{XY(X+Y)=Z^3\}\subset\PP^2.
+\end{equation}
+They carry the actions
+\[
+ \zeta(X,Y)=(\zeta X,\zeta Y),\qquad
+ \zeta[X:Y:Z]=[\zeta X:\zeta Y:Z],\quad\zeta\in\mu_3.
+\]
+These actions are understood whenever $[V]$ or $[W]$ is written
+and agree with \eqref{eq:monodromy-convention}.
+The cubic $W$ is smooth: away from $Z=0$ the derivative with
+respect to $Z$ is nonzero, and at each point of $Z=0$ one of
+the derivatives with respect to $X,Y$ is nonzero. Thus $W$ has
+genus one. Its complement of $V$ consists of the three points
+\[
+ D=W\setminus V
+ =\{[1:0:0],[0:1:0],[1:-1:0]\},
+\]
+each fixed by $\mu_3$. In particular,
+\begin{equation}\label{eq:example-V-W}
+ [V]=[W]-3.
+\end{equation}
+Unlike the translation action on $\mu_r$ in the example $f=x^r$,
+this action detects inversion: for a primitive $\zeta\in\mu_3$,
+pullback on $H^0(W,\Omega_W^1)$ has eigenvalue $\zeta^{-1}$,
+whereas the inverse action has eigenvalue $\zeta$, as one sees
+from the differential $dX/(X(X+2Y))$ on $V$. Thus the two
+actions on $W$ are not equivariantly isomorphic.
+
+The projection $W\to\PP^1$, $[X:Y:Z]\mapsto[X:Y]$, is a
+cyclic cover of degree three, totally ramified over the three
+directions of $S$. The curve and its action will arise from an
+exceptional divisor in the first calculation and directly from
+leading terms in the second.
+
+\subsection{The blowup calculation and Bittner's duality}
+
+For this comparison only, use the classical resolution formula.
+Blow up $o$ and write $E_0\simeq\PP^1$ for the exceptional
+curve and $E_i$ for the strict transform of $L_i$. On the chart
+$x=\xi$, $y=\xi u$ one has
+\begin{equation}\label{eq:example-blowup-chart}
+ f=\xi^3u(1+u).
+\end{equation}
+Thus $E_0$ has multiplicity three and each $E_i$ has
+multiplicity one. The three $E_i$ meet $E_0$ transversely at
+distinct points $p_i$, and there are no other intersections.
+
+The cover of $E_0^\circ=E_0\setminus\{p_1,p_2,p_3\}$ in the
+nearby-fiber formula is, on this chart,
+\[
+ \lambda^3u(1+u)=1.
+\]
+The map $(\lambda,u)\mapsto(\lambda,\lambda u)$ identifies
+it equivariantly with $V$. Its normalization over the closed
+curve $E_0$ is $W$. The covers of $E_i^\circ$ are trivial,
+and each crossing has a one-point cover, since $\gcd(3,1)=1$.
+The Denef--Loeser formula, as recalled in
+equation~(2.2) of~\cite{Bnear}, therefore gives
+\begin{equation}\label{eq:example-open-formula}
+ \psi_f=[S^\circ\to S]
+       +[V\to o\to S]+3(1-\Lef)[o\to S].
+\end{equation}
+In particular,
+\begin{equation}\label{eq:example-local}
+ \psi_{f,o}=[V]+3(1-\Lef)=[W]-3\Lef.
+\end{equation}
+
+Bittner's next step is to complete the strata. Using
+\eqref{eq:example-V-W} and
+$[L_i\setminus\{o\}\to S]=[L_i\to S]-[o\to S]$, one obtains
+\begin{equation}\label{eq:example-closed-formula}
+ \boxed{\displaystyle
+ \psi_f=\sum_{i=1}^3[L_i\hookrightarrow S]
+       +[W\to o\to S]-3[\PP^1\to o\to S].}
+\end{equation}
+At each crossing, completing the two adjacent strata subtracts
+two points. Together with its original coefficient $1-\Lef$,
+this leaves $-1-\Lef=-[\PP^1]$. This is the geometry of the
+closed-stratum rewriting in the proof of Theorem~6.1 of~\cite{Bnear}.
+
+Every source in \eqref{eq:example-closed-formula} is a smooth
+curve proper over $S$. In particular, each affine line is
+proper over $S$ because its structure map is a closed immersion.
+Duality therefore multiplies every term by $\Lef^{-1}$:
+\begin{equation}\label{eq:example-relative-duality}
+ \D_S\psi_f=\Lef^{-1}\psi_f.
+\end{equation}
+The purpose of the resolution here is to produce covers whose
+closures have controlled duality, and to organize their
+incidences into projective-space coefficients. In the general
+proof the normalized covers can have simplicial toric
+singularities; in this example they are already smooth curves.
+Weak factorization enters Bittner's construction of the duality
+operator, rather than the arithmetic of this particular blowup.
+
+\subsection{Direct integration on the original tube}
+
+We now recover \eqref{eq:example-local} without using the
+modification or its nearby-fiber formula. Consider
+\[
+ A_o=\{(x,y)\in\mm^2:\rv(xy(x+y))=\rv(t)\},
+ \qquad r=\min\{\val(x),\val(y)\}.
+\]
+Neither coordinate nor $x+y$ vanishes on $A_o$. Since
+$\val(xy(x+y))\geq3r$, the range is $0<r\leq1/3$.
+
+At $r=1/3$, all three factors have valuation $1/3$.
+Over the finite tame extension with $s^3=t$, write
+$x=sX$, $y=sY$. Reduction gives exactly
+\[
+ \bar X\bar Y(\bar X+\bar Y)=1.
+\]
+For each such residue point there are two free infinitesimal
+coordinates. The corresponding homogeneous RES object has
+degree two and residue coefficient $[V]$.
+The action is fixed by the descent convention: the coordinates
+$sX,sY$ are invariant under
+\[
+ (s,X,Y)\longmapsto(\zeta s,\zeta^{-1}X,\zeta^{-1}Y).
+\]
+This is the canonical twist of the positive scaling action on
+$V$ in \eqref{eq:example-curves}. Naming $s$ describes finite
+tame descent; it does not choose a section of the valuation map.
+
+Suppose $0<r<1/3$. The projective reduction of $[x:y]$ must be
+one of $[1:0]$, $[0:1]$, or $[1:-1]$. Otherwise the leading
+homogeneous form would be nonzero and $\val(f)=3r<1$.
+This gives three disjoint cells. At $[1:-1]$, the leading
+terms of $x$ and $y$ cancel; at the other two directions, one
+coordinate has higher valuation. For the directions $[1:0]$
+and $[1:-1]$, put $x=\xi$, $y=\xi u$, with respectively
+$u\in\mm$ and $u+1\in\mm$. The third direction uses
+$y=\xi$, $x=\xi u$, with $u\in\mm$. In each case set
+\[
+ v=u(1+u).
+\]
+The derivative $1+2u$ reduces to $1$ or $-1$. Hensel's lemma
+therefore makes $u\mapsto v$ a definable bijection from the
+indicated residue disc onto $\mm$. The remaining conditions are
+\begin{equation}\label{eq:example-arm}
+ 0<\val(\xi)<1/3,
+ \qquad \rv(\xi)^3\rv(v)=\rv(t).
+\end{equation}
+In particular, $\val(v)=1-3r>0$.
+
+This equation retains the angular information. If
+$\alpha=\rv(\xi)$ and $\beta=\rv(v)$, the integral monomial
+change
+\[
+ (\alpha,\beta)\longmapsto(\alpha,\alpha^3\beta)
+\]
+has determinant one and makes the second coordinate the fixed
+RES point $\rv(t)$. Each cell thus has the homogeneous
+presentation
+\[
+ [\mathrm{pt}]_1\otimes[(0,1/3)]_1.
+\]
+Here the valuation interval lifts to its full RV preimage:
+its angular coordinate supplies $c=\Lef-1$ under evaluation.
+There is no additional cyclic cover, since $\beta$ is uniquely
+determined by $\alpha$. Both Euler characteristics of the open
+bounded interval are $-1$.
+
+The complete calculation is therefore
+\[
+\begin{array}{c|c|c|c}
+ \text{cell}&\text{RES coefficient}&\text{valuation cell}
+       &\Vol_b\text{ contribution}\\ \hline
+ r=1/3 &[V]_2&\mathrm{pt}\text{ in degree }0 &[V]\\
+ {[1:0]}&[\mathrm{pt}]_1&(0,1/3)\text{ in degree }1&-c\\
+ {[0:1]}&[\mathrm{pt}]_1&(0,1/3)\text{ in degree }1&-c\\
+ {[1:-1]}&[\mathrm{pt}]_1&(0,1/3)\text{ in degree }1&-c
+\end{array}
+\]
+and hence
+\begin{equation}\label{eq:example-direct-volumes}
+ \Vol_b(A_o)=[V]-3c=\psi_{f,o},\qquad
+ \Vol_g(A_o)=\Lef^{-2}\psi_{f,o}.
+\end{equation}
+All four presentations have total degree two, explaining the
+second equality. The factor $1-\Lef$ is the product of the
+angular class $\Gm$ and the Euler characteristic of an open
+interval. It has been computed on the original tube.
+
+Over $S^\circ$, the function is smooth, so the corresponding
+nearby class is $[S^\circ\to S]$. Retaining the specialization
+label and adjoining the calculation over $o$ proves
+\eqref{eq:example-open-formula} directly. Scissors then give
+\eqref{eq:example-closed-formula}, now independently of the
+resolution formula.
+
+The ratio coordinates used here also occur in
+\eqref{eq:example-blowup-chart}. They describe the same intrinsic
+normal directions. The distinction is in what is done with
+them: the classical method glues them into a proper modification
+and applies the resolution formula, whereas integration uses
+them as definable coordinates on three subsets of $A_o$ and
+applies Hensel's lemma and Euler evaluation.
+
+\subsection{Duality as the contribution of missing points}
+
+The curve $V$ also makes the construction of the duality
+operator concrete. Its equivariant completion $W$ gives
+\[
+ \D_k[V]=\Lef^{-1}[W]-3.
+\]
+In the integration construction, points of $T_k(V)$ can
+specialize either to $V$ or to one of the three missing points
+on the smooth tame model of $W$. The first part contributes
+$a[V]$ to $F_k[V]$. Each missing point contributes a punctured
+tangent disc, whose refined volume is $aP$.
+
+The finite action does not disappear from this assertion.
+For example, near $[1:0:0]$, the coordinate $q=Z/X$ is a
+uniformizer and transforms by $q\mapsto\zeta^{-1}q$.
+On the twist its invariant coordinate is $q/s$, so the
+punctured disc has valuation range $(-1/3,\infty)$.
+Its RV angular coordinate has a finite linear action, and the
+equivariant affine-bundle relation gives the same coefficient
+$c$ as for a punctured line. Thus its refined volume is indeed
+$aP$. The other two points have the same description.
+Consequently
+\begin{equation}\label{eq:example-open-duality}
+ F_k[V]=a[V]+3aP=a[W]-3,
+\end{equation}
+where $a(1-P)=1$. Geometric specialization gives
+\[
+ \D_k[V]
+ =\Lef^{-1}[V]+3(\Lef^{-1}-1)
+ =\Lef^{-1}[W]-3.
+\]
+Thus the correction to the naive dimension factor comes from
+points escaping toward the three punctures. Compactification
+identifies those punctures; integration measures their tubes.
+
+\subsection{Following the angular data through the cyclic boundary}
+
+To see the nearby-fiber duality proof itself, take $m=3$ and
+the inverse-deck cover
+\[
+ U_3=\{z^3=xy(x+y)\}\longrightarrow U,\qquad
+ \zeta(x,y,z)=(x,y,\zeta^{-1}z).
+\]
+Its twist has equation $xy(x+y)=tw^3$. Over the label $o$, the
+thickened boundary tube is
+\[
+ B_{3,o}=\{(x,y,w)\in\mm^2\times \VF^\times:
+       \rv(xy(x+y))=\rv(t)\rv(w)^3\}.
+\]
+Put $\gamma=\val(w)$ and $r=\min\{\val(x),\val(y)\}$.
+The equation forces $\gamma>-1/3$ and
+$0<r\leq\gamma+1/3$.
+
+The central cell is now $r=\gamma+1/3$. Dividing both
+coordinates by $w$ gives the same degree-two RES object as
+before, with coefficient $[V]$. More explicitly,
+$x=swX$, $y=swY$ again has reduction
+$\bar X\bar Y(\bar X+\bar Y)=1$, with precisely the same
+descent action. Its remaining valuation parameter is
+\[
+ H=\{\gamma>-1/3\},\qquad
+ (\chi_b(H),\chi_g(H))=(0,-1).
+\]
+Thus $G_1(H)=P$, and the central contribution is $a^3P[V]$.
+
+Each of the three other cells still has the Hensel coordinate
+$v=u(1+u)$. The full angular equation is now
+\[
+ \alpha^3\beta=\rv(t)\omega^3,
+ \qquad
+ \alpha=\rv(\xi),\quad\beta=\rv(v),\quad\omega=\rv(w).
+\]
+It is simplified jointly, before any Euler evaluation, by
+\begin{equation}\label{eq:example-joint-shear}
+ (\alpha,\beta,\omega)\longmapsto
+ (\alpha,\alpha^3\beta\omega^{-3},\omega).
+\end{equation}
+This is an integral monomial automorphism of determinant one.
+The middle coordinate becomes $\rv(t)$, while the other two
+retain their complete angular information. The valuation cell is
+\[
+ Q=\{(\gamma,r):\gamma>-1/3,\ 0<r<\gamma+1/3\}.
+\]
+For the Euler characteristics, the affine change
+$(\gamma,r)\mapsto(r,\gamma+1/3-r)$ identifies $Q$ with
+$(0,\infty)^2$. Therefore
+\[
+ (\chi_b(Q),\chi_g(Q))=(0,1),\qquad G_2(Q)=-cP.
+\]
+Each cell has RES degree one and valuation degree two, and
+contributes $-a^3cP$. In particular, the joint transport has
+used only the displayed monomial automorphism and the Hensel
+coordinate change; no choice varying with $\gamma$ is needed.
+
+Adding the four contributions gives
+\begin{equation}\label{eq:example-thick-boundary}
+ \Vol_{\log}(B_{3,o})
+   =a^3P[V]-3a^3cP=a^3P\psi_{f,o}.
+\end{equation}
+This calculation exhibits the passage from the bounded
+section to the punctured cone: the central point becomes an
+open ray, and each open interval becomes an open quadrant.
+The RES curve and its action are unchanged. In particular,
+the coefficient $[V]$ has not been replaced by its Euler
+characteristic or by its underlying nonequivariant class.
+
+Over the branch $y=0$ away from $o$, Hensel's lemma makes
+$(x,y)\mapsto(x,f(x,y))$ a definable bijection from
+$\OO^\times\times\mm$ onto itself: the derivative
+$\partial f/\partial y=x^2+2xy$ is a unit. It retains the
+label $\res(x)$. Swapping $x,y$ treats the second branch,
+and using $x+y$ as the transverse coordinate treats the third.
+Thus, over all of $S^\circ$, the relation
+$\rv(f)=\rv(t)\omega^3$ is straightened by
+$(\rv(f),\omega)\mapsto(\rv(f)\omega^{-3},\omega)$.
+The specialization label is retained, and the result is
+$a^3P[S^\circ\to S]$. Together with
+\eqref{eq:example-thick-boundary}, this proves the equality
+over the whole base
+\[
+ \Vol_{\log,S}(B_3)=a^3P\psi_f.
+\]
+For each point of $B_3$, Hensel's lemma gives a unique
+$h\in1+\mm$ with $h^3=f/(tw^3)$. The map
+\[
+ (x,y,w)\longmapsto((x,y,wh),h)
+\]
+identifies $B_3$ with $C_3\times(1+\mm)$. Dividing by its
+volume $a$ and using the normalization in
+\eqref{eq:refined-boundary} gives
+\begin{equation}\label{eq:example-cyclic-boundary}
+ \Vol_{\log,S}(C_3)=a^2P\psi_f,
+ \qquad \Lambda_F\beta_3=P\psi_f.
+\end{equation}
+
+Equation~\eqref{eq:example-cyclic-boundary} identifies
+$\partial_{\A^2,S}(\beta_3)=\psi_f$. Since $U_3$ is smooth
+of dimension two and finite over $U$,
+$\D_U\beta_3=\Lef^{-2}\beta_3$. The normalized boundary
+identity now gives
+\[
+ \D_S\psi_f
+ =\Lef\,\partial_{\A^2,S}(\D_U\beta_3)
+ =\Lef^{-1}\psi_f,
+\]
+proving \eqref{eq:example-relative-duality}. Thus the explicit
+angular calculation identifies a value of the general boundary
+operator; the duality of that value follows from the smooth
+cyclic cover. Under geometric evaluation alone, the same
+calculation would give only
+$(1-\Lef)(\D_S\psi_f-\Lef^{-1}\psi_f)=0$.
+Retaining the punctured coefficient permits the conclusion
+in the original coefficient ring.
+
+\subsection{Two different solutions on the same special fiber}
+
+The nearby fiber is not the only class on this $S$ satisfying
+the relative duality equation. Apply
+Proposition~\ref{prop:arrangement-boundary} to the identity
+cover of $U=\A^2\setminus S$. Each line has codimension one,
+and every intersection of two or three lines is $o$. Thus
+\begin{equation}\label{eq:example-identity-boundary}
+ \alpha_{\A^2,S}
+ =\sum_{i=1}^3[L_i\to S]-2[\PP^1\to o\to S].
+\end{equation}
+Comparing with \eqref{eq:example-closed-formula} gives
+\[
+ \psi_f-\alpha_{\A^2,S}
+   =[W\to o\to S]-[\PP^1\to o\to S].
+\]
+Both classes satisfy $\D_S\alpha=\Lef^{-1}\alpha$, but
+they are different. After forgetting the action, pulling the
+difference back to $o$, and taking compactly supported Euler
+characteristic, one obtains $0-2=-2$.
+The identity cover records one boundary class; the cyclic
+cover $\beta_3$ records the nearby fiber, including its
+elliptic residue coefficient and monodromy. The duality
+equation applies to both and does not characterize the
+nearby fiber by itself.
+
+\subsection{The local class and the geometric comparison}
+
+The computation also shows concretely why duality must be
+stated over $S$. From \eqref{eq:example-local},
+\[
+ \D_k\psi_{f,o}=\Lef^{-1}[W]-3\Lef^{-1}
+              =\Lef^{-1}[V],
+\]
+whereas $\Lef^{-1}\psi_{f,o}=\Lef^{-1}[W]-3$.
+The defect of the ordinary local eigenidentity is
+\[
+ \D_k\psi_{f,o}-\Lef^{-1}\psi_{f,o}
+      =3(1-\Lef^{-1}),
+\]
+which is nonzero, for example after Hodge--Deligne realization.
+The costalk corrects it. Applying
+$i_o^!=\D_k i_o^*\D_S$ to the smooth proper sources in
+\eqref{eq:example-closed-formula} gives, respectively,
+$\Lef$ for each $L_i$, $[W]$ for $W$, and $[\PP^1]$ for
+each projective line. The two duality semilinearities cancel,
+so $i_o^!$ is $R$-linear. Hence
+\[
+ i_o^!\psi_f=3\Lef+[W]-3(1+\Lef)=[V],
+ \qquad \D_k\psi_{f,o}=\Lef^{-1}i_o^!\psi_f.
+\]
+The angular curve $V=f^{-1}(1)$, the local nearby class
+$[V]+3(1-\Lef)$, and the relative class $\psi_f$ are thus
+distinct objects. Although $f$ is homogeneous, replacing the
+local motivic nearby class by the affine level $f^{-1}(1)$
+would lose all three interval contributions.
+
+Both proofs detect the same geometry: the three normal
+directions and the cyclic curve lying over their complement.
+Bittner's proof places them on a proper modification, completes
+the strata, and uses the common dimension of the resulting
+proper sources. The integration proof detects them inside the
+original tube, measures the intervals of approach to the three
+directions, and carries
+the same angular equations into a punctured neighborhood.
+The displayed shear \eqref{eq:example-joint-shear} makes that
+last transport explicit. Duality then follows from the boundary
+identity and coefficient extraction. The comparison explains
+both the geometric content of the classical calculation and
+the different role played by geometry in the new proof.
+
+
+\clearpage
+\begin{thebibliography}{99}
+\small
+\bibitem{Buniv}
+F. Bittner,
+\emph{The universal Euler characteristic for varieties of characteristic zero},
+Compos. Math. \textbf{140} (2004), no.~4, 1011--1032.
+\href{https://doi.org/10.1112/S0010437X03000617}{doi:10.1112/S0010437X03000617}.
+
+\bibitem{Bnear}
+F. Bittner,
+\emph{On motivic zeta functions and the motivic nearby fiber},
+Math. Z. \textbf{249} (2005), no.~1, 63--83.
+\href{https://doi.org/10.1007/s00209-004-0689-1}{doi:10.1007/s00209-004-0689-1}.
+
+\bibitem{DS}
+A. Dimca and M. Saito,
+\emph{Some consequences of perversity of vanishing cycles},
+Ann. Inst. Fourier \textbf{54} (2004), no.~6, 1769--1792.
+\href{https://doi.org/10.5802/aif.2065}{doi:10.5802/aif.2065}.
+
+\bibitem{FiY}
+G. Fichou and Y. Yin,
+\emph{Motivic integration and Milnor fiber},
+J. Eur. Math. Soc. \textbf{24} (2022), 1617--1678.
+\href{https://doi.org/10.4171/JEMS/1123}{doi:10.4171/JEMS/1123}.
+Lean formalization of Sections~2--4, with a revised text:
+\href{https://github.com/daviddhilbert/motivic-integration-and-milnor}{github.com/daviddhilbert/motivic-integration-and-milnor},
+release v1.0.0.
+
+\bibitem{FY}
+A. Forey and Y. Yin,
+\emph{Bounded integral and motivic Milnor fiber},
+\href{https://arxiv.org/abs/1910.12764v2}{arXiv:1910.12764v2}, 2020.
+Revised version, with a Lean formalization:
+\href{https://github.com/daviddhilbert/diamond-integral}{github.com/daviddhilbert/diamond-integral},
+release formalization-v1.0 (commit 91e323d). Numbers refer to
+the revised version, except those of Section~5, which refer to arXiv
+version~2.
+
+\bibitem{Log}
+A. Gross, L. Herr, D. Holmes, P. Spelier, and J. Vogel,
+\emph{The log Grothendieck ring of varieties},
+\href{https://arxiv.org/abs/2412.07715v1}{arXiv:2412.07715v1}, 2024.
+
+\bibitem{HK}
+E. Hrushovski and D. Kazhdan,
+\emph{Integration in valued fields},
+in \emph{Algebraic Geometry and Number Theory},
+Progr. Math. \textbf{253}, Birkh\"auser, Boston, 2006, 261--405.
+\href{https://arxiv.org/abs/math/0510133v3}{arXiv:math/0510133v3}.
+
+\bibitem{HL}
+E. Hrushovski and F. Loeser,
+\emph{Monodromy and the Lefschetz fixed point formula},
+Ann. Sci. \'Ecole Norm. Sup\'er. (4) \textbf{48} (2015), no.~2, 313--349.
+\href{https://doi.org/10.24033/asens.2246}{doi:10.24033/asens.2246}.
+
+\bibitem{Lean}
+Lean~4 formalization of \emph{Motivic duality and punctured neighborhoods},
+2026.
+\href{https://github.com/daviddhilbert/motivic-duality}{github.com/daviddhilbert/motivic-duality},
+release v1.0.0.
+
+\bibitem{NP}
+J. Nicaise and S. Payne,
+\emph{A tropical motivic Fubini theorem with applications to
+Donaldson--Thomas theory},
+Duke Math. J. \textbf{168} (2019), no.~10, 1843--1886.
+\href{https://doi.org/10.1215/00127094-2019-0003}{doi:10.1215/00127094-2019-0003}.
+
+\end{thebibliography}
+\end{document}

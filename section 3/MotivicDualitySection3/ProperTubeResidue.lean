@@ -6,8 +6,9 @@ import MotivicDualitySection3.TubeLift
 
 For a variety with trivial action, smooth of pure dimension `n` and proper over the base, `T_S(Y)` with its labels is, before evaluation,
 the lift of the object of residue points of `Y` placed in degree `n`, or in a larger degree after multiplication by open unit balls. For
-a nontrivial action this holds after evaluation only: a coordinate with a nontrivial character and residue zero lifts to an open ball of
-fractional radius, which has the evaluations of the maximal ideal but not its class.
+a general good action a coordinate with a nontrivial character and residue zero lifts to an open ball of fractional radius, which has the
+evaluations of the maximal ideal but need not have its class. The class of `T_S(Y)` is then given by (2.16′); see `lemma_3_2_strata` in
+`PaperStatements`.
 -/
 
 set_option autoImplicit false

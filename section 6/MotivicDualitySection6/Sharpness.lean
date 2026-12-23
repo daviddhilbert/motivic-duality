@@ -9,7 +9,7 @@ These examples use that `𝕃` is transcendental over `ℤ` in the coefficient r
 * The boundary of the class of the projection `𝔾ₘ × 𝔾ₘ → 𝔾ₘ` does not satisfy the equation predicted for a proper source of dimension two.
 * The groups `E_n(S)` are not `R`-submodules, and closed pullback does not preserve them.
 * The inclusion `G_n(S) ⊆ E_n(S)` can be strict, also for `n = -1`, the index of the boundary of a source of dimension zero.
-* The boundary can kill a nonzero defect `D_U β - 𝕃 ^ (-d) β`.
+* The boundary can kill a nonzero defect `D_U β - 𝕃 ^ (-d) β`: the class `β` of a point of `U` has boundary zero and defect `(1 - 𝕃 ^ (-d)) β`, which is not zero for `d ≠ 0`.
 * Multiplication by `P` is not injective on `𝓜_S`.
 -/
 
@@ -120,25 +120,55 @@ theorem pointSource_isSmoothProper {B : Object} (u : Morphism pt B) : (⟨pt, u�
     have h2 : IsSeparated B.toC := B.separated
     exact IsProper.of_comp u.hom B.toC
 
-/-- The boundary can kill a defect: for a point of `𝔾ₘ`, with class `β`, and `d ≠ 0`, the defect `D β - 𝕃 ^ (-d) β` is not zero, and its boundary at the origin of `𝔸¹` is zero. So the class
-`∂ β` satisfies the equation with the exponent `1 - d`, although `β` does not satisfy the equation with the exponent `-d`. -/
-theorem exists_defect_killed (hC : EquivariantCompactification) {d : ℤ} (hd : d ≠ 0) :
+/-- If `Y` is smooth of pure dimension `n` and proper over `U`, and stays proper over `X`, then `Λ_F [Y → U] = 0`: the source `Y → X` is a proper model with no part over `S`. -/
+theorem boundaryF_eq_zero_of_proper_push {X U S : Object} (T : OpenClosedPair X U S) {n : ℕ} {Y : Rel U} (hY : (Y.push T.j).IsSmoothProper n) :
+    T.boundaryF (RefinedModule.of Lunit (RS.cls Y)) = 0 := by
+  have h := T.boundaryF_restrict (FS_normalized T.trivial n (Y.push T.j) hY)
+  rwa [← RS.push_cls, T.restrict_push_j, T.restrict_i_push_j, map_zero, map_zero, smul_zero, sub_zero] at h
+
+/-- For every open-closed pair, the boundary of every `R`-multiple of the class of a point of `U` is zero. -/
+theorem boundary_smul_point {X U S : Object} (T : OpenClosedPair X U S) (u : Morphism pt U) (r : Rloc) :
+    T.boundary (r • RS.cls ⟨pt, u⟩) = 0 := by
+  rw [T.boundary_apply, ← RefinedModule.ofR_smul_of, T.boundaryF_smul', boundaryF_eq_zero_of_proper_push T (Y := ⟨pt, u⟩) (pointSource_isSmoothProper _), smul_zero]
+  rfl
+
+theorem boundary_point {X U S : Object} (T : OpenClosedPair X U S) (u : Morphism pt U) : T.boundary (RS.cls ⟨pt, u⟩) = 0 := by
+  rw [← one_smul Rloc (RS.cls (⟨pt, u⟩ : Rel U)), boundary_smul_point]
+
+/-- The class of a point of `B` is its own dual. -/
+theorem relDuality_point {B : Object} (hB : TrivialAction B) (u : Morphism pt B) : relDuality hB (RS.cls ⟨pt, u⟩) = RS.cls ⟨pt, u⟩ := by
+  have h := mem_eigen.mp (cls_mem_eigen hB (pointSource_isSmoothProper u))
+  rwa [Nat.cast_zero, neg_zero, zpow_zero, Units.val_one, one_smul] at h
+
+/-- A multiple `r [pt → B]` of the class of a point is zero only for `r = 0`: its image in `R_pt = R` is `r`. -/
+theorem smul_point_eq_zero_iff {B : Object} (u : Morphism pt B) (r : Rloc) : r • RS.cls (⟨pt, u⟩ : Rel B) = 0 ↔ r = 0 := by
+  refine ⟨fun h => ?_, fun h => by rw [h, zero_smul]⟩
+  have h1 := congrArg (fun x => RS.ptEquiv (RS.push (toPoint B) x)) h
+  have h2 : RS.ptEquiv (RS.push (toPoint B) (RS.cls ⟨pt, u⟩)) = 1 := by
+    rw [RS.push_cls, Rel.eq_toPt ((⟨pt, u⟩ : Rel B).push (toPoint B))]
+    exact RS.ptEquiv_pt
+  simpa only [map_smul, h2, smul_eq_mul, mul_one, map_zero] using h1
+
+/-- The boundary can kill a defect. Let `β` be the class of a point of `U`, for an open-closed pair `(X, U, S)`, and let `d ≠ 0`. Then `∂ β = 0`; the defect `D β - 𝕃 ^ (-d) β` is
+`(1 - 𝕃 ^ (-d)) β`, which is not zero; and the boundary of the defect is zero. -/
+theorem point_defect {X U S : Object} (T : OpenClosedPair X U S) (u : Morphism pt U) {d : ℤ} (hd : d ≠ 0) :
+    T.boundary (RS.cls ⟨pt, u⟩) = 0 ∧
+      relDuality T.trivial_U (RS.cls ⟨pt, u⟩) - (↑(Lunit ^ (-d)) : Rloc) • RS.cls ⟨pt, u⟩ = (1 - (↑(Lunit ^ (-d)) : Rloc)) • RS.cls ⟨pt, u⟩ ∧
+      relDuality T.trivial_U (RS.cls ⟨pt, u⟩) - (↑(Lunit ^ (-d)) : Rloc) • RS.cls ⟨pt, u⟩ ≠ 0 ∧
+      T.boundary (relDuality T.trivial_U (RS.cls ⟨pt, u⟩) - (↑(Lunit ^ (-d)) : Rloc) • RS.cls ⟨pt, u⟩) = 0 := by
+  have h : relDuality T.trivial_U (RS.cls ⟨pt, u⟩) - (↑(Lunit ^ (-d)) : Rloc) • RS.cls ⟨pt, u⟩ = (1 - (↑(Lunit ^ (-d)) : Rloc)) • RS.cls ⟨pt, u⟩ := by
+    rw [relDuality_point, sub_smul, one_smul]
+  refine ⟨boundary_point T u, h, fun h0 => ?_, ?_⟩
+  · rw [h, smul_point_eq_zero_iff, sub_eq_zero] at h0
+    exact lunit_zpow_ne_one (neg_ne_zero.mpr hd) h0.symm
+  · rw [h, boundary_smul_point]
+
+/-- For the pair `(𝔸¹, {0})` and every `d ≠ 0` there is a class `β` on `𝔾ₘ` with a nonzero defect `D β - 𝕃 ^ (-d) β` whose boundary is zero. So the class `∂ β` satisfies the equation with the
+exponent `1 - d`, although `β` does not satisfy the equation with the exponent `-d`. -/
+theorem exists_defect_killed {d : ℤ} (hd : d ≠ 0) :
     ∃ β : RS puncturedLine, relDuality puncture.trivial_U β - (↑(Lunit ^ (-d)) : Rloc) • β ≠ 0 ∧
       puncture.boundary (relDuality puncture.trivial_U β - (↑(Lunit ^ (-d)) : Rloc) • β) = 0 := by
   obtain ⟨u⟩ := exists_point_puncturedLine
-  have hu := pointSource_isSmoothProper u
-  have hD : relDuality puncture.trivial_U (RS.cls ⟨pt, u⟩) = RS.cls ⟨pt, u⟩ := by
-    have h := mem_eigen.mp (cls_mem_eigen puncture.trivial_U hu)
-    rwa [Nat.cast_zero, neg_zero, zpow_zero, Units.val_one, one_smul] at h
-  refine ⟨RS.cls ⟨pt, u⟩, fun h => ?_, ?_⟩
-  · rw [hD, sub_eq_zero] at h
-    have h1 := congrArg (fun x => RS.ptEquiv (RS.push (toPoint puncturedLine) x)) h
-    simp only [map_smul] at h1
-    have h2 : RS.ptEquiv (RS.push (toPoint puncturedLine) (RS.cls ⟨pt, u⟩)) = 1 := by
-      rw [RS.push_cls, Rel.eq_toPt ((⟨pt, u⟩ : Rel puncturedLine).push (toPoint puncturedLine))]
-      exact RS.ptEquiv_pt
-    rw [h2, smul_eq_mul, mul_one] at h1
-    exact lunit_zpow_ne_one (neg_ne_zero.mpr hd) h1.symm
-  · rw [hD, map_sub, puncture.boundary_smul hC, boundary_dimension_zero hC puncture hu, smul_zero, sub_zero]
+  exact ⟨_, (point_defect puncture u hd).2.2⟩
 
 end MotivicDuality.Section6

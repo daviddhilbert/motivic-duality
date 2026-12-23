@@ -2,19 +2,26 @@
 
 Lean 4 formalization of the paper *Motivic duality and punctured neighborhoods*. The paper studies the duality
 of Bittner on relative Grothendieck groups of varieties with an action of the roots of unity by means of motivic integration
-over the Puiseux series field. The text itself is not in this repository yet; the Lean names and the tables below follow its
-numbering. All sections with proofs, 2 to 8, are formalized; what is left out is listed in the table and in the README of each section.
+over the Puiseux series field.
+
+- **The paper** is in [`paper/`](paper) ([PDF](paper/motivic-duality.pdf), [LaTeX source](paper/motivic-duality.tex)). The Lean
+  names and the tables below follow its numbering.
+- **The [blueprint](https://daviddhilbert.github.io/motivic-duality/)** gives each statement with an outline of its proof and links to
+  its Lean declarations, and shows how the statements depend on each other.
+
+All sections with proofs, 2 to 8, are formalized; what is left out is listed in the table and in the README of each section.
 
 ## Layout
 
 One Lake package in Lean 4.35.0 with Mathlib, with one library for each section of the paper. The root library
 `MotivicDuality` imports them all. Of the results stated in the introduction, Theorem 1.1 is `theorem_1_1` in Section 7 and
-Theorem 1.2 is in Section 5.
+Theorem 1.2 is in Section 5. The displayed formulas of the introduction restate results of the later sections, except (1.5),
+which quotes a formula of Bittner for comparison and is not used.
 
 | Folder | Section of the paper | Library | Status |
 | --- | --- | --- | --- |
-| [`section 2`](section%202) | Integration and residue-field coefficients | `MotivicDualitySection2` | formalized, except three points of Theorem 2.2 before evaluation, which later sections do not use |
-| [`section 3`](section%203) | Duality by tame descent | `MotivicDualitySection3` | formalized, with one hypothesis from the literature; the last sentence of Lemma 3.2, before evaluation, for the trivial action |
+| [`section 2`](section%202) | Integration and residue-field coefficients | `MotivicDualitySection2` | formalized, except a few side remarks and examples listed in its README |
+| [`section 3`](section%203) | Duality by tame descent | `MotivicDualitySection3` | formalized, with one hypothesis from the literature |
 | [`section 4`](section%204) | Retaining the punctured direction | `MotivicDualitySection4` | formalized, with the hypothesis of Section 3 |
 | [`section 5`](section%205) | Normalized boundaries | `MotivicDualitySection5` | formalized, with the hypothesis of Section 3; includes Theorem 1.2 |
 | [`section 6`](section%206) | Classes satisfying Bittner's equation | `MotivicDualitySection6` | formalized, with the hypothesis of Section 3; Propositions 6.3 and 6.4 do not use it |
@@ -59,4 +66,4 @@ Continuous integration runs the build and the audit on every push to `main`. Pul
 
 ## Licence
 
-Everything in this repository is licensed under the [Apache License 2.0](LICENSE).
+Everything in this repository, including the paper and the blueprint, is licensed under the [Apache License 2.0](LICENSE).

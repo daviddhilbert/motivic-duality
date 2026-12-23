@@ -14,6 +14,7 @@ import MotivicDualitySection7.UniformLift
 import MotivicDualitySection7.PowerCheck
 import MotivicDualitySection7.ThickStrata
 import MotivicDualitySection7.UniformDecomposition
+import MotivicDualitySection7.MonomialAction
 import MotivicDualitySection7.CyclicVolume
 import MotivicDualitySection7.PaperStatements
 

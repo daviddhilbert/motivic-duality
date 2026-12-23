@@ -10,6 +10,10 @@ import MotivicDualitySection2.BaseWeighted
 import MotivicDualitySection2.WeightedVolume
 import MotivicDualitySection2.SmoothTubeGlobal
 import MotivicDualitySection2.SmoothTubeResidue
+import MotivicDualitySection2.SmoothTubeBallShift
+import MotivicDualitySection2.SmoothTubeDimension
+import MotivicDualitySection2.FiltrationCheck
+import MotivicDualitySection2.SmoothTubeStrata
 import MotivicDualitySection2.NearbyTruncClass
 import MotivicDualitySection2.NearbyChainTruncation
 import MotivicDualitySection2.NearbyFormOne

@@ -17,7 +17,8 @@ show that smooth sources proper over the base generate the relative Grothendieck
 | Before (4.1), the isomorphisms of the two components of `Q ∖ Δ` with `Q`, and the integral shear of `Δ` | `scissors_upper`, `scissors_lower`, `scissors_shear` | `ScissorsPlane` | done |
 | Before (4.1), `[Q] = 2[Q] + [Δ] = -[Δ]` and the relation `P² = -cP` | `scissors_quadrant`, `scissors_quadrant_neg`, `scissors_diagonal`, `scissors_relation`, `scissors_weight` | `ScissorsPlane` | done |
 | (4.1), the coefficient algebra and `𝓜_S` | `CoeffAlg`, `RefinedModule`, `MS`, `eq_4_1`, `eq_4_1_module` | `CoefficientAlgebra`, `LogVolume` | done |
-| (4.2), the evaluations `e_b`, `e_g` | `eq_4_2`, `evaluation_b`, `evaluation_g` | `CoefficientAlgebra` | done |
+| (4.2), the injectivity of `r ↦ P r` from `R_S` to `𝓜_S` | `eq_4_2` | `CoefficientAlgebra` | done |
+| After (4.2), the evaluations `e_b`, `e_g` with `e_b(P) = 0`, `e_g(P) = -c` | `evaluation_b`, `evaluation_g` | `CoefficientAlgebra` | done |
 | After (4.2), the product after inverting `c`, and its idempotent | `product_description`, `product_idempotent` | `Presentations` | done |
 | (4.3), (4.4) | `eq_4_3`, `eq_4_4` | `CoefficientAlgebra` | done |
 | (4.5), the disc presentation | `eq_4_5`, `eq_4_5_generator` | `Presentations` | done |
@@ -37,7 +38,7 @@ show that smooth sources proper over the base generate the relative Grothendieck
 | Proposition 4.2, proper pushforward, open restriction; external products | `proposition_4_2_push`, `proposition_4_2_restrict`, `proposition_4_2_product` | `RefinedTwist` | done |
 | (4.16), `e_b(F_S α) = α` | `eq_4_16_b` | `RefinedTheorem` | done † |
 | (4.16), `e_g(F_S α) = D_S α`, and `e_g F_S = D_S e_g` on `𝓜_S` | `eq_4_16_g`, `proposition_4_2_eg`, `proposition_4_2_eg_P` | `RefinedTwist` | done |
-| Uniqueness of the map with the normalization (4.13) | `proposition_4_2_unique` | `RefinedTheorem` | done † |
+| Uniqueness of `F_S` among the maps of `𝓜_S` that are semilinear over the involution `F` of `𝓡` and have the normalization (4.13) | `proposition_4_2_unique` | `RefinedTheorem` | done † |
 | The interfaces used by Sections 5 and 6 | `refinedInvolution`, `refinedOnModule`, `refined_involution_point`, `refined_involution_base` | `RefinedInvolution`, `Extension`, `RefinedTheorem` | constructed † |
 
 The comparison of the coefficient algebra and of `F` with the logarithmic Grothendieck ring of varieties and its involutions is a remark
