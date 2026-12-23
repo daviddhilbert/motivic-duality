@@ -9,6 +9,9 @@ sources proper over the base (`closure_smoothProper`), hence in the involutivity
 duality map itself, its functorialities and its normalization (3.6) do not use it, and no comparison of two compactifications and no
 weak factorization is used anywhere.
 
+Bittner's own construction of the relative duality is not formalized. The identification of `D_S` with it is through the properties that
+characterize `D_S` (`theorem_3_3_unique`).
+
 Everything else that the text of Section 3 cites is proved in the dependencies or in this library: descent of points and the
 convention for the action (`TwistedPoints` of Section 2 and `Frames`), the valuative criterion (Mathlib), local triviality of descended
 affine bundles (replaced by the relation for products with linear representations, `TwistedSet.cls_pullback_linear`).

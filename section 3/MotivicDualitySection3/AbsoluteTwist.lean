@@ -6,9 +6,9 @@ import MotivicDualitySection2.BaseVolumes
 /-!
 # The canonical twist as a ring homomorphism (Lemma 3.1)
 
-The class of the points of the twist of a variety is computed by any finite family of equivariantly embedded affine charts. It is
-additive and multiplicative, and compatible with the affine-bundle relation; so it defines a ring homomorphism from the
-equivariant Grothendieck ring of varieties. The relative class `T_S` is semilinear over it.
+The class of the points of the twist of a variety is computed by any finite family of equivariantly embedded affine charts that
+covers each point once. It is additive and multiplicative, and compatible with the affine-bundle relation; so it defines a ring
+homomorphism from the equivariant Grothendieck ring of varieties. The relative class `T_S` is semilinear over it.
 -/
 
 set_option autoImplicit false

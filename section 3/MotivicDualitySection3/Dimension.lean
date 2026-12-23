@@ -10,7 +10,7 @@ import Mathlib.RingTheory.Unramified.LocalStructure
 /-!
 # Dimension of smooth complex varieties
 
-The Krull dimension of a smooth complex scheme is its relative dimension, and a closed subset with dense
+The Krull dimension of a nonempty smooth complex scheme is its relative dimension, and a closed subset with dense
 complement has smaller dimension.
 -/
 

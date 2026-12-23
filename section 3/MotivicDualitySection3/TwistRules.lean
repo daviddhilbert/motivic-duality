@@ -74,8 +74,8 @@ theorem twistHom_affineLine : twistHom modifiedAffineLineClass = vfClass vfLine 
   rw [twistedSet_zero]
   exact ⟨(affinePointsEquiv _ VFU).symm z.1, (affinePointsEquiv _ VFU).apply_symm_apply z.1⟩
 
-/-- (3.7): the duality map sends the Lefschetz class to the geometric volume of the valued field, which is the inverse of the
-Lefschetz class. -/
+/-- (3.7): the geometric volume of the valued field is the inverse of the Lefschetz class. The class of the valued field is the twist of the
+affine line by `twistHom_affineLine`. -/
 theorem vol_g_vfLine : vol_g (vfClass vfLine) = ↑(Lunit⁻¹) := by
   rw [← twistHom_affineLine, ← dualityHom_apply, dualityHom_affineLine]
 

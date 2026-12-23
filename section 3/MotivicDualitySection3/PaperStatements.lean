@@ -16,10 +16,11 @@ proved from the modules of `MotivicDualitySection3`.
 * **(3.1), the twist.** The twist is formalized through its points and their coordinates; the variety obtained by descent is not constructed
   as a scheme. The set that the twist of `Y` defines in the ambient model is the set of points `y` of `Y` there, through a compatible
   system of roots of `t`. For an equivariant closed embedding of an affine variety with weights `q_i = b_i / N`, the point `y` has the invariant
-  coordinates `s ^ b_i * y_i` with `s ^ N = t` (`frame`), and the set of these coordinates is defined over the ground field and does not
-  depend on `s`, `N` or `b` (`eq_3_1`, `eq_3_1_level`); two pairs `(s, y)` have the same coordinates exactly when they are in one orbit of the
-  action of (3.1) (`eq_3_1_orbits`). For a general variety a set of points is measured on a finite family of embedded affine charts that
-  covers each point once; the class is independent of the family (`lemma_3_1_charts`).
+  coordinates `s ^ b_i * y_i` with `s ^ N = t` (`frame`), and the set of these coordinates is defined over the ground field and, for the given
+  rational weights `q`, does not depend on `s`, or on the `N` and `b` that represent `q` (`eq_3_1`, `eq_3_1_level`); two pairs `(s, y)` have
+  the same coordinates exactly when they are in one orbit of the action of (3.1) (`eq_3_1_orbits`). For a general variety a set of points is
+  measured on a finite family of embedded affine charts that covers each point once; the class is independent of the family
+  (`lemma_3_1_charts`).
 * **(3.2).** `T_S(Y)` is a class in `KVF S c`, the group of objects labelled by the base through a residue chart `c`; it is independent of
   the chart (`eq_3_2_chart`).
 * **(3.5).** `duality` is the map `D` on `Rloc` and `relDuality` is `D_S` on `RS S`.
@@ -41,8 +42,9 @@ Bittner's duality is not defined separately. It is an additive map that inverts 
 * Before evaluation, `T_S(Y)` is given by (2.16′) for every good action (`lemma_3_2_strata`). This is an equality of classes of labelled VF
   objects: `T_S(Y)` is the sum, over a finite partition of `Y` into invariant locally closed pieces, of the lifts of their residue
   objects times open balls with radii in `[0, 1)`.
-* For the trivial action, `T_S(Y)` is the lift of one residue object of degree `n` that represents `[Y → S]` (`lemma_3_2_unevaluated`,
-  `lemma_3_2_representative`).
+* For the trivial action, `T_S(Y)` is the lift of one residue object of degree `n` that represents `[Y → S]` (`lemma_3_2_unevaluated`). For
+  a presentation of `Y` with zero weights the object is `smoothTubeResidueObjectOfDegree` in degree `n`: `lemma_3_2_lift` says that `T_S(Y)` is
+  its lift, and `lemma_3_2_representative` describes its points, labels and structural map.
 -/
 
 set_option autoImplicit false
@@ -70,10 +72,11 @@ local instance section3PaperStatementsPieceImmersion {S : Object} (c : ResidueCh
 /-! ### The canonical twist -/
 
 /-- (3.1): the invariant coordinates of the points of the twist form the twisted set of the embedding, for every level `N` and all integral
-weights `b`. -/
+weights `b` that represent the rational weights `q` of the embedding, `q_i = b_i / N`. -/
 alias eq_3_1 := range_frame
 
-/-- (3.1): the twisted set does not depend on the level and the integral weights. -/
+/-- (3.1): the twisted set does not depend on the level and the integral weights that represent the given rational weights `q`: it is the same
+for `(N, b)` and `(N', b')` when `q_i = b_i / N = b'_i / N'`. -/
 alias eq_3_1_level := twistedSet_level
 
 /-- (3.1): two pairs of a root of `t` and a point have the same invariant coordinates exactly when they are in one orbit of the action
@@ -247,7 +250,13 @@ theorem lemma_3_2_strata {Y S : Object} (P : TubePresentation Y) (p : Morphism Y
 `[Y → S]`. -/
 alias lemma_3_2_unevaluated := relTwist_residue_representative
 
-/-- Lemma 3.2, before evaluation, for the trivial action: the points, labels and structural map of the representative. -/
+/-- Lemma 3.2, before evaluation, for the trivial action: `T_S(Y)` is the lift of the residue object `smoothTubeResidueObjectOfDegree` of
+degree `n`, for every presentation of `Y` with zero weights. This is the object that `lemma_3_2_representative` describes, there with `r = n`
+and `hr = le_refl n`. A presentation with zero weights exists when the action is trivial (`exists_tubePresentation_zero_weights`). -/
+alias lemma_3_2_lift := relTwist_eq_lift_dimension
+
+/-- Lemma 3.2, before evaluation, for the trivial action: the points, labels and structural map of the representative, in every degree
+`r ≥ n`. In degree `r = n` its lift is `T_S(Y)` (`lemma_3_2_lift`). -/
 alias lemma_3_2_representative := residueObject_represents
 
 /-- (3.7): `D(𝕃) = Vol_g(VF) = 1 - (𝕃 - 1) 𝕃⁻¹ = 𝕃⁻¹`. -/
@@ -292,7 +301,7 @@ alias eq_3_8_point := vol_b_twistHom
 /-- (3.8), on the localized group. -/
 alias eq_3_8_localized := volB_relTwist_localized
 
-/-- (3.8): `Vol_b T(𝕃) = Vol_b(VF) = 𝕃`. -/
+/-- (3.8): `Vol_b(VF) = 𝕃`. The class of `VF` is `T(𝕃)` by `twistHom_affineLine`. -/
 alias eq_3_8_line := vol_b_vfLine
 
 /-! ### The boundary visible in the tube -/

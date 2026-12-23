@@ -108,7 +108,6 @@ def logWeight : GammaWeight (CoeffAlg Lunit) where
     change gammaWeight Lunit n _ _ = _
     rw [chiHom_finite _ I hI, chiHom_finite _ I hI, gammaWeight_finite, Int.cast_natCast, map_sub, map_one]
     rfl
-  u_unit := (CoeffAlg.aUnit Lunit).isUnit
   sigma := by
     rw [GammaOrdinaryRing.lift_class]
     change CoeffAlg.a Lunit - CoeffAlg.a Lunit * gammaWeight Lunit 1 _ _ - 1 = 0

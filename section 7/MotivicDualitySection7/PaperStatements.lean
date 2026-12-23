@@ -50,7 +50,7 @@ statements are unconditional; in particular Lemmas 7.1–7.3, Propositions 7.4 a
   * The first display: `lemma_7_2_at` gives, for every nonzero `τ` of positive valuation, a presentation `PresentationAt` of the object
     of the stratum of `A_τ` (transported lift, `transportedLiftMap`) with pieces `V_{ν,τ} × (gammaFibre (F_ν) (v τ))^♯`, label-preserving
     bijections definable over `ℂ ∪ {τ}`, residue factors of degree `d − ℓ_ν` with finite structural fibres; at `τ = t` it is the base
-    decomposition (`lemma_7_2_at_uniformizer`). Since `τ` is not in the ground, this is a structure on definable sets, not a
+    decomposition (`lemma_7_2_at_uniformizer`). Since `τ` need not lie in the ground, this is a structure on definable sets, not a
     `RelativeDecomposition`. The value-group pieces carrying a nonempty residue factor are bounded (`lemma_7_2_gammaFibre_bounded`), and
     refining the residue factors by finitely many patterns gives one value vector per piece, with coordinates `v(τ)^{q}`, `q` rational, or
     zero (`lemma_7_2_residue_patterns`).

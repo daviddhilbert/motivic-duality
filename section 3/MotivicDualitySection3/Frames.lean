@@ -8,7 +8,8 @@ import FubiniTheorems.Prerequisites.Grothendieck.GammaGroundFiniteUnions
 
 For an equivariant closed embedding of `Y` in an affine space with rational weights, the twisted points are the
 points of `Y` whose coordinates are multiplied by the corresponding powers of `t`. The set of framed coordinates does
-not depend on the level or on the integral weights. Equivariant morphisms are definable in framed coordinates.
+not depend on the level and the integral weights that represent the given rational weights. Equivariant morphisms are
+definable in framed coordinates.
 -/
 
 set_option autoImplicit false

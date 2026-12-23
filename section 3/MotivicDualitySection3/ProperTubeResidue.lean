@@ -55,7 +55,8 @@ theorem relTwist_eq_lift_dimension (hzero : ∀ α i, P.b α i = 0) :
     rw [Nat.sub_self, smoothTubeUnitBalls, openBallProduct_class_zero]
   rwa [h1, KVF.smul_apply, one_smul_KLabelledVF] at h
 
-/-- The integral of `T_S(Y)` is the class of the residue object in its degree. -/
+/-- On the piece `j` of the residue chart, the integral of `T_S(Y)` times `r - n` open unit balls is the class of the residue object of `Y`
+in degree `r`. -/
 theorem relTwist_integral (hzero : ∀ α i, P.b α i = 0) :
     (KLabelledVF.lift Labelled.integral (fun g => Labelled.integral_iso g) Labelled.integral_scissors (Labelled.integral_empty _))
       (KVF.smul c (Labelled.vfClass (smoothTubeUnitBalls (r - n))) (relTwist hS c (K0.cls ⟨Y, p⟩)) j) =

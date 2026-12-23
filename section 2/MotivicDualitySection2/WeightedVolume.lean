@@ -705,8 +705,12 @@ structure GammaWeight (C : Type*) [CommRing C] [Algebra Rloc C] where
       weight (GammaOrdinaryRing.objectClass a)
   points : ∀ {n : ℕ} (I : GammaGroundGammaPiece ambient.hc S_base n), I.carrier.Finite →
     weight (groundGammaClass I) = (I.carrier.ncard : C) * (algebraMap Rloc C Lunit - 1) ^ n
-  u_unit : IsUnit u
   sigma : u - u * weight (groundGammaClass gammaGroundGammaPositiveTail) - 1 = 0
+
+/-- The normalization `u · (1 - W((0, ∞))) = 1` makes `u` a unit. -/
+theorem GammaWeight.u_unit {C : Type*} [CommRing C] [Algebra Rloc C] (W : GammaWeight C) : IsUnit W.u :=
+  IsUnit.of_mul_eq_one (1 - W.weight (groundGammaClass gammaGroundGammaPositiveTail)) (by
+    linear_combination W.sigma)
 
 /-- The weight of a ground Gamma piece in its given degree. -/
 def GammaWeight.w {C : Type*} [CommRing C] [Algebra Rloc C] (W : GammaWeight C)
@@ -752,7 +756,6 @@ private def eulerGammaWeight (kind : EulerKind) (v : Rlocˣ)
       GammaQE.gamma_piecewise_rational_affine ambient.G.uncountable.le ambient.G.saturated
       S_base small_S.1 small_S.2 ambient.G.nontrivial_definable_gamma _ kind d hd a
   points I hI := by simpa using eulerWeightHom_points kind I hI
-  u_unit := v.isUnit
   sigma := h
 
 /-- The bounded Euler weight with degree-one value one. -/
