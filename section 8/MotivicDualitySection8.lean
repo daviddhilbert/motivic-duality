@@ -1,1 +1,29 @@
+import MotivicDualitySection8.Basic
+import MotivicDualitySection8.ProjectivePlane
+import MotivicDualitySection8.ResidueCurve
+import MotivicDualitySection8.PointCount
+import MotivicDualitySection8.TwoActions
+import MotivicDualitySection8.BlowupChart
+import MotivicDualitySection8.ExplicitSets
+import MotivicDualitySection8.LocalVolumes
+import MotivicDualitySection8.OriginVolumes
+import MotivicDualitySection8.TubeVolumes
+import MotivicDualitySection8.ThickOrigin
+import MotivicDualitySection8.LabelledTubes
+import MotivicDualitySection8.NearbyTubeSets
+import MotivicDualitySection8.Lines
+import MotivicDualitySection8.BranchVolumes
+import MotivicDualitySection8.TripleVolumes
+import MotivicDualitySection8.ClosedFormula
+import MotivicDualitySection8.LocalClass
+import MotivicDualitySection8.CyclicThree
+import MotivicDualitySection8.ArrangementClass
+import MotivicDualitySection8.EscapingPoints
+import MotivicDualitySection8.ArmCoordinates
+import MotivicDualitySection8.FunctionValues
+import MotivicDualitySection8.ValueCells
+import MotivicDualitySection8.CellGeometry
+import MotivicDualitySection8.Specialization
+import MotivicDualitySection8.PaperStatements
+
 /-! # Section 8: The ordinary triple point -/
