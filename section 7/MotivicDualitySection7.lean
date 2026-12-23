@@ -1,1 +1,20 @@
+import MotivicDualitySection7.Reduction
+import MotivicDualitySection7.KummerCover
+import MotivicDualitySection7.CyclicCover
+import MotivicDualitySection7.TubeFamily
+import MotivicDualitySection7.SmallBaseLift
+import MotivicDualitySection7.PositiveType
+import MotivicDualitySection7.ConeEuler
+import MotivicDualitySection7.AngleInvariance
+import MotivicDualitySection7.RVBase
+import MotivicDualitySection7.ConeWeight
+import MotivicDualitySection7.Corollaries
+import MotivicDualitySection7.CyclicTube
+import MotivicDualitySection7.UniformLift
+import MotivicDualitySection7.PowerCheck
+import MotivicDualitySection7.ThickStrata
+import MotivicDualitySection7.UniformDecomposition
+import MotivicDualitySection7.CyclicVolume
+import MotivicDualitySection7.PaperStatements
+
 /-! # Section 7: Cyclic covers and the nearby tube -/

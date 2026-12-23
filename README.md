@@ -17,7 +17,7 @@ One Lake package in Lean 4.35.0 with Mathlib, with one library for each section 
 | [`section 4`](section%204) | Retaining the punctured direction | `MotivicDualitySection4` | formalized, with the hypothesis of Section 3 |
 | [`section 5`](section%205) | Normalized boundaries | `MotivicDualitySection5` | formalized, with the hypothesis of Section 3; includes Theorem 1.2 |
 | [`section 6`](section%206) | Classes satisfying Bittner's equation | `MotivicDualitySection6` | formalized, with the hypothesis of Section 3; Propositions 6.3 and 6.4 do not use it |
-| [`section 7`](section%207) | Cyclic covers and the nearby tube | `MotivicDualitySection7` | not started |
+| [`section 7`](section%207) | Cyclic covers and the nearby tube | `MotivicDualitySection7` | formalized, with the hypothesis of Section 3; includes Theorem 1.1; the computation of the boundary (Propositions 7.4 and 7.5) does not use it |
 | [`section 8`](section%208) | The ordinary triple point | `MotivicDualitySection8` | not started |
 
 There is no `sorry`, and every declaration passes the axiom audit described below. Section 2 takes no hypothesis from the
@@ -26,14 +26,15 @@ literature. Section 3 takes one, the existence of smooth equivariant compactific
 Section 4 adds none; it uses this one for the involutivity in Proposition 4.2, for the first identity of (4.16) and for
 uniqueness. Section 5 adds none; Lemma 5.1 and Theorem 1.2 use this one, Proposition 5.2 does not. Section 6 adds none;
 Theorem 6.1, Corollary 6.2, (6.9) for general classes and Proposition 6.5 use this one, Propositions 6.3 and 6.4 do not.
+Section 7 adds none; Theorem 1.1 and Corollary 7.7 use this one, Lemmas 7.1 to 7.3 and Propositions 7.4 and 7.5 do not.
 
 The coefficient ring `R` is not zero: Section 6 proves that the class of the affine line is transcendental over the integers
 in `R`, and that `1 - 𝕃` is not a unit. The projectivized normal bundle in Proposition 6.3 is constructed as a scheme, by gluing
 the projective spectra of the symmetric algebras of the conormal modules.
 
 The tables in the READMEs of [Section 2](section%202/README.md), [Section 3](section%203/README.md),
-[Section 4](section%204/README.md), [Section 5](section%205/README.md) and [Section 6](section%206/README.md) go from the items of
-the paper to their Lean declarations.
+[Section 4](section%204/README.md), [Section 5](section%205/README.md), [Section 6](section%206/README.md) and [Section 7](section%207/README.md) go from the
+items of the paper to their Lean declarations.
 
 ## Building
 
