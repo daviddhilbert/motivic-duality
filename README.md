@@ -66,4 +66,5 @@ Continuous integration runs the build and the audit on every push to `main`. Pul
 
 ## Licence
 
-Everything in this repository, including the paper and the blueprint, is licensed under the [Apache License 2.0](LICENSE).
+Everything in this repository, including the paper and the blueprint, is licensed under the
+[Apache License 2.0](LICENSE), except `blueprint/src/dependency_graph.py`, which keeps its MIT notice.
