@@ -2,8 +2,8 @@
 
 This blueprint follows the paper *Motivic duality and punctured neighborhoods*. It has a statement
 and a short proof outline for every numbered statement of the paper, for its main displayed formulas,
-and for the definitions and unnumbered results that they use. The text of the paper is not in this
-repository; the statements and outlines were written for this site.
+and for the definitions and unnumbered results that they use. The paper itself is in
+`paper/`; the statements and outlines were written for this site.
 
 Each node links first to the Lean statement in the form of the paper, in
 `section <N>/MotivicDualitySection<N>/PaperStatements.lean` (for formulas (2.1) to (2.8), in

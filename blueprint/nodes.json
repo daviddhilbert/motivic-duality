@@ -118,7 +118,7 @@
       {
         "name": "MotivicDuality.Section2.opening_affine_bundle",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 98
+        "line": 120
       },
       {
         "name": "MotivicDuality.Section2.K0",
@@ -505,7 +505,7 @@
       {
         "name": "MotivicDuality.Section2.prop_2_1",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 101
+        "line": 123
       },
       {
         "name": "MotivicDuality.Section2.proposition_2_1",
@@ -630,17 +630,17 @@
       {
         "name": "MotivicDuality.Section2.theorem_2_2_integral_eq",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 104
+        "line": 126
       },
       {
         "name": "MotivicDuality.Section2.theorem_2_2_integral_iso",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 107
+        "line": 129
       },
       {
         "name": "MotivicDuality.Section2.theorem_2_2_integral_scissors",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 110
+        "line": 132
       },
       {
         "name": "MotivicDuality.Section2.Labelled.integral_empty",
@@ -650,12 +650,12 @@
       {
         "name": "MotivicDuality.Section2.theorem_2_2_integral_product",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 139
+        "line": 161
       },
       {
         "name": "MotivicDuality.Section2.theorem_2_2_cut",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 142
+        "line": 164
       },
       {
         "name": "MotivicDuality.Section2.Labelled.KLabelledRVModP.filtration",
@@ -665,37 +665,37 @@
       {
         "name": "MotivicDuality.Section2.theorem_2_2_filtration",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 114
+        "line": 136
       },
       {
         "name": "MotivicDuality.Section2.theorem_2_2_filtration_mono",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 117
+        "line": 139
       },
       {
         "name": "MotivicDuality.Section2.theorem_2_2_filtration_exhaustive",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 120
+        "line": 142
       },
       {
         "name": "MotivicDuality.Section2.theorem_2_2_filtration_smul",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 123
+        "line": 145
       },
       {
         "name": "MotivicDuality.Section2.theorem_2_2_b_presentation",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 127
+        "line": 149
       },
       {
         "name": "MotivicDuality.Section2.theorem_2_2_integral_liftObject",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 131
+        "line": 153
       },
       {
         "name": "MotivicDuality.Section2.theorem_2_2_c",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 136
+        "line": 158
       },
       {
         "name": "MotivicDuality.Section2.Labelled.GammaWeight",
@@ -703,29 +703,29 @@
         "line": 699
       },
       {
-        "name": "MotivicDuality.Section2.GammaWeight.isUnit_of_sigma",
-        "file": "section 2/MotivicDualitySection2/BaseWeighted.lean",
-        "line": 35
+        "name": "MotivicDuality.Section2.Labelled.GammaWeight.u_unit",
+        "file": "section 2/MotivicDualitySection2/WeightedVolume.lean",
+        "line": 711
       },
       {
         "name": "MotivicDuality.Section2.Labelled.evalW_eq",
         "file": "section 2/MotivicDualitySection2/WeightedVolume.lean",
-        "line": 1697
+        "line": 1700
       },
       {
         "name": "MotivicDuality.Section2.Labelled.evalWMod_labelledClass_of_totallyFinite",
         "file": "section 2/MotivicDualitySection2/WeightedVolume.lean",
-        "line": 1759
+        "line": 1762
       },
       {
         "name": "MotivicDuality.Section2.Labelled.labelledVolW",
         "file": "section 2/MotivicDualitySection2/WeightedVolume.lean",
-        "line": 1765
+        "line": 1768
       },
       {
         "name": "MotivicDuality.Section2.volW",
         "file": "section 2/MotivicDualitySection2/BaseWeighted.lean",
-        "line": 61
+        "line": 53
       },
       {
         "name": "MotivicDuality.Section2.volB",
@@ -740,12 +740,12 @@
       {
         "name": "MotivicDuality.Section2.volW_bounded",
         "file": "section 2/MotivicDualitySection2/BaseWeighted.lean",
-        "line": 498
+        "line": 490
       },
       {
         "name": "MotivicDuality.Section2.volW_geometric",
         "file": "section 2/MotivicDualitySection2/BaseWeighted.lean",
-        "line": 515
+        "line": 507
       }
     ]
   },
@@ -779,32 +779,32 @@
       {
         "name": "MotivicDuality.Section2.theorem_2_2_prod",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 175
+        "line": 198
       },
       {
         "name": "MotivicDuality.Section2.theorem_2_2_prod_g",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 178
+        "line": 201
       },
       {
         "name": "MotivicDuality.Section2.theorem_2_2_smul",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 181
+        "line": 204
       },
       {
         "name": "MotivicDuality.Section2.theorem_2_2_smul_g",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 184
+        "line": 207
       },
       {
         "name": "MotivicDuality.Section2.theorem_2_2_point",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 187
+        "line": 210
       },
       {
         "name": "MotivicDuality.Section2.theorem_2_2_point_g",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 190
+        "line": 213
       },
       {
         "name": "MotivicDuality.Section2.KVF.cls_mem_boundedOfDegree_of_properInvariant",
@@ -814,12 +814,12 @@
       {
         "name": "MotivicDuality.Section2.theorem_2_2_bounded",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 193
+        "line": 216
       },
       {
         "name": "MotivicDuality.Section2.theorem_2_2_bounded_w",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 196
+        "line": 221
       }
     ]
   },
@@ -844,32 +844,32 @@
       {
         "name": "MotivicDuality.Section2.eq_2_9",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 148
+        "line": 170
       },
       {
         "name": "MotivicDuality.Section2.eq_2_9_g",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 151
+        "line": 173
       },
       {
         "name": "MotivicDuality.Section2.eq_2_9_piecewise",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 154
+        "line": 176
       },
       {
         "name": "MotivicDuality.Section2.eq_2_9_piecewise_g",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 157
+        "line": 179
       },
       {
         "name": "MotivicDuality.Section2.volW_relabelPiecewise",
         "file": "section 2/MotivicDualitySection2/BaseWeighted.lean",
-        "line": 166
+        "line": 158
       },
       {
         "name": "MotivicDuality.Section2.Labelled.evalWMod_integral_relabel",
         "file": "section 2/MotivicDualitySection2/WeightedVolume.lean",
-        "line": 2082
+        "line": 2085
       }
     ]
   },
@@ -894,32 +894,32 @@
       {
         "name": "MotivicDuality.Section2.eq_2_10",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 160
+        "line": 182
       },
       {
         "name": "MotivicDuality.Section2.eq_2_10_g",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 163
+        "line": 185
       },
       {
         "name": "MotivicDuality.Section2.eq_2_10_constructible",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 166
+        "line": 189
       },
       {
         "name": "MotivicDuality.Section2.eq_2_10_constructible_g",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 169
+        "line": 192
       },
       {
         "name": "MotivicDuality.Section2.volW_restrictLabel",
         "file": "section 2/MotivicDualitySection2/BaseWeighted.lean",
-        "line": 283
+        "line": 275
       },
       {
         "name": "MotivicDuality.Section2.eq_2_10_constructible_w",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 172
+        "line": 195
       }
     ]
   },
@@ -941,7 +941,7 @@
       {
         "name": "MotivicDuality.Section2.eq_2_11_arcClass_independent",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 268
+        "line": 294
       },
       {
         "name": "MotivicDuality.Section2.arcObject",
@@ -1009,7 +1009,7 @@
       {
         "name": "MotivicDuality.Section2.prop_2_3_volB_indep",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 260
+        "line": 286
       }
     ]
   },
@@ -1035,47 +1035,67 @@
       "def-2-4"
     ],
     "lean_status": "formalized",
-    "scope_note": "The existence of the limit is part of the statement in Lean. The coefficients in (2.14) and (2.15) are computed from one fixed presentation, as in the outline.",
+    "scope_note": "The existence of the limit is part of the statement in Lean. The coefficients in (2.14) and (2.15) are computed from one fixed presentation, as in the outline.\n\nFor (b), Lean states that the class of $A_f$ is bounded of degree $d$, in the sense of Definition~\\ref{def-2-E}. The contraction of degree $d$ is constructed on each stratum of a finite partition of $A_f$, with its label.",
     "declarations": [
       {
         "name": "MotivicDuality.Section2.prop_2_3_psi",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 286
+        "line": 315
       },
       {
         "name": "MotivicDuality.Section2.prop_2_3_b",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 283
+        "line": 312
       },
       {
         "name": "MotivicDuality.Section2.prop_2_3_g",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 292
+        "line": 325
       },
       {
         "name": "MotivicDuality.Section2.prop_2_3_bounded",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 289
+        "line": 322
+      },
+      {
+        "name": "MotivicDuality.Section2.nearbyTubeStratification",
+        "file": "section 2/MotivicDualitySection2/NearbyTubeStrata.lean",
+        "line": 543
+      },
+      {
+        "name": "MotivicDuality.Section2.nearbyStrataContracted",
+        "file": "section 2/MotivicDualitySection2/NearbyTubeStrata.lean",
+        "line": 173
+      },
+      {
+        "name": "MotivicDuality.Section2.nearbyStrataContracted_bounded",
+        "file": "section 2/MotivicDualitySection2/NearbyTubeStrata.lean",
+        "line": 191
+      },
+      {
+        "name": "MotivicDuality.Section2.nearbyStrataContracted_integral",
+        "file": "section 2/MotivicDualitySection2/NearbyTubeStrata.lean",
+        "line": 199
       },
       {
         "name": "MotivicDuality.Section2.eq_2_13",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 272
+        "line": 298
       },
       {
         "name": "MotivicDuality.Section2.eq_2_14",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 276
+        "line": 302
       },
       {
         "name": "MotivicDuality.Section2.eq_2_14_lift",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 279
+        "line": 308
       },
       {
         "name": "MotivicDuality.Section2.prop_2_3_lattice_decomposition",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 265
+        "line": 291
       },
       {
         "name": "MotivicDuality.Section2.hasLimitM_graphSeries_smul",
@@ -1178,7 +1198,7 @@
       {
         "name": "MotivicDuality.Section2.eq_2_16",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 211
+        "line": 236
       },
       {
         "name": "MotivicDuality.Section2.exists_tubePresentation_zero_weights",
@@ -1188,17 +1208,17 @@
       {
         "name": "MotivicDuality.Section2.eq_2_16_prime",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 251
+        "line": 277
       },
       {
         "name": "MotivicDuality.Section2.lemma_2_4_b",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 199
+        "line": 224
       },
       {
         "name": "MotivicDuality.Section2.lemma_2_4_g",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 202
+        "line": 227
       }
     ]
   },
@@ -1222,12 +1242,12 @@
       {
         "name": "MotivicDuality.Section2.eq_2_16_prime",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 251
+        "line": 277
       },
       {
         "name": "MotivicDuality.Section2.eq_2_16_prime_residue",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 257
+        "line": 283
       }
     ]
   },
@@ -1253,17 +1273,17 @@
       {
         "name": "MotivicDuality.Section2.lemma_2_4_b",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 199
+        "line": 224
       },
       {
         "name": "MotivicDuality.Section2.lemma_2_4_g",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 202
+        "line": 227
       },
       {
         "name": "MotivicDuality.Section2.lemma_2_4_bounded",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 205
+        "line": 230
       }
     ]
   },
@@ -1285,32 +1305,32 @@
       {
         "name": "MotivicDuality.Section3.eq_3_1",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 74
+        "line": 76
       },
       {
         "name": "MotivicDuality.Section3.eq_3_1_level",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 77
+        "line": 80
       },
       {
         "name": "MotivicDuality.Section3.range_frame_definable",
         "file": "section 3/MotivicDualitySection3/Frames.lean",
-        "line": 80
+        "line": 81
       },
       {
         "name": "MotivicDuality.Section3.eq_3_1_orbits",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 81
+        "line": 84
       },
       {
         "name": "MotivicDuality.Section3.eq_3_1_example",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 84
+        "line": 87
       },
       {
         "name": "MotivicDuality.Section3.lemma_3_1_affine",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 99
+        "line": 102
       }
     ]
   },
@@ -1333,27 +1353,27 @@
       {
         "name": "MotivicDuality.Section3.lemma_3_1",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 91
+        "line": 94
       },
       {
         "name": "MotivicDuality.Section3.lemma_3_1_charts",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 95
+        "line": 98
       },
       {
         "name": "MotivicDuality.Section3.lemma_3_1_scissor",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 102
+        "line": 105
       },
       {
         "name": "MotivicDuality.Section3.lemma_3_1_product",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 105
+        "line": 108
       },
       {
         "name": "MotivicDuality.Section3.lemma_3_1_affineBundle",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 108
+        "line": 111
       }
     ]
   },
@@ -1376,27 +1396,27 @@
       {
         "name": "MotivicDuality.Section3.eq_3_2",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 113
+        "line": 116
       },
       {
         "name": "MotivicDuality.Section3.eq_3_2_class",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 116
+        "line": 119
       },
       {
         "name": "MotivicDuality.Section3.eq_3_2_chart",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 119
+        "line": 122
       },
       {
         "name": "MotivicDuality.Section3.eq_3_2_product",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 122
+        "line": 125
       },
       {
         "name": "MotivicDuality.Section3.eq_3_2_smul",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 125
+        "line": 128
       }
     ]
   },
@@ -1418,22 +1438,22 @@
       {
         "name": "MotivicDuality.Section3.eq_3_3",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 128
+        "line": 131
       },
       {
         "name": "MotivicDuality.Section3.eq_3_3_points",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 134
+        "line": 137
       },
       {
         "name": "MotivicDuality.Section3.eq_3_3_b",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 143
+        "line": 146
       },
       {
         "name": "MotivicDuality.Section3.eq_3_3_w",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 149
+        "line": 152
       }
     ]
   },
@@ -1455,27 +1475,27 @@
       {
         "name": "MotivicDuality.Section3.eq_3_4",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 131
+        "line": 134
       },
       {
         "name": "MotivicDuality.Section3.eq_3_4_points",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 137
+        "line": 140
       },
       {
         "name": "MotivicDuality.Section3.eq_3_4_points_unique",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 140
+        "line": 143
       },
       {
         "name": "MotivicDuality.Section3.eq_3_4_b",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 146
+        "line": 149
       },
       {
         "name": "MotivicDuality.Section3.eq_3_4_w",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 152
+        "line": 155
       }
     ]
   },
@@ -1500,7 +1520,7 @@
       {
         "name": "MotivicDuality.Section3.eq_3_7",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 254
+        "line": 263
       }
     ]
   },
@@ -1525,12 +1545,12 @@
       {
         "name": "MotivicDuality.Section3.eq_3_5",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 157
+        "line": 160
       },
       {
         "name": "MotivicDuality.Section3.eq_3_5_relative",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 160
+        "line": 163
       },
       {
         "name": "MotivicDuality.Section3.duality",
@@ -1550,7 +1570,7 @@
       {
         "name": "MotivicDuality.Section3.theorem_3_3_point",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 278
+        "line": 287
       }
     ]
   },
@@ -1578,12 +1598,12 @@
       {
         "name": "MotivicDuality.Section3.theorem_3_3_push",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 272
+        "line": 281
       },
       {
         "name": "MotivicDuality.Section3.theorem_3_3_restrict",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 275
+        "line": 284
       }
     ]
   },
@@ -1610,37 +1630,42 @@
       {
         "name": "MotivicDuality.Section3.lemma_3_2_g",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 172
+        "line": 175
       },
       {
         "name": "MotivicDuality.Section3.lemma_3_2_b",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 169
+        "line": 172
       },
       {
         "name": "MotivicDuality.Section3.lemma_3_2_bounded",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 175
+        "line": 178
       },
       {
         "name": "MotivicDuality.Section3.lemma_3_2_tube",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 178
+        "line": 181
       },
       {
         "name": "MotivicDuality.Section3.lemma_3_2_strata",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 192
+        "line": 195
       },
       {
         "name": "MotivicDuality.Section3.lemma_3_2_unevaluated",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 248
+        "line": 251
+      },
+      {
+        "name": "MotivicDuality.Section3.lemma_3_2_lift",
+        "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
+        "line": 256
       },
       {
         "name": "MotivicDuality.Section3.lemma_3_2_representative",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 251
+        "line": 260
       }
     ]
   },
@@ -1662,7 +1687,7 @@
       {
         "name": "MotivicDuality.Section3.EquivariantCompactification",
         "file": "section 3/MotivicDualitySection3/Literature.lean",
-        "line": 47
+        "line": 50
       }
     ]
   },
@@ -1686,7 +1711,7 @@
       {
         "name": "MotivicDuality.Section3.theorem_3_3_generation",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 259
+        "line": 268
       },
       {
         "name": "MotivicDuality.Section3.closure_smoothProper",
@@ -1718,27 +1743,27 @@
       {
         "name": "MotivicDuality.Section3.theorem_3_3",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 263
+        "line": 272
       },
       {
         "name": "MotivicDuality.Section3.theorem_3_3_push",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 272
+        "line": 281
       },
       {
         "name": "MotivicDuality.Section3.theorem_3_3_restrict",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 275
+        "line": 284
       },
       {
         "name": "MotivicDuality.Section3.theorem_3_3_unique",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 281
+        "line": 290
       },
       {
         "name": "MotivicDuality.Section3.theorem_3_3_unique_point",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 284
+        "line": 293
       },
       {
         "name": "MotivicDuality.Section3.relDuality_smul",
@@ -1776,22 +1801,22 @@
       {
         "name": "MotivicDuality.Section3.eq_3_8",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 287
+        "line": 296
       },
       {
         "name": "MotivicDuality.Section3.eq_3_8_point",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 290
+        "line": 299
       },
       {
         "name": "MotivicDuality.Section3.eq_3_8_localized",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 293
+        "line": 302
       },
       {
         "name": "MotivicDuality.Section3.eq_3_8_line",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 296
+        "line": 305
       }
     ]
   },
@@ -1816,27 +1841,27 @@
       {
         "name": "MotivicDuality.Section3.section_3_3_duality",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 319
+        "line": 328
       },
       {
         "name": "MotivicDuality.Section3.section_3_3_over_line",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 301
+        "line": 310
       },
       {
         "name": "MotivicDuality.Section3.section_3_3_over_itself",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 304
+        "line": 313
       },
       {
         "name": "MotivicDuality.Section3.section_3_3_fibre",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 313
+        "line": 322
       },
       {
         "name": "MotivicDuality.Section3.section_3_3_fibre_volume",
         "file": "section 3/MotivicDualitySection3/PaperStatements.lean",
-        "line": 316
+        "line": 325
       }
     ]
   },
@@ -2146,7 +2171,7 @@
       {
         "name": "MotivicDuality.Section2.eq_2_10_constructible_w",
         "file": "section 2/MotivicDualitySection2/PaperStatements.lean",
-        "line": 172
+        "line": 195
       },
       {
         "name": "MotivicDuality.Section4.proposition_4_1_chart",

@@ -1,5 +1,5 @@
 {
-  "proof_revision": "e2f7bb5f3cad992db052a7a69092cfab74ef0696",
+  "proof_revision": "5afbac4960b50b1d441449724d69e5ae757658a0",
   "sha256": {
     "lakefile.toml": "11fb17820d57a3338a9d2db3df7f793a6ac1d12eb45bae09ad2877667faa8838",
     "lake-manifest.json": "545e9261eb2bd3539fd97c94933b943404961c0814b8af2e1587e0fa11a65abb",
@@ -12,12 +12,12 @@
     "section 6/MotivicDualitySection6.lean": "7fbcf9a63523763ec73bcf6e9a24401a7c30a5011fde299ac3520047931f7860",
     "section 7/MotivicDualitySection7.lean": "2560f0d48daf635b8c3400e27c6806bf6068fbee434894af414ec00502109f80",
     "section 8/MotivicDualitySection8.lean": "32de73af3cc5d1d0f1187b2b28a81b10fdabc641c43d1bf840e9571353a77a7e",
-    "section 2/README.md": "837a6d780d19091a3817c94505192f7be0eb52ae3afef59725b112cf9ac9a11e",
-    "section 3/README.md": "658917e0cf3409a0236e92390a3ff12f4674f79ee4dd7c554e5554d57440e96b",
+    "section 2/README.md": "19ce6a0d22ffb88fd84b406e04a91fc5d270fdb2c1a9b0740fad5750e92dec54",
+    "section 3/README.md": "b096c0859aabcbb5b913e98f6fd18835288af7539ad4c76e42bb163a3d1a7773",
     "section 4/README.md": "6604073e5edb14ef1777ded7bfc5fa07d93ea11d1a6bec6120cda1137febfd2f",
     "section 5/README.md": "108a0f4323b93364489975efa373e14d8eaf4c88fa0fa9daf6ab8133388fa789",
     "section 6/README.md": "21fe0319b0472f917b6649d90cabfd464712bb3474aeb13ef22e79f7c337287a",
-    "section 7/README.md": "b2f76a04fbfbe79c21a1637caa0f687bb9e2005c71d8524e653831eaabef7d53",
+    "section 7/README.md": "f63cb334ca4fb686b5aca9694d44edc224a12a82a8927518df1871dc5b1778ff",
     "section 8/README.md": "a5e61c50bbf2008380605f8238f59b4d70eaf3732983f9ebb96d86f104386d8c"
   }
 }

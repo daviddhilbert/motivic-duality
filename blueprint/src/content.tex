@@ -342,7 +342,7 @@ The paper introduces the group $I_{\mathrm{sp}, B}$ through the blowups of leadi
 \setcounter{theorem}{1}
 \begin{theorem}[Integration with residue labels]
 \label{thm-2-2}
-\lean{MotivicDuality.Section2.Labelled.integral, MotivicDuality.Section2.KLabelledVF.lift, MotivicDuality.Section2.theorem_2_2_integral_eq, MotivicDuality.Section2.theorem_2_2_integral_iso, MotivicDuality.Section2.theorem_2_2_integral_scissors, MotivicDuality.Section2.Labelled.integral_empty, MotivicDuality.Section2.theorem_2_2_integral_product, MotivicDuality.Section2.theorem_2_2_cut, MotivicDuality.Section2.Labelled.KLabelledRVModP.filtration, MotivicDuality.Section2.theorem_2_2_filtration, MotivicDuality.Section2.theorem_2_2_filtration_mono, MotivicDuality.Section2.theorem_2_2_filtration_exhaustive, MotivicDuality.Section2.theorem_2_2_filtration_smul, MotivicDuality.Section2.theorem_2_2_b_presentation, MotivicDuality.Section2.theorem_2_2_integral_liftObject, MotivicDuality.Section2.theorem_2_2_c, MotivicDuality.Section2.Labelled.GammaWeight, MotivicDuality.Section2.GammaWeight.isUnit_of_sigma, MotivicDuality.Section2.Labelled.evalW_eq, MotivicDuality.Section2.Labelled.evalWMod_labelledClass_of_totallyFinite, MotivicDuality.Section2.Labelled.labelledVolW, MotivicDuality.Section2.volW, MotivicDuality.Section2.volB, MotivicDuality.Section2.volG, MotivicDuality.Section2.volW_bounded, MotivicDuality.Section2.volW_geometric}
+\lean{MotivicDuality.Section2.Labelled.integral, MotivicDuality.Section2.KLabelledVF.lift, MotivicDuality.Section2.theorem_2_2_integral_eq, MotivicDuality.Section2.theorem_2_2_integral_iso, MotivicDuality.Section2.theorem_2_2_integral_scissors, MotivicDuality.Section2.Labelled.integral_empty, MotivicDuality.Section2.theorem_2_2_integral_product, MotivicDuality.Section2.theorem_2_2_cut, MotivicDuality.Section2.Labelled.KLabelledRVModP.filtration, MotivicDuality.Section2.theorem_2_2_filtration, MotivicDuality.Section2.theorem_2_2_filtration_mono, MotivicDuality.Section2.theorem_2_2_filtration_exhaustive, MotivicDuality.Section2.theorem_2_2_filtration_smul, MotivicDuality.Section2.theorem_2_2_b_presentation, MotivicDuality.Section2.theorem_2_2_integral_liftObject, MotivicDuality.Section2.theorem_2_2_c, MotivicDuality.Section2.Labelled.GammaWeight, MotivicDuality.Section2.Labelled.GammaWeight.u_unit, MotivicDuality.Section2.Labelled.evalW_eq, MotivicDuality.Section2.Labelled.evalWMod_labelledClass_of_totallyFinite, MotivicDuality.Section2.Labelled.labelledVolW, MotivicDuality.Section2.volW, MotivicDuality.Section2.volB, MotivicDuality.Section2.volG, MotivicDuality.Section2.volW_bounded, MotivicDuality.Section2.volW_geometric}
 \leanok
 \uses{def-2-D, def-2-5}
 Let $B$ be a variety with trivial action.
@@ -537,7 +537,7 @@ It is an object of $\VF/S$: near a point of $S$, \'etale coordinates of $X$ toge
 \setcounter{theorem}{2}
 \begin{proposition}[Bounded comparison]
 \label{prop-2-3}
-\lean{MotivicDuality.Section2.prop_2_3_psi, MotivicDuality.Section2.prop_2_3_b, MotivicDuality.Section2.prop_2_3_g, MotivicDuality.Section2.prop_2_3_bounded, MotivicDuality.Section2.eq_2_13, MotivicDuality.Section2.eq_2_14, MotivicDuality.Section2.eq_2_14_lift, MotivicDuality.Section2.prop_2_3_lattice_decomposition, MotivicDuality.Section2.hasLimitM_graphSeries_smul, MotivicDuality.Section2.relZeta_hasLimitM_labelledVolB, MotivicDuality.Section2.relZetaGraphFormula_of_formOne, MotivicDuality.Section2.prop23FirstFormula_dim_zero}
+\lean{MotivicDuality.Section2.prop_2_3_psi, MotivicDuality.Section2.prop_2_3_b, MotivicDuality.Section2.prop_2_3_g, MotivicDuality.Section2.prop_2_3_bounded, MotivicDuality.Section2.nearbyTubeStratification, MotivicDuality.Section2.nearbyStrataContracted, MotivicDuality.Section2.nearbyStrataContracted_bounded, MotivicDuality.Section2.nearbyStrataContracted_integral, MotivicDuality.Section2.eq_2_13, MotivicDuality.Section2.eq_2_14, MotivicDuality.Section2.eq_2_14_lift, MotivicDuality.Section2.prop_2_3_lattice_decomposition, MotivicDuality.Section2.hasLimitM_graphSeries_smul, MotivicDuality.Section2.relZeta_hasLimitM_labelledVolB, MotivicDuality.Section2.relZetaGraphFormula_of_formOne, MotivicDuality.Section2.prop23FirstFormula_dim_zero}
 \leanok
 \uses{def-2-11, def-2-F, def-2-E}
 Let $X$ be a smooth variety of pure dimension $d$, let $f : X \to \A^1$ be a regular function, and let $S$ be its reduced zero locus.
@@ -550,6 +550,8 @@ Let $X$ be a smooth variety of pure dimension $d$, let $f : X \to \A^1$ be a reg
 \end{enumerate}
 
 \emph{Formalization.} The existence of the limit is part of the statement in Lean. The coefficients in (2.14) and (2.15) are computed from one fixed presentation, as in the outline.
+
+For (b), Lean states that the class of $A_f$ is bounded of degree $d$, in the sense of Definition~\ref{def-2-E}. The contraction of degree $d$ is constructed on each stratum of a finite partition of $A_f$, with its label.
 \end{proposition}
 
 \begin{proof}
@@ -914,7 +916,7 @@ For an open subset, combine Formula~\ref{eq-3-4} with Formula~\ref{eq-2-10} in t
 \setcounter{theorem}{1}
 \begin{lemma}[Tubes of proper sources]
 \label{lem-3-2}
-\lean{MotivicDuality.Section3.lemma_3_2_g, MotivicDuality.Section3.lemma_3_2_b, MotivicDuality.Section3.lemma_3_2_bounded, MotivicDuality.Section3.lemma_3_2_tube, MotivicDuality.Section3.lemma_3_2_strata, MotivicDuality.Section3.lemma_3_2_unevaluated, MotivicDuality.Section3.lemma_3_2_representative}
+\lean{MotivicDuality.Section3.lemma_3_2_g, MotivicDuality.Section3.lemma_3_2_b, MotivicDuality.Section3.lemma_3_2_bounded, MotivicDuality.Section3.lemma_3_2_tube, MotivicDuality.Section3.lemma_3_2_strata, MotivicDuality.Section3.lemma_3_2_unevaluated, MotivicDuality.Section3.lemma_3_2_lift, MotivicDuality.Section3.lemma_3_2_representative}
 \leanok
 \uses{def-3-2, def-3-5, eq-2-16p}
 Let $Y$ be a smooth variety of pure dimension $n$ with a good action, and let $p : Y \to S$ be an invariant proper morphism. Then
