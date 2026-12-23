@@ -1,0 +1,27 @@
+\documentclass[12pt]{amsart}
+\usepackage[margin=2.3cm]{geometry}
+% The prime in the number of an item, such as (2.16′).
+\ifdefined\XeTeXversion
+  \catcode`′=\active
+  \protected\def′{\ensuremath{'}}
+\else
+  \usepackage[T1]{fontenc}
+  \DeclareUnicodeCharacter{2032}{\ensuremath{'}}
+\fi
+\usepackage{mathtools,amssymb,mathrsfs}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\input{common}
+% In print, list the Lean declarations of each item under its heading.
+\newcommand{\lean}{\begingroup\catcode`\_=12\relax\printlean}
+\newcommand{\printlean}[1]{\par\noindent\begingroup\raggedright\footnotesize
+  \textit{Lean declarations:} \texttt{#1}\par\endgroup\endgroup\smallskip\noindent\ignorespaces}
+\newcommand{\leanok}{}
+\newcommand{\uses}[1]{}
+\allowdisplaybreaks
+
+\begin{document}
+\maketitle
+\tableofcontents
+\input{content}
+\end{document}

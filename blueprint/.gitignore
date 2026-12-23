@@ -1,0 +1,5 @@
+web/
+lean_decls
+src/*.paux
+src/print.*
+!src/print.tex

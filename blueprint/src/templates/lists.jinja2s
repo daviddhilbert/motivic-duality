@@ -1,0 +1,6 @@
+name: enumerate
+<ol class="enumerate{% if obj.childNodes and obj.childNodes[0].attributes.term %} labelled{% endif %}">
+{% for item in obj %}
+  <li>{% if item.attributes.term %}<span class="item_label">{{ item.attributes.term }}</span>{% endif %}<div class="item_text">{{ item }}</div></li>
+{% endfor %}
+</ol>

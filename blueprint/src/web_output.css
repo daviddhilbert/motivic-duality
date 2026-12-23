@@ -1,0 +1,29 @@
+ol.labelled {
+  list-style: none;
+  padding-left: 0;
+}
+ol.labelled > li {
+  display: flex;
+  gap: .6rem;
+  margin: .4rem 0;
+}
+ol.labelled .item_label {
+  flex: 0 0 2rem;
+  text-align: right;
+}
+ol.labelled .item_text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+ol.labelled .item_text > p:first-child {
+  margin-top: 0;
+}
+/* A long displayed formula scrolls inside its own line on a narrow screen. */
+mjx-container[display="true"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.unbroken {
+  white-space: nowrap;
+}

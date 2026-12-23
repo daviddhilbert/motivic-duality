@@ -1,0 +1,23 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage[thms=definition+lemma+proposition+theorem+corollary+remark+example+formula+hypothesis]{blueprint}
+\usepackage{source_links}
+\usepackage{dependency_graph}
+\usepackage{web_output}
+\input{common}
+\github{https://github.com/daviddhilbert/motivic-duality}
+\begin{document}
+\maketitle
+\noindent\href{dep_graph_document.html}{\textbf{Open the dependency graph}}. A click on an item shows its statement. There is also a \href{dependency-graph.svg}{large drawing with the titles of the items}.\par
+Each item of this site gives a statement of the paper \href{https://github.com/daviddhilbert/motivic-duality/blob/main/paper/motivic-duality.pdf}{\emph{Motivic duality and punctured neighborhoods}}, a short outline of its proof, and links to the Lean declarations. The first link of an item is its statement in Lean in the form of the paper.
+\begin{itemize}
+\item An item with a check mark is formalized completely.
+\item The note \emph{Formalization} at the end of an item says how the Lean statement differs from the displayed formula of the paper, and which hypothesis it uses.
+\item There is one hypothesis from the literature, Hypothesis~\ref{hyp-3-A}, the existence of smooth equivariant compactifications. In Lean it is the argument \texttt{EquivariantCompactification}. An item that depends on it says so, and has a lighter color in the graph.
+\end{itemize}
+A numbered statement of the paper has its number, and a displayed formula has its number in parentheses. An item whose number ends with a letter collects definitions or results that have no number in the paper.\par
+\input{counts}
+\tableofcontents
+\input{content}
+\end{document}

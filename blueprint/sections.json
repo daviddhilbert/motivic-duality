@@ -1,0 +1,50 @@
+[
+  {
+    "number": 1,
+    "title": "Introduction",
+    "label": "sec-introduction",
+    "intro": "The ground field is $k = \\mathbb C$, and $K = k((t))$ is the field of formal Laurent series. For a variety $S$ over $k$ with trivial action, $R_S$ is the equivariant Grothendieck group of varieties over $S$ with $\\Lef = [\\A^1]$ inverted, and $R = R_{\\Spec k}$. Bittner's duality $\\D_S$ is the additive involution of $R_S$, semilinear over the duality $\\D$ of $R$, with\n\\[\n \\D_S[Y \\to S] = \\Lef^{-n}\\,[Y \\to S]\n\\]\nfor $Y$ smooth of pure dimension $n$ and proper over $S$.\n\nThe two main theorems are stated here. Theorem~\\ref{thm-1-2} associates with every open subset $U$ of a variety $X$, with closed complement $S$, a normalized boundary operator $\\partial_{X,S} : R_U \\to R_S$, and gives its behavior under duality. Theorem~\\ref{thm-1-1} is the duality of motivic nearby fibers. It follows because the nearby fiber is the normalized boundary of a cyclic cover (Proposition~\\ref{prop-7-5}).\n\nThe proofs of both theorems use the existence of smooth equivariant compactifications (Hypothesis~\\ref{hyp-3-A}). Weak factorization is not used, and the zero locus of the function is not resolved."
+  },
+  {
+    "number": 2,
+    "title": "Integration and residue-field coefficients",
+    "label": "sec-integration",
+    "intro": "This section fixes the coefficient rings and the integration theory. Varieties are reduced separated schemes of finite type over $k = \\mathbb C$, with good actions of finite groups of roots of unity. The valued-field sets live in a saturated algebraically closed valued field of equal characteristic zero that contains $K = k((t))$, with $\\val(t) = 1$. Its valuation ring is $\\OO$, with maximal ideal $\\mm$. The leading-term map is\n\\[\n \\rv : \\VF^\\times \\longrightarrow \\RV = \\VF^\\times/(1 + \\mm),\n\\]\nthe valuation factors through $\\vrv : \\RV \\to \\Gamma$, and $\\res : \\OO \\to \\mathbf k$ is the residue map. One also puts $\\rv(0) = \\infty$, an element outside $\\RV$. So an equation $\\rv(x) = \\rv(y)$ with $y \\neq 0$ implies $x \\neq 0$.\n\nThe section recalls the integral of Hrushovski and Kazhdan, the two Euler characteristics of the value group, and the bounded integral of Forey and Yin. It then carries a residue label through the integral, compares the motivic nearby class with the bounded volume of a tube, and computes the volume of the tube of a smooth variety. The empty variety counts as pure of every dimension. No result of the literature is assumed in this section: the results on integration that it uses are proved in the libraries on which the formalization depends."
+  },
+  {
+    "number": 3,
+    "title": "Duality by tame descent",
+    "label": "sec-duality",
+    "intro": "A finite action on a variety $Y$ is turned into a Galois action by descent along the tame torsor $s^m = t$. The geometric volume of the resulting twist defines the duality maps $\\D$ on $R$ and $\\D_S$ on $R_S$. For a base $S$, only the image of a point in $S$ has to be integral, so points that approach a missing boundary of $Y$ contribute.\n\nThe maps are defined on all classes by the integration theory of Section 2, and this needs no further hypothesis. Smooth equivariant compactifications (Hypothesis~\\ref{hyp-3-A}) enter only through the generation of the Grothendieck group by smooth proper sources. This gives the involutivity and the uniqueness in Theorem~\\ref{thm-3-3} and Formula~\\ref{eq-3-8}."
+  },
+  {
+    "number": 4,
+    "title": "Retaining the punctured direction",
+    "label": "sec-punctured",
+    "intro": "The two Euler characteristics agree on bounded sets and differ on the positive ray. This section keeps the value of the ray as a new coefficient $P$, with the relation $P(P + \\Lef - 1) = 0$. The two volumes then become the specializations $P = 0$ and $P = 1 - \\Lef$ of one refined volume, and the identity and the duality $\\D_S$ become the specializations of one refined involution $F_S$.\n\nThroughout, $c = \\Lef - 1$."
+  },
+  {
+    "number": 5,
+    "title": "Normalized boundaries",
+    "label": "sec-boundaries",
+    "intro": "For an open subset $U$ of a variety $X$ with closed complement $S$, the refined involutions of $X$ and $U$ give a second extension of classes from $U$ to $X$. For $\\beta \\in R_U$, it differs from the extension by zero by the direct image of a class $P\\gamma$ with $\\gamma \\in R_S$. The coefficient $\\gamma$ is the normalized boundary of Theorem~\\ref{thm-1-2}.\n\nThe normalized boundary is defined as a coefficient, without a hypothesis. Formula (5.4) and the compatibility of the boundary with proper maps and open restriction also need none. The other statements use Hypothesis~\\ref{hyp-3-A} through Proposition~\\ref{prop-4-2}.\n\\begin{enumerate}\n\\item[(i)] The identities (5.2) and (5.3) use that the refined duality maps are involutions.\n\\item[(ii)] Formulas (5.5) to (5.7) use that the bounded specialization of $F_S\\alpha$ is $\\alpha$.\n\\item[(iii)] The duality of the boundary uses both.\n\\end{enumerate}"
+  },
+  {
+    "number": 6,
+    "title": "Classes satisfying Bittner's equation",
+    "label": "sec-classes",
+    "intro": "The normalized boundary gives solutions of the equation $\\D_S\\alpha = \\Lef^{-n}\\alpha$ from smooth sources that are proper over an open subset. This section proves the stronger geometric statement, that the boundary is an integral combination of smooth proper sources of one dimension less. It computes the boundary for smooth centers and for arrangements, and it describes all solutions up to a factor of two."
+  },
+  {
+    "number": 7,
+    "title": "Cyclic covers and the nearby tube",
+    "label": "sec-covers",
+    "intro": "Let $X$ be a smooth variety of pure dimension $d$ with trivial action, and let $f : X \\to \\A^1$ be a regular function. Put $S = f^{-1}(0)_{\\mathrm{red}}$ and $U = X \\setminus S$. This section computes the normalized boundary of the cyclic cover $z^m = f(x)$ of $U$ with the inverse deck action by integration. For all sufficiently divisible $m > 0$, the boundary is the motivic nearby class $\\psi_f$.\n\nThe part of the tube of the cover over $S$ is given by the equation $f(x) = t w^m$. First the equation is weakened to an equality of leading terms. The result is a family of tubes like $A_f$ over a punctured disc. A bounded presentation of one tube is transported to all of them, and the value group part becomes a cone. The refined volume of the cone gives the coefficient $P$. The tube of the cover itself is recovered from the weakened one by a factor $1 + \\mm$. The computation uses no hypothesis from the literature and no resolution of $f$."
+  },
+  {
+    "number": 8,
+    "title": "The ordinary triple point: two calculations",
+    "label": "sec-triple-point",
+    "intro": "This section works out one function completely:\n\\[\n f : \\A^2 \\longrightarrow \\A^1, \\qquad f(x, y) = xy(x + y).\n\\]\nIts zero locus $S$ is the union of three lines through the origin $o$. The nearby class is computed by integration on the original tube, and the cells of the tube are followed into the thickened tube of the cyclic cover $z^3 = f(x, y)$.\n\nThe formulas (8.4) to (8.7) are proved from the cells of the tube. They depend neither on the general duality theorem (Theorem~\\ref{thm-1-1}), nor on a resolution formula, nor on Hypothesis~\\ref{hyp-3-A}."
+  }
+]
